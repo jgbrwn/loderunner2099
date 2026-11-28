@@ -1,9 +1,11 @@
-import Phaser from 'phaser';
+import type Phaser from 'phaser';
 import { Theme } from '../config';
 import { rgba, mix, Rng } from './color';
+import { newCanvas } from './canvas';
 
-interface LayerDef { draw: (ctx: CanvasRenderingContext2D, t: Theme, r: Rng) => void; vx: number; vy: number; alpha: number }
-const S = 512; // layer canvas size (power of two, tiles seamlessly)
+export interface LayerDef { draw: (ctx: CanvasRenderingContext2D, t: Theme, r: Rng) => void; vx: number; vy: number; alpha: number }
+export const BG_LAYER_SIZE = 512;
+const S = BG_LAYER_SIZE; // layer canvas size (power of two, tiles seamlessly)
 
 /** Subtle procedural parallax backdrop per theme, rendered as repeating TileSprites inside a field. */
 export class Background {
@@ -24,20 +26,25 @@ export class Background {
   /** number of backdrop variants a theme has */
   static variants(theme: Theme): number { return DEFS_B[theme.id ?? ''] ? 2 : 1; }
   private static v(theme: Theme, variant: number): number { return variant % Background.variants(theme); }
-  private static defs(theme: Theme, variant: number): LayerDef[] {
+  static defs(theme: Theme, variant: number): LayerDef[] {
     const id = theme.id ?? 'cyber';
     return Background.v(theme, variant) ? DEFS_B[id] : DEFS[id] ?? DEFS.cyber;
   }
-  private static texKey(theme: Theme, variant: number, i: number): string { return `bg_${theme.id ?? 'cyber'}_v${Background.v(theme, variant)}_${i}`; }
+  static texKey(theme: Theme, variant: number, i: number): string { return `bg_${theme.id ?? 'cyber'}_v${Background.v(theme, variant)}_${i}`; }
 
   static prepare(scene: Phaser.Scene, theme: Theme, variant = 0): void {
     Background.defs(theme, variant).forEach((d, i) => {
       const key = Background.texKey(theme, variant, i);
       if (scene.textures.exists(key)) return;
-      const c = document.createElement('canvas'); c.width = c.height = S;
-      d.draw(c.getContext('2d')!, theme, new Rng(1234 + i * 77));
-      scene.textures.addCanvas(key, c);
+      scene.textures.addCanvas(key, Background.drawLayer(theme, variant, i));
     });
+  }
+
+  /** Draws layer `i` of the theme's backdrop `variant` (no Phaser): a seamlessly tiling S x S canvas. */
+  static drawLayer(theme: Theme, variant: number, i: number): HTMLCanvasElement {
+    const c = newCanvas(S, S);
+    Background.defs(theme, variant)[i].draw(c.getContext('2d')!, theme, new Rng(1234 + i * 77));
+    return c;
   }
 
   update(time: number): void {

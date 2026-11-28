@@ -1,4 +1,5 @@
 import { rgba, shade, mix, Rng } from './color';
+import { newCanvas as makeCanvas } from './canvas';
 
 /**
  * Pose-based pixel-art characters (32x32, facing right). Each pose is a tiny skeleton
@@ -81,7 +82,7 @@ export function drawCharacterFrames(color: number, guard: boolean): CharFrame[] 
   return frames;
 }
 
-function newCanvas(): HTMLCanvasElement { const c = document.createElement('canvas'); c.width = c.height = 32; return c; }
+function newCanvas(): HTMLCanvasElement { return makeCanvas(32, 32); }
 
 function renderPose(p: Pose, color: number, guard: boolean): HTMLCanvasElement {
   const cv = newCanvas();

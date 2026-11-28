@@ -1,7 +1,8 @@
-import Phaser from 'phaser';
+import type Phaser from 'phaser';
 import { Theme } from '../config';
 import { drawCharacterFrames } from './CharacterArt';
 import { rgba, shade, tint, mix, Rng } from './color';
+import { newCanvas } from './canvas';
 import { stoneBrick, palaceBrick, metalBrick, stoneHard, palaceHard, metalHard, woodLadder, chainPole, ropePole, glassBrick, glassHard, chromeBrick, chromeHard } from './Materials';
 
 const C = 32;          // atlas cell size
@@ -9,12 +10,16 @@ const COLS = 16;
 
 type Ctx = CanvasRenderingContext2D;
 
+/** Player 2's character colour (all themes). */
+export const P2_COLOR = 0xffaa33;
+export interface AtlasFrame { name: string; x: number; y: number; w: number; h: number }
+
 /**
  * Builds one canvas atlas per theme (key = TileGraphics.key(theme)) holding every tile, character,
  * FX and HUD frame. One texture => sprites batch together.
  */
 export class TileGraphics {
-  static P2_COLOR = 0xffaa33;
+  static P2_COLOR = P2_COLOR;
   private scene: Phaser.Scene;
   constructor(scene: Phaser.Scene) { this.scene = scene; }
 
@@ -24,72 +29,77 @@ export class TileGraphics {
   generateTextures(theme: Theme): string {
     const key = TileGraphics.key(theme);
     if (this.scene.textures.exists(key)) return key;
-    const frames: { name: string; w: number; h: number; draw: (ctx: Ctx) => void }[] = [];
-    const add = (name: string, draw: (ctx: Ctx) => void, w = C, h = C) => frames.push({ name, w, h, draw });
-
-    for (let v = 0; v < 4; v++) add('brick' + v, ctx => drawBrick(ctx, theme, v));
-    add('brick_trap', ctx => drawBrick(ctx, theme, 0, true));
-    add('edge_top', ctx => drawEdge(ctx, theme));
-    for (let v = 0; v < 2; v++) add('hard' + v, ctx => drawHard(ctx, theme, v));
-    add('ladder', ctx => drawLadderM(ctx, theme, theme.ladder));
-    // Escape ladder: the regular ladder alloyed with the theme's gold (it's what the gold unlocked) —
-    // same shape, a clear but quiet hue shift. Themes can override via `exitLadder`.
-    add('ladder_exit', ctx => drawLadderM(ctx, theme, theme.exitLadder ?? mix(theme.ladder, theme.gold, 0.42), true));
-    add('pole', ctx => drawPole(ctx, theme));
-    add('hole', ctx => drawHole(ctx, theme));
-    for (let k = 0; k < 5; k++) add('crumble' + k, ctx => drawCrumble(ctx, theme, (k + 1) / 6));
-    for (let k = 0; k < 4; k++) add('refill' + k, ctx => drawRefill(ctx, theme, (k + 1) / 5));
-    add('warn', ctx => { ctx.fillStyle = rgba(0xff2040, 0.25); ctx.fillRect(1, 1, 30, 30); ctx.strokeStyle = rgba(0xff3050, 0.9); ctx.lineWidth = 2; ctx.strokeRect(1, 1, 30, 30); });
-    for (let k = 0; k < 6; k++) add('gold' + k, ctx => drawGold(ctx, theme.gold, k, -1));
-    // Guard-assisted gold bracket: must contrast with the gold on EVERY theme. Some themes have
-    // gold and enemy colours that are near-identical (Matrix greens, Neon Noir pinks), so pick the
-    // guard colour when it contrasts, else fall back to a bright cyan/white that reads on any theme.
-    const lum = (c: number) => 0.2126 * ((c >> 16) & 255) + 0.7152 * ((c >> 8) & 255) + 0.0722 * (c & 255);
-    const gl = lum(theme.gold), el = lum(theme.enemy);
-    const markColor = Math.abs(gl - el) > 60 ? theme.enemy : mix(theme.enemy, 0xffffff, 0.55);
-    for (let k = 0; k < 6; k++) add('golda' + k, ctx => drawGold(ctx, theme.gold, k, markColor));
-    // FX
-    add('px', ctx => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 2, 2); }, 2, 2);
-    add('spark', ctx => { ctx.fillStyle = '#fff'; ctx.fillRect(3, 0, 1, 7); ctx.fillRect(0, 3, 7, 1); ctx.fillRect(2, 2, 3, 3); }, 7, 7);
-    add('glow', ctx => {
-      const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-      g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(0.4, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
-    });
-    add('beam', ctx => {
-      const g = ctx.createLinearGradient(0, 0, 32, 0);
-      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
-    });
-    add('flash', ctx => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 32, 32); });
-    // characters
-    const chars: [string, number, boolean][] = [['p1', theme.player, false], ['p2', TileGraphics.P2_COLOR, false], ['g', theme.enemy, true]];
-    for (const [prefix, color, guard] of chars) {
-      for (const f of drawCharacterFrames(color, guard)) add(`${prefix}_${f.name}`, ctx => ctx.drawImage(f.canvas, 0, 0));
-    }
-    // HUD icons
-    add('life_p1', ctx => drawLifeIcon(ctx, theme.player), 12, 12);
-    add('life_p2', ctx => drawLifeIcon(ctx, TileGraphics.P2_COLOR), 12, 12);
-    add('pip_on', ctx => drawPip(ctx, theme.gold, true), 8, 8);
-    add('pip_off', ctx => drawPip(ctx, theme.gold, false), 8, 8);
-    add('icon_note', ctx => drawNote(ctx, theme.hudText), 14, 14);
-    add('icon_radio', ctx => drawRadio(ctx, theme.hudText), 14, 14);
-    add('icon_off', ctx => { drawNote(ctx, shade(theme.hudText, 0.5)); ctx.fillStyle = rgba(0xff3344); for (let i = 0; i < 14; i++) ctx.fillRect(i, 13 - i, 2, 1); }, 14, 14);
-
-    const rows = Math.ceil(frames.length / COLS);
-    const canvas = document.createElement('canvas');
-    canvas.width = COLS * C; canvas.height = rows * C;
-    const ctx = canvas.getContext('2d')!;
-    ctx.imageSmoothingEnabled = false;
-    frames.forEach((f, i) => {
-      const x = (i % COLS) * C, y = Math.floor(i / COLS) * C;
-      ctx.save(); ctx.translate(x, y); ctx.beginPath(); ctx.rect(0, 0, f.w, f.h); ctx.clip();
-      f.draw(ctx); ctx.restore();
-    });
+    const { canvas, frames } = buildAtlas(theme);
     const tex = this.scene.textures.addCanvas(key, canvas)!;
-    frames.forEach((f, i) => tex.add(f.name, 0, (i % COLS) * C, Math.floor(i / COLS) * C, f.w, f.h));
+    for (const f of frames) tex.add(f.name, 0, f.x, f.y, f.w, f.h);
     return key;
   }
+}
+
+/** Draws the full atlas for `theme` (no Phaser): one canvas + frame rects, in frame order. */
+export function buildAtlas(theme: Theme): { canvas: HTMLCanvasElement; frames: AtlasFrame[] } {
+  const frames: { name: string; w: number; h: number; draw: (ctx: Ctx) => void }[] = [];
+  const add = (name: string, draw: (ctx: Ctx) => void, w = C, h = C) => frames.push({ name, w, h, draw });
+
+  for (let v = 0; v < 4; v++) add('brick' + v, ctx => drawBrick(ctx, theme, v));
+  add('brick_trap', ctx => drawBrick(ctx, theme, 0, true));
+  add('edge_top', ctx => drawEdge(ctx, theme));
+  for (let v = 0; v < 2; v++) add('hard' + v, ctx => drawHard(ctx, theme, v));
+  add('ladder', ctx => drawLadderM(ctx, theme, theme.ladder));
+  // Escape ladder: the regular ladder alloyed with the theme's gold (it's what the gold unlocked) —
+  // same shape, a clear but quiet hue shift. Themes can override via `exitLadder`.
+  add('ladder_exit', ctx => drawLadderM(ctx, theme, theme.exitLadder ?? mix(theme.ladder, theme.gold, 0.42), true));
+  add('pole', ctx => drawPole(ctx, theme));
+  add('hole', ctx => drawHole(ctx, theme));
+  for (let k = 0; k < 5; k++) add('crumble' + k, ctx => drawCrumble(ctx, theme, (k + 1) / 6));
+  for (let k = 0; k < 4; k++) add('refill' + k, ctx => drawRefill(ctx, theme, (k + 1) / 5));
+  add('warn', ctx => { ctx.fillStyle = rgba(0xff2040, 0.25); ctx.fillRect(1, 1, 30, 30); ctx.strokeStyle = rgba(0xff3050, 0.9); ctx.lineWidth = 2; ctx.strokeRect(1, 1, 30, 30); });
+  for (let k = 0; k < 6; k++) add('gold' + k, ctx => drawGold(ctx, theme.gold, k, -1));
+  // Guard-assisted gold bracket: must contrast with the gold on EVERY theme. Some themes have
+  // gold and enemy colours that are near-identical (Matrix greens, Neon Noir pinks), so pick the
+  // guard colour when it contrasts, else fall back to a bright cyan/white that reads on any theme.
+  const lum = (c: number) => 0.2126 * ((c >> 16) & 255) + 0.7152 * ((c >> 8) & 255) + 0.0722 * (c & 255);
+  const gl = lum(theme.gold), el = lum(theme.enemy);
+  const markColor = Math.abs(gl - el) > 60 ? theme.enemy : mix(theme.enemy, 0xffffff, 0.55);
+  for (let k = 0; k < 6; k++) add('golda' + k, ctx => drawGold(ctx, theme.gold, k, markColor));
+  // FX
+  add('px', ctx => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 2, 2); }, 2, 2);
+  add('spark', ctx => { ctx.fillStyle = '#fff'; ctx.fillRect(3, 0, 1, 7); ctx.fillRect(0, 3, 7, 1); ctx.fillRect(2, 2, 3, 3); }, 7, 7);
+  add('glow', ctx => {
+    const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(0.4, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
+  });
+  add('beam', ctx => {
+    const g = ctx.createLinearGradient(0, 0, 32, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
+  });
+  add('flash', ctx => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 32, 32); });
+  // characters
+  const chars: [string, number, boolean][] = [['p1', theme.player, false], ['p2', P2_COLOR, false], ['g', theme.enemy, true]];
+  for (const [prefix, color, guard] of chars) {
+    for (const f of drawCharacterFrames(color, guard)) add(`${prefix}_${f.name}`, ctx => ctx.drawImage(f.canvas, 0, 0));
+  }
+  // HUD icons
+  add('life_p1', ctx => drawLifeIcon(ctx, theme.player), 12, 12);
+  add('life_p2', ctx => drawLifeIcon(ctx, P2_COLOR), 12, 12);
+  add('pip_on', ctx => drawPip(ctx, theme.gold, true), 8, 8);
+  add('pip_off', ctx => drawPip(ctx, theme.gold, false), 8, 8);
+  add('icon_note', ctx => drawNote(ctx, theme.hudText), 14, 14);
+  add('icon_radio', ctx => drawRadio(ctx, theme.hudText), 14, 14);
+  add('icon_off', ctx => { drawNote(ctx, shade(theme.hudText, 0.5)); ctx.fillStyle = rgba(0xff3344); for (let i = 0; i < 14; i++) ctx.fillRect(i, 13 - i, 2, 1); }, 14, 14);
+
+  const rows = Math.ceil(frames.length / COLS);
+  const canvas = newCanvas(COLS * C, rows * C);
+  const ctx = canvas.getContext('2d')!;
+  ctx.imageSmoothingEnabled = false;
+  frames.forEach((f, i) => {
+    const x = (i % COLS) * C, y = Math.floor(i / COLS) * C;
+    ctx.save(); ctx.translate(x, y); ctx.beginPath(); ctx.rect(0, 0, f.w, f.h); ctx.clip();
+    f.draw(ctx); ctx.restore();
+  });
+  return { canvas, frames: frames.map((f, i) => ({ name: f.name, x: (i % COLS) * C, y: Math.floor(i / COLS) * C, w: f.w, h: f.h })) };
 }
 
 // ---------------------------------------------------------------- tiles
@@ -222,7 +232,7 @@ function drawHole(ctx: Ctx, theme: Theme): void {
 }
 
 function brickCanvas(theme: Theme): HTMLCanvasElement {
-  const cv = document.createElement('canvas'); cv.width = cv.height = 32;
+  const cv = newCanvas(32, 32);
   drawBrick(cv.getContext('2d')!, theme, 0);
   return cv;
 }
@@ -256,7 +266,7 @@ function drawRefill(ctx: Ctx, theme: Theme, frac: number): void {
 }
 
 function drawGold(out: Ctx, color: number, k: number, mark: number): void {
-  const cv = document.createElement('canvas'); cv.width = cv.height = 32;
+  const cv = newCanvas(32, 32);
   const ctx = cv.getContext('2d')!;
   drawGoldInto(ctx, color, k, mark);
   out.drawImage(cv, 0, 0);
