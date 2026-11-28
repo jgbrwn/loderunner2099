@@ -85,10 +85,19 @@ export class FieldView {
     this.fxLayer = layer();
     this.lasers = s.add.graphics();
     this.flashImg = s.add.image(0, 0, this.tex, 'flash').setOrigin(0).setScale(FIELD_W / 32, FIELD_H / 32).setVisible(false);
-    this.root.add([bgFill, this.bgLayer, this.rt, underC, goldC, actorC, overC, this.lasers, this.fxLayer, this.flashImg]);
+    this.root.add([...this.sideWalls(), bgFill, this.bgLayer, this.rt, underC, goldC, actorC, overC, this.lasers, this.fxLayer, this.flashImg]);
     this.under = new Pool(s, underC, this.tex); this.gold = new Pool(s, goldC, this.tex);
     this.actors = new Pool(s, actorC, this.tex); this.over = new Pool(s, overC, this.tex);
     this.cells = [];
+  }
+
+  /** One column of hard bricks hugging each side of the field, so the screen edge reads as a solid wall (visual only). */
+  private sideWalls(): Phaser.GameObjects.Image[] {
+    const out: Phaser.GameObjects.Image[] = [];
+    for (let y = 0; y < CONFIG.GRID_HEIGHT; y++) {
+      for (const x of [-TS, FIELD_W]) out.push(this.scene.add.image(x, y * TS, this.tex, 'hard' + ((y + (x < 0 ? 0 : 1)) % 3 === 0 ? 1 : 0)).setOrigin(0));
+    }
+    return out;
   }
 
   setLayout(l: FieldLayout): void { this.layout = l; this.root.setPosition(l.x, l.y).setScale(l.scale); }
