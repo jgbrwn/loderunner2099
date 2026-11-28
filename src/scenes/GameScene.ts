@@ -78,6 +78,7 @@ export class GameScene extends Phaser.Scene {
 
   private menu: Phaser.GameObjects.Container | null = null;
   private menuText: Phaser.GameObjects.Text | null = null;
+  private menuPanel: Phaser.GameObjects.Graphics | null = null;
   private menuItems: MenuItem[] = [];
   private menuSel = 0;
   private menuPage: 'main' | 'options' = 'main';
@@ -326,9 +327,7 @@ export class GameScene extends Phaser.Scene {
     const W = CONFIG.GAME_WIDTH, H = CONFIG.GAME_HEIGHT;
     const c = this.add.container(0, 0).setDepth(200);
     const g = this.add.graphics();
-    g.fillStyle(0x000000, 0.62).fillRect(0, 0, W, H);
-    g.fillStyle(this.theme.hudBg, 0.95).fillRoundedRect(W / 2 - 200, H / 2 - 150, 400, 300, 10);
-    g.lineStyle(2, this.theme.hudText, 0.9).strokeRoundedRect(W / 2 - 200, H / 2 - 150, 400, 300, 10);
+    this.menuPanel = g; // panel is sized to the text in renderMenu()
     this.menuText = this.add.text(W / 2, H / 2, '', {
       fontFamily: 'monospace', fontSize: '20px', fontStyle: 'bold', color: '#ffffff', align: 'center', lineSpacing: 8,
     }).setOrigin(0.5).setResolution(2);
@@ -339,7 +338,7 @@ export class GameScene extends Phaser.Scene {
 
   private closeMenu(): void {
     this.menu?.destroy();
-    this.menu = null; this.menuText = null;
+    this.menu = null; this.menuText = null; this.menuPanel = null;
     this.paused = false;
     getInput().swallow();
     getSoundManager().resumeMusic();
@@ -376,6 +375,20 @@ export class GameScene extends Phaser.Scene {
     const foot = this.menuPage === 'main' ? `\n${this.helpText()}` : '';
     this.menuText.setText(`${title}\n\n${lines.join('\n')}\n${foot}`);
     this.menuText.setFontSize(this.menuPage === 'main' ? 20 : 18);
+    this.drawMenuPanel();
+  }
+
+  /** Backdrop + panel that always encloses the menu text (min 400x300) with padding, whatever the font metrics. */
+  private drawMenuPanel(): void {
+    const g = this.menuPanel, t = this.menuText;
+    if (!g || !t) return;
+    const W = CONFIG.GAME_WIDTH, H = CONFIG.GAME_HEIGHT;
+    const pw = Math.min(W - 16, Math.max(400, Math.ceil(t.width) + 56));
+    const ph = Math.min(H - 16, Math.max(300, Math.ceil(t.height) + 44));
+    g.clear();
+    g.fillStyle(0x000000, 0.62).fillRect(0, 0, W, H);
+    g.fillStyle(this.theme.hudBg, 0.95).fillRoundedRect(W / 2 - pw / 2, H / 2 - ph / 2, pw, ph, 10);
+    g.lineStyle(2, this.theme.hudText, 0.9).strokeRoundedRect(W / 2 - pw / 2, H / 2 - ph / 2, pw, ph, 10);
   }
 
   private updateMenu(): void {
