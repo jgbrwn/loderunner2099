@@ -14,9 +14,22 @@ echo "📦 Building game..."
 npm run build
 
 echo "🔨 Building server..."
-go build -o server .
+# Newer Go releases include security fixes in net/http and the standard library.
+if [ -x /usr/local/go/bin/go ]; then
+  /usr/local/go/bin/go build -o server .
+else
+  go build -o server .
+fi
 
 echo "🔄 Restarting service..."
+# Keep the configured dashboard owner when upgrading an existing unit.
+owner="${STATS_OWNER_EMAIL:-$(sed -n 's/^Environment=STATS_OWNER_EMAIL=//p' loderunner2099.service | tail -n1)}"
+if [ -f /etc/systemd/system/loderunner2099.service ] && [ -n "$owner" ]; then
+  if ! grep -q '^Environment=STATS_OWNER_EMAIL=' /etc/systemd/system/loderunner2099.service; then
+    printf '\nEnvironment=STATS_OWNER_EMAIL=%s\n' "$owner" | sudo tee -a /etc/systemd/system/loderunner2099.service >/dev/null
+    sudo systemctl daemon-reload
+  fi
+fi
 sudo systemctl restart loderunner2099
 
 echo "✅ Deployed! Check status with: sudo systemctl status loderunner2099"

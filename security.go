@@ -3,6 +3,7 @@ package main
 import (
 	"net"
 	"net/http"
+	"os"
 	"strings"
 	"sync"
 	"time"
@@ -160,4 +161,75 @@ func cleanName(s string) string {
 		return string(rs[:16])
 	}
 	return strings.TrimSpace(s)
+}
+
+// localRequest is deliberately narrower than "request has no identity header":
+// the proxy adds identity/forwarding metadata, so spoofing it must not grant
+// localhost access to the private operations listener. XFF may be present on
+// loopback when a documented local reverse proxy is used.
+func localRequest(r *http.Request) bool {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		host = r.RemoteAddr
+	}
+	ip := net.ParseIP(strings.Trim(host, "[]"))
+	return ip != nil && ip.IsLoopback() && r.Header.Get("Forwarded") == "" &&
+		r.Header.Get("X-Forwarded-Host") == "" && r.Header.Get("X-ExeDev-UserID") == "" &&
+		r.Header.Get("X-ExeDev-Email") == ""
+}
+
+// ownerRequest accepts identity only from the documented exe.dev proxy. Alternate
+// ports are private at the proxy, and this application check also protects direct
+// Internet access to the VM's port (where there is no proxy authentication).
+func ownerRequest(r *http.Request) bool {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		host = r.RemoteAddr
+	}
+	ip := net.ParseIP(strings.Trim(host, "[]"))
+	if ip == nil || (!ip.IsLoopback() && !ip.IsPrivate()) || r.Header.Get("X-Forwarded-For") == "" {
+		return false
+	}
+	owner := strings.TrimSpace(os.Getenv("STATS_OWNER_EMAIL"))
+	return owner != "" && strings.EqualFold(strings.TrimSpace(r.Header.Get("X-ExeDev-Email")), owner)
+}
+
+// privateStats fails closed for remote callers. Local VM operations retain the
+// existing unauthenticated localhost workflow; proxy users still see the same UI.
+func privateStats(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !localRequest(r) && !ownerRequest(r) {
+			http.NotFound(w, r)
+			return
+		}
+		noCache(w)
+		next.ServeHTTP(w, r)
+	})
+}
+
+// frameLimit bounds work from an individual WebSocket. It lives on the conn,
+// not in a keyed map, so opening and closing connections cannot grow state.
+// The limits are intentionally far above normal TV and phone traffic.
+type frameLimit struct {
+	burst  float64
+	every  time.Duration
+	tokens float64
+	at     time.Time
+}
+
+func newFrameLimit(burst int, every time.Duration, now time.Time) *frameLimit {
+	return &frameLimit{burst: float64(burst), every: every, tokens: float64(burst), at: now}
+}
+
+func (l *frameLimit) allow(now time.Time) bool {
+	l.tokens += float64(now.Sub(l.at)) / float64(l.every)
+	if l.tokens > l.burst {
+		l.tokens = l.burst
+	}
+	l.at = now
+	if l.tokens < 1 {
+		return false
+	}
+	l.tokens--
+	return true
 }

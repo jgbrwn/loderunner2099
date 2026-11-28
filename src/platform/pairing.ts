@@ -163,8 +163,10 @@ export class TVPairing {
 
   private padMsg(slot: number, m: any): void {
     const player = this.slotToPlayer(slot);
+    // Spectators may watch but must not move players, navigate menus, or inject
+    // keyboard shortcuts. Slots 1/2 keep every existing pad and keyboard control.
+    if (player === null) return;
     if (m.t === 'in') {
-      if (player === null) return;
       this.applyBits(slot, player, Number(m.b) | 0);
     } else if (m.t === 'menu') this.onMenu(player, String(m.a), slot);
     else if (m.t === 'key' && typeof m.code === 'string' && /^[A-Za-z0-9_]{1,40}$/.test(m.code) && typeof m.key === 'string' && m.key.length <= 40) {

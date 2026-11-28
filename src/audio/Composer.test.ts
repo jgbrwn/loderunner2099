@@ -1,4 +1,7 @@
 import { describe, it, expect } from 'vitest';
+
+// Exhaustive composition audit: newer Vitest enforces its 5-second default.
+const AUDIT_TIMEOUT = 120_000;
 import { composeSong, composeMenu, stingerNotes } from './Composer';
 
 describe('Composer', () => {
@@ -32,5 +35,5 @@ describe('Composer', () => {
     expect(styles.size).toBe(4);
     expect(composeMenu().style.name).toBe('synthwave');
     expect(stingerNotes(composeMenu(), 'clear').length).toBe(5);
-  });
+  }, AUDIT_TIMEOUT);
 });

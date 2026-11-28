@@ -22,6 +22,9 @@ TV → server:
 ## Phone: `wss://HOST/ws/pad?code=ABCD[&slot=1|2|spec][&id=CLIENTID][&name=NAME]`
 No `slot` → first free of 1, 2, else spectator (slots 3+; max 8 phones). `id` = random id kept in localStorage;
 reconnecting with the same id reclaims the same slot. `name` ≤ 16 chars (markup chars stripped). Unknown codes are rate-limited per IP (`error":"rate_limited"`).
+Spectators receive state but cannot move, navigate menus, or forward keyboard shortcuts. Each connection has
+a generous message-rate budget (TV 120/s after a 240-frame burst; pad 60/s after a 120-frame burst); sustained
+floods close only that connection. Normal input and keepalive rates are far below these limits.
 
 Server → phone:
 - `{"t":"joined","code":"ABCD","slot":1,"tv":true}`

@@ -22,11 +22,29 @@ describe('TVPairing', () => {
     FakeWS.last.recv({ t: 'pad', slot: 1, m: { t: 'key', code: 'Equal', key: '+', down: true } });
     FakeWS.last.recv({ t: 'pad', slot: 1, m: { t: 'key', code: 'KeyT', key: 't', down: false } });
     FakeWS.last.recv({ t: 'pad', slot: 1, m: { t: 'key', code: 'bad code!', key: 'x', down: true } });
+    FakeWS.last.recv({ t: 'pad', slot: 2, m: { t: 'key', code: 'KeyN', key: 'n', down: true } });
     expect(events).toEqual([
       { slot: 1, code: 'KeyT', key: 't', down: true },
       { slot: 1, code: 'Equal', key: '+', down: true },
       { slot: 1, code: 'KeyT', key: 't', down: false },
+      { slot: 2, code: 'KeyN', key: 'n', down: true },
     ]);
+    tv.close();
+  });
+
+  it('keeps spectators read-only, including forwarded keyboard and menu commands', () => {
+    const input = new RemotePadSource();
+    const tv = new TVPairing({ url: 'ws://x/ws/tv', input, WebSocketImpl: FakeWS as any, storage: null });
+    const events: any[] = [];
+    tv.onRemoteKey = (slot, event) => events.push({ slot, event });
+    tv.onMenu = (player, action, slot) => events.push({ player, action, slot });
+    tv.onPadMessage = (slot, m) => events.push({ slot, m });
+    FakeWS.last.recv({ t: 'pad', slot: 3, m: { t: 'key', code: 'KeyN', key: 'n', down: true } });
+    FakeWS.last.recv({ t: 'pad', slot: 3, m: { t: 'menu', a: 'confirm' } });
+    FakeWS.last.recv({ t: 'pad', slot: 3, m: { t: 'in', b: 1 } });
+    expect(events).toEqual([]);
+    expect(poll(input, 0).left).toBe(false);
+    expect(poll(input, 1).left).toBe(false);
     tv.close();
   });
 

@@ -106,5 +106,5 @@ describe('generator', () => {
       expect(JSON.stringify(a.map.tiles)).toBe(JSON.stringify(b.map.tiles));
       expect(analyzeLevel(a.map, a.map.enemyAssistedGoldPositions, 3).solvable).toBe(true);
     }
-  });
+  }, 120_000); // exhaustive 100-level solver audit; newer Vitest enforces the 5s default
 });

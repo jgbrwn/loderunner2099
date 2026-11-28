@@ -56,7 +56,9 @@ func main() {
 		// long-lived WebSockets; coder/websocket's 20s ping handles dead WS peers instead.
 	}
 	// Owner-only dashboard on an alternate port. Alternate exe.dev proxy ports are
-	// authenticated for VM users; the dashboard is never mounted on the public game port.
+	// authenticated for VM users; privateStats additionally checks the configured
+	// owner identity and blocks unauthenticated direct-to-VM requests. It is never
+	// mounted on the public game port.
 	if statsEnabled {
 		statsPort := os.Getenv("STATS_PORT")
 		if statsPort == "" {
@@ -66,7 +68,7 @@ func main() {
 		if statsBind == "" {
 			statsBind = "0.0.0.0"
 		}
-		statsSrv := &http.Server{Addr: statsBind + ":" + statsPort, Handler: statsMux(hub, presence), ReadHeaderTimeout: 10 * time.Second}
+		statsSrv := &http.Server{Addr: statsBind + ":" + statsPort, Handler: privateStats(statsMux(hub, presence)), ReadHeaderTimeout: 10 * time.Second}
 		go func() {
 			log.Printf("📊 Private stats: http://%s:%s/stats", statsBind, statsPort)
 			if err := statsSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {

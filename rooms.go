@@ -21,11 +21,17 @@ import (
 // See docs/overhaul/PROTOCOL.md.
 
 const (
-	codeAlphabet   = "ABCDEFGHJKMNPQRSTUVWXYZ23456789" // no I, L, O, 0, 1
-	codeLen        = 4
-	maxRooms       = 500
-	maxPads        = 8 // 2 players + spectators
-	maxMsgBytes    = 4096
+	codeAlphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789" // no I, L, O, 0, 1
+	codeLen      = 4
+	maxRooms     = 500
+	maxPads      = 8 // 2 players + spectators
+	maxMsgBytes  = 4096
+	// Existing 4 KB frames, bounded rooms/queues and per-IP connection limits
+	// remain unchanged. A connection may burst for rapid input, then sustain
+	// 120 messages/s (TV) or 60/s (pad); normal controllers use only a few/s.
+	tvFrameBurst   = 240
+	padFrameBurst  = 120
+	frameEvery     = time.Second / 120
 	sendBuf        = 128
 	pingEvery      = 20 * time.Second
 	tvGraceTimeout = 2 * time.Minute    // room kept this long after the TV disconnects
@@ -50,13 +56,14 @@ func hashToken(t string) string {
 }
 
 type conn struct {
-	ws   *websocket.Conn
-	out  chan []byte
-	slot int    // 0 = TV; 1,2 = players; 3+ = spectators
-	id   string // client-chosen id for reconnects
-	name string
-	once sync.Once
-	done chan struct{}
+	ws    *websocket.Conn
+	out   chan []byte
+	slot  int    // 0 = TV; 1,2 = players; 3+ = spectators
+	id    string // client-chosen id for reconnects
+	name  string
+	limit *frameLimit
+	once  sync.Once
+	done  chan struct{}
 
 	// Anonymous, owner-only diagnostics. No IP addresses or payloads are retained.
 	connectedAt time.Time
@@ -219,6 +226,7 @@ func (h *Hub) HandleTV(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	c := newConn(ws, r)
+	c.limit = newFrameLimit(tvFrameBurst, frameEvery, time.Now())
 	h.mu.Lock()
 	h.tvConnections++
 	store := h.store
@@ -247,6 +255,10 @@ func (h *Hub) HandleTV(w http.ResponseWriter, r *http.Request) {
 	for {
 		_, data, err := ws.Read(ctx)
 		if err != nil {
+			break
+		}
+		if !c.limit.allow(time.Now()) {
+			c.close(websocket.StatusPolicyViolation, "message rate limit")
 			break
 		}
 		room.fromTV(c, data)
@@ -414,6 +426,7 @@ func (h *Hub) HandlePad(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	c := newConn(ws, r)
+	c.limit = newFrameLimit(padFrameBurst, frameEvery*2, time.Now())
 	h.mu.Lock()
 	h.padConnections++
 	store := h.store
@@ -451,6 +464,10 @@ func (h *Hub) HandlePad(w http.ResponseWriter, r *http.Request) {
 	for {
 		_, data, err := ws.Read(ctx)
 		if err != nil {
+			break
+		}
+		if !c.limit.allow(time.Now()) {
+			c.close(websocket.StatusPolicyViolation, "message rate limit")
 			break
 		}
 		if strings.HasPrefix(string(data), `{"t":"ping"`) {

@@ -3,6 +3,7 @@ package io.loderunner2099.tv;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.media.AudioManager;
 import android.os.Bundle;
@@ -17,6 +18,8 @@ import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -38,6 +41,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private String homeUrl;
     private boolean failed;
+    private volatile boolean trustedPage;
     private long lastBackAt;
 
     private final Runnable retry = new Runnable() {
@@ -51,7 +55,7 @@ public class MainActivity extends Activity {
         w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_FULLSCREEN
                 | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);
         homeUrl = prefs().getString(PREF_URL, DEFAULT_URL);
-        if (!allowedUrl(homeUrl)) homeUrl = DEFAULT_URL;
+        if (!UrlPolicy.allowed(homeUrl)) homeUrl = DEFAULT_URL;
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(5, 1, 15));
         setContentView(web);
@@ -74,10 +78,31 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "LR2099TV");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
-            // stay on the configured server: other links open nowhere (TV has no browser UI)
+            // Only the exact configured origin may display the app or use its native bridge.
+            // Host-only checks are insufficient: they permit HTTPS -> HTTP and port changes.
             @Override @SuppressWarnings("deprecation")
-            public boolean shouldOverrideUrlLoading(WebView v, String url) { return !sameHost(url); }
-            @Override public void onPageFinished(WebView v, String url) { if (!failed) v.requestFocus(); }
+            public boolean shouldOverrideUrlLoading(WebView v, String url) { return !UrlPolicy.sameOrigin(url, homeUrl); }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                return !UrlPolicy.sameOrigin(r.getUrl().toString(), homeUrl);
+            }
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                String dest = r.getRequestHeaders().get("Sec-Fetch-Dest");
+                boolean frame = "iframe".equalsIgnoreCase(dest) || "frame".equalsIgnoreCase(dest);
+                // The JS bridge exists in every WebView frame, including iframes. No game
+                // feature uses an off-origin document subframe; do not confuse one with
+                // the external audio/images used by the radio and now-playing display.
+                if (!UrlPolicy.sameOrigin(r.getUrl().toString(), homeUrl) && (r.isForMainFrame() || frame)) {
+                    return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden",
+                        new java.util.HashMap<String, String>(), new java.io.ByteArrayInputStream(new byte[0]));
+                }
+                return null; // normal same-origin game assets and external radio media are unchanged
+            }
+            @Override public void onPageStarted(WebView v, String url, Bitmap icon) {
+                trustedPage = UrlPolicy.sameOrigin(url, homeUrl);
+                if (!trustedPage) v.stopLoading();
+                super.onPageStarted(v, url, icon);
+            }
+            @Override public void onPageFinished(WebView v, String url) { if (!failed && trustedPage) v.requestFocus(); }
             @Override @SuppressWarnings("deprecation")
             public void onReceivedError(WebView v, int code, String desc, String url) {
                 failed = true;
@@ -93,23 +118,6 @@ public class MainActivity extends Activity {
         web.requestFocus();
     }
 
-    /** https anywhere; plain http only for LAN / localhost dev servers. */
-    static boolean allowedUrl(String u) {
-        try {
-            android.net.Uri p = android.net.Uri.parse(u);
-            String h = p.getHost();
-            if (h == null || h.isEmpty()) return false;
-            if ("https".equals(p.getScheme())) return true;
-            return "http".equals(p.getScheme()) && (h.equals("localhost") || h.endsWith(".local") || h.startsWith("10.")
-                    || h.startsWith("192.168.") || h.matches("172\\.(1[6-9]|2\\d|3[01])\\..*") || h.startsWith("127."));
-        } catch (Exception e) { return false; }
-    }
-
-    private boolean sameHost(String url) {
-        String a = android.net.Uri.parse(url).getHost(), b = android.net.Uri.parse(homeUrl).getHost();
-        return a != null && a.equalsIgnoreCase(b);
-    }
-
     private SharedPreferences prefs() { return getSharedPreferences(PREFS, MODE_PRIVATE); }
 
     private String version() {
@@ -117,26 +125,30 @@ public class MainActivity extends Activity {
     }
 
     class Bridge {
-        @JavascriptInterface public String version() { return MainActivity.this.version(); }
-        @JavascriptInterface public String serverUrl() { return homeUrl; }
+        @JavascriptInterface public String version() { return trustedPage ? MainActivity.this.version() : ""; }
+        @JavascriptInterface public String serverUrl() { return trustedPage ? homeUrl : ""; }
         @JavascriptInterface public void exit() { handler.post(new Runnable() { @Override public void run() { finish(); } }); }
-        @JavascriptInterface public void setRotateRemote(boolean on) { rotateRemote = on; }
+        @JavascriptInterface public void setRotateRemote(boolean on) { if (trustedPage) rotateRemote = on; }
         @JavascriptInterface public void setSinglePlayer(boolean on) {
+            if (!trustedPage) return;
             singlePlayer = on;
             padPlayer.clear(); padPlayers = 0;
         }
         @JavascriptInterface public void setRemoteIsP1(boolean on) {
+            if (!trustedPage) return;
             remoteIsP1 = on;
             padPlayer.clear(); padPlayers = 0; // re-assign on next input
         }
-        @JavascriptInterface public boolean gamepadSeen() { return !padPlayer.isEmpty(); }
+        @JavascriptInterface public boolean gamepadSeen() { return trustedPage && !padPlayer.isEmpty(); }
         /** true if any BT controller is connected now (even if no button was pressed since launch) */
         @JavascriptInterface public boolean gamepadConnected() {
+            if (!trustedPage) return false;
             for (int id : InputDevice.getDeviceIds()) if (isGamepad(id)) return true;
             return false;
         }
-        @JavascriptInterface public String lastKey() { return lastKeyDebug; }
+        @JavascriptInterface public String lastKey() { return trustedPage ? lastKeyDebug : ""; }
         @JavascriptInterface public String inputDevices() {
+            if (!trustedPage) return "";
             StringBuilder sb = new StringBuilder();
             for (int id : InputDevice.getDeviceIds()) {
                 InputDevice d = InputDevice.getDevice(id);
@@ -209,6 +221,7 @@ public class MainActivity extends Activity {
     private boolean singlePlayer = true;
 
     private void sendPad(int player, String action, boolean down) {
+        if (!trustedPage) return;
         int p = singlePlayer ? 0 : player;
         String js = "(function(){try{var i=window.__INPUT__;if(i)i.remote.feedMessage({p:" + p
             + ",action:'" + action + "',down:" + down + "});}catch(e){}})()";
@@ -334,7 +347,7 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this).setTitle("Server URL").setView(in)
                 .setPositiveButton("Load", (d, w) -> {
                     String u = in.getText().toString().trim();
-                    if (allowedUrl(u)) {
+                    if (UrlPolicy.allowed(u)) {
                         homeUrl = u;
                         prefs().edit().putString(PREF_URL, u).apply();
                     }

@@ -51,7 +51,7 @@ The Go server (`server.go`) provides:
 - Gzip compression support
 
 ```bash
-# Build the server binary
+# Build with a supported Go toolchain (deploy.sh prefers /usr/local/go/bin/go).
 go build -o server .
 ```
 
@@ -279,9 +279,14 @@ The game process also serves a live operations dashboard on port **8001**:
 - On the VM: `http://localhost:8001/stats`
 
 It is deliberately not mounted on the public game listener (`/stats` there returns 404).
-The alternate exe.dev proxy port uses owner/VM-user authentication. On another host, do not expose
-this port publicly: bind `STATS_BIND=127.0.0.1` and reverse-proxy it behind your own authentication,
-or restrict port 8001 to trusted networks. The server does not add its own dashboard password.
+The alternate exe.dev proxy port uses owner/VM-user authentication. The app also requires
+`STATS_OWNER_EMAIL` to match the proxy's authenticated `X-ExeDev-Email` identity (case-insensitive),
+which protects the VM port if it is reached directly. Other remote users receive a plain 404.
+Loopback requests without proxy identity headers retain the local operations workflow (including
+behind a local reverse proxy that adds XFF). Remote clients cannot claim that exception by spoofing
+headers, and forwarded identity headers do not grant local access. On another host,
+use an authenticated reverse proxy that strips incoming identity headers and supplies its own,
+or bind `STATS_BIND=127.0.0.1` and restrict access to local operators.
 
 Configuration (the repository's `loderunner2099.service` is a working example):
 
@@ -290,6 +295,7 @@ Configuration (the repository's `loderunner2099.service` is a working example):
 | `STATS_ENABLED` | `true` | Set `false`, `off`, `0`, or `no` to disable the dashboard, persistence, and `/api/presence`. |
 | `STATS_PORT` | `8001` | Alternate HTTP listener. Never mounted on public game port 8000. |
 | `STATS_BIND` | `0.0.0.0` | Listener address; use `127.0.0.1` behind a local authenticated reverse proxy. |
+| `STATS_OWNER_EMAIL` | none | Required for proxy access. Set to the owner’s exe.dev email; no match or missing setting fails closed. Local loopback monitoring still works. |
 | `STATS_FILE` | `/var/lib/loderunner2099/stats.json` | Aggregate totals/history file. Set `off` to run the dashboard without persistence. |
 
 **Required deployment files:** the Go server binary built from the repository root, `dist/` from
