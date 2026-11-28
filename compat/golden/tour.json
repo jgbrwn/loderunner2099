@@ -1,0 +1,323 @@
+{
+ "customPools": [
+  {"key":["cyber","neon","matrix","neon","cyber","matrix","cyber","matrix","neon","matrix","cyber","neon","cyber","neon","matrix","cyber","neon","matrix","neon","cyber"],"pool":["cyber","neon","matrix"],"seed":"ABC123"},
+  {"key":["classic","classic","classic","classic","classic","classic","classic","classic","classic","classic","classic","classic","classic","classic","classic","classic","classic","classic","classic","classic"],"pool":["classic"],"seed":"ABC123"}
+ ],
+ "levels": 60,
+ "note": "per seed, arrays indexed by level-1 (levels 1..N); variant for Auto Tour = visit, fixed theme = backdropChapter",
+ "pool": ["cyber","dungeon","palace","foundry","neon","matrix","sunset","classic"],
+ "seeds": [
+  {
+   "backdropChapter": [
+    0,0,1,1,2,2,2,3,3,3,4,4,5,5,6,6,6,7,7,7,8,8,9,9,9,10,10,10,11,11,11,12,12,13,13,14,14,15,15,16,16,17,17,17,18,18,19,
+    19,19,20,20,20,21,21,21,22,22,22,23,23
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "matrix","dungeon","foundry","palace","cyber","classic","neon","sunset","cyber","sunset","classic","neon","foundry",
+    "dungeon","matrix","palace","neon","palace","cyber","matrix","foundry","sunset","classic","dungeon","classic",
+    "dungeon","matrix","neon","foundry","sunset","palace","cyber","classic","foundry","dungeon","neon","cyber","matrix",
+    "palace","sunset","palace","neon","classic","cyber","matrix","foundry","dungeon","sunset","neon","sunset","cyber",
+    "palace","matrix","foundry","classic","dungeon","classic","foundry","matrix","neon"
+   ],
+   "seed": "ABC123",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  },
+  {
+   "backdropChapter": [
+    0,0,1,1,2,2,2,3,3,4,4,5,5,5,6,6,7,7,7,8,8,9,9,10,10,11,11,11,12,12,13,13,13,14,14,14,15,15,16,16,17,17,17,18,18,18,
+    19,19,19,20,20,20,21,21,22,22,22,23,23,23
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "neon","cyber","classic","palace","foundry","dungeon","matrix","sunset","classic","dungeon","palace","cyber",
+    "sunset","matrix","neon","foundry","palace","cyber","dungeon","neon","sunset","matrix","classic","foundry","palace",
+    "sunset","neon","foundry","classic","dungeon","matrix","cyber","classic","cyber","palace","sunset","neon","matrix",
+    "foundry","dungeon","foundry","matrix","classic","dungeon","palace","cyber","neon","sunset","foundry","classic",
+    "palace","matrix","cyber","neon","sunset","dungeon","foundry","cyber","sunset","dungeon"
+   ],
+   "seed": "ZZ9QXK",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  },
+  {
+   "backdropChapter": [
+    0,0,1,1,1,2,2,2,3,3,3,4,4,5,5,5,6,6,7,7,8,8,8,9,9,10,10,11,11,11,12,12,12,13,13,14,14,14,15,15,16,16,16,17,17,18,18,
+    18,19,19,19,20,20,21,21,21,22,22,22,23
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "sunset","dungeon","foundry","matrix","neon","palace","classic","cyber","dungeon","palace","matrix","classic",
+    "neon","sunset","foundry","cyber","matrix","foundry","neon","palace","classic","cyber","sunset","dungeon","neon",
+    "dungeon","foundry","matrix","classic","cyber","sunset","palace","dungeon","sunset","neon","cyber","foundry",
+    "palace","classic","matrix","foundry","matrix","palace","sunset","neon","dungeon","cyber","classic","sunset",
+    "cyber","dungeon","classic","palace","matrix","neon","foundry","cyber","classic","dungeon","neon"
+   ],
+   "seed": "D261128",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  },
+  {
+   "backdropChapter": [
+    0,0,0,1,1,1,2,2,2,3,3,4,4,5,5,5,6,6,6,7,7,7,8,8,8,9,9,10,10,10,11,11,12,12,13,13,13,14,14,14,15,15,15,16,16,17,17,
+    18,18,19,19,19,20,20,20,21,21,21,22,22
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "dungeon","classic","neon","palace","cyber","matrix","foundry","sunset","neon","sunset","matrix","cyber","classic",
+    "palace","foundry","dungeon","palace","foundry","dungeon","classic","neon","cyber","sunset","matrix","dungeon",
+    "neon","cyber","matrix","palace","classic","foundry","sunset","neon","foundry","matrix","sunset","dungeon","palace",
+    "classic","cyber","palace","cyber","classic","neon","sunset","foundry","dungeon","matrix","sunset","neon","classic",
+    "matrix","dungeon","cyber","foundry","palace","neon","palace","matrix","classic"
+   ],
+   "seed": "LODERUN8",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  },
+  {
+   "backdropChapter": [
+    0,0,0,1,1,1,2,2,3,3,3,4,4,5,5,6,6,7,7,7,8,8,9,9,10,10,11,11,11,12,12,12,13,13,14,14,15,15,16,16,16,17,17,18,18,19,
+    19,20,20,20,21,21,22,22,22,23,23,23,24,24
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "palace","sunset","dungeon","foundry","neon","classic","cyber","matrix","cyber","matrix","foundry","neon","classic",
+    "dungeon","palace","sunset","dungeon","neon","classic","palace","foundry","sunset","cyber","matrix","dungeon",
+    "matrix","cyber","foundry","sunset","classic","palace","neon","sunset","classic","neon","foundry","dungeon","cyber",
+    "palace","matrix","classic","palace","foundry","cyber","dungeon","neon","sunset","matrix","foundry","dungeon",
+    "neon","classic","matrix","cyber","palace","sunset","foundry","palace","dungeon","neon"
+   ],
+   "seed": "A",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  },
+  {
+   "backdropChapter": [
+    0,0,0,1,1,1,2,2,3,3,4,4,5,5,5,6,6,7,7,7,8,8,9,9,9,10,10,11,11,12,12,13,13,13,14,14,14,15,15,16,16,17,17,17,18,18,19,
+    19,20,20,21,21,22,22,23,23,23,24,24,24
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "sunset","foundry","palace","cyber","classic","neon","matrix","dungeon","palace","dungeon","classic","matrix",
+    "sunset","neon","cyber","foundry","matrix","dungeon","sunset","cyber","palace","neon","classic","foundry","neon",
+    "palace","foundry","classic","dungeon","sunset","matrix","cyber","foundry","neon","cyber","sunset","palace",
+    "classic","dungeon","matrix","sunset","palace","matrix","cyber","neon","classic","foundry","dungeon","sunset",
+    "matrix","palace","dungeon","neon","foundry","classic","cyber","palace","sunset","cyber","foundry"
+   ],
+   "seed": "BP4STZZ9",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  },
+  {
+   "backdropChapter": [
+    0,0,1,1,1,2,2,3,3,3,4,4,5,5,6,6,6,7,7,7,8,8,9,9,9,10,10,10,11,11,12,12,12,13,13,13,14,14,14,15,15,16,16,17,17,18,18,
+    18,19,19,20,20,21,21,21,22,22,23,23,24
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "sunset","matrix","dungeon","classic","cyber","palace","neon","foundry","cyber","foundry","matrix","dungeon",
+    "sunset","neon","palace","classic","palace","sunset","foundry","neon","classic","cyber","dungeon","matrix",
+    "dungeon","classic","neon","matrix","palace","foundry","sunset","cyber","sunset","neon","classic","cyber","dungeon",
+    "foundry","palace","matrix","neon","cyber","dungeon","foundry","palace","matrix","sunset","classic","sunset",
+    "palace","matrix","neon","foundry","classic","cyber","dungeon","palace","neon","foundry","dungeon"
+   ],
+   "seed": "",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  },
+  {
+   "backdropChapter": [
+    0,0,1,1,2,2,2,3,3,3,4,4,5,5,5,6,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,13,14,14,14,15,15,16,16,16,17,17,17,18,18,
+    19,19,19,20,20,20,21,21,22,22,22,23,23,23
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "foundry","palace","cyber","matrix","neon","sunset","dungeon","classic","cyber","foundry","classic","matrix",
+    "sunset","palace","neon","dungeon","foundry","sunset","neon","matrix","cyber","palace","dungeon","classic","cyber",
+    "neon","sunset","palace","dungeon","matrix","classic","foundry","cyber","sunset","neon","classic","foundry",
+    "matrix","dungeon","palace","dungeon","cyber","sunset","neon","matrix","classic","foundry","palace","cyber",
+    "palace","sunset","dungeon","neon","foundry","matrix","classic","matrix","dungeon","classic","cyber"
+   ],
+   "seed": "DEMO42",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  },
+  {
+   "backdropChapter": [
+    0,0,1,1,1,2,2,2,3,3,3,4,4,4,5,5,6,6,6,7,7,8,8,9,9,9,10,10,11,11,12,12,13,13,13,14,14,14,15,15,16,16,16,17,17,18,18,
+    18,19,19,20,20,20,21,21,22,22,23,23,24
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "palace","neon","cyber","classic","dungeon","matrix","sunset","foundry","classic","sunset","dungeon","foundry",
+    "neon","palace","matrix","cyber","matrix","neon","palace","cyber","dungeon","sunset","foundry","classic","dungeon",
+    "foundry","cyber","neon","sunset","palace","matrix","classic","dungeon","classic","cyber","matrix","sunset",
+    "foundry","neon","palace","matrix","dungeon","sunset","foundry","classic","cyber","neon","palace","classic","cyber",
+    "matrix","sunset","dungeon","neon","palace","foundry","cyber","sunset","classic","foundry"
+   ],
+   "seed": "Q",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  },
+  {
+   "backdropChapter": [
+    0,0,1,1,1,2,2,2,3,3,3,4,4,5,5,5,6,6,7,7,7,8,8,8,9,9,9,10,10,11,11,11,12,12,12,13,13,13,14,14,15,15,15,16,16,16,17,
+    17,17,18,18,18,19,19,20,20,21,21,22,22
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "classic","sunset","foundry","cyber","matrix","neon","dungeon","palace","matrix","classic","cyber","dungeon",
+    "palace","foundry","neon","sunset","dungeon","classic","sunset","neon","palace","foundry","cyber","matrix","palace",
+    "foundry","cyber","matrix","neon","sunset","classic","dungeon","classic","neon","palace","dungeon","foundry",
+    "matrix","cyber","sunset","classic","sunset","dungeon","palace","matrix","neon","foundry","cyber","sunset",
+    "classic","dungeon","matrix","palace","neon","cyber","foundry","neon","sunset","classic","palace"
+   ],
+   "seed": "HELLO",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  },
+  {
+   "backdropChapter": [
+    0,0,1,1,2,2,3,3,4,4,4,5,5,5,6,6,6,7,7,8,8,8,9,9,10,10,10,11,11,11,12,12,12,13,13,13,14,14,15,15,15,16,16,16,17,17,
+    17,18,18,19,19,19,20,20,21,21,21,22,22,23
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "cyber","dungeon","sunset","neon","foundry","matrix","classic","palace","classic","palace","foundry","sunset",
+    "matrix","dungeon","cyber","neon","foundry","dungeon","neon","matrix","palace","classic","sunset","cyber","palace",
+    "foundry","matrix","dungeon","cyber","neon","sunset","classic","palace","classic","dungeon","cyber","foundry",
+    "sunset","matrix","neon","palace","dungeon","cyber","foundry","neon","matrix","sunset","classic","palace","neon",
+    "foundry","classic","dungeon","sunset","matrix","cyber","foundry","cyber","classic","dungeon"
+   ],
+   "seed": "23456789",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  },
+  {
+   "backdropChapter": [
+    0,0,1,1,2,2,2,3,3,3,4,4,4,5,5,5,6,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,13,14,14,14,15,15,16,16,17,17,17,18,18,19,
+    19,20,20,21,21,22,22,22,23,23,23,24,24
+   ],
+   "chapter": [
+    0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,
+    42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+   ],
+   "first": [
+    1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+    1,1
+   ],
+   "key": [
+    "dungeon","palace","foundry","sunset","neon","cyber","classic","matrix","neon","sunset","cyber","classic","dungeon",
+    "foundry","palace","matrix","sunset","cyber","neon","foundry","classic","dungeon","matrix","palace","sunset",
+    "dungeon","matrix","foundry","neon","cyber","palace","classic","sunset","dungeon","classic","foundry","neon",
+    "palace","cyber","matrix","sunset","cyber","palace","foundry","neon","classic","dungeon","matrix","neon","palace",
+    "sunset","cyber","classic","dungeon","foundry","matrix","cyber","foundry","matrix","dungeon"
+   ],
+   "seed": "XYZ",
+   "visit": [
+    0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,
+    7,7
+   ]
+  }
+ ]
+}

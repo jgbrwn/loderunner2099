@@ -1,0 +1,604 @@
+{
+ "attempts": [
+  {
+   "digests": [
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 7,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":0,"x":17,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":80,"carry":-1,"carryAge":0,"carryTimer":0,"cx":15,"cy":5,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":-8,"px":360,"py":111,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [],
+     "players": [
+      {"acc":40,"alive":true,"cx":3,"cy":12,"digTicks":0,"digX":0,"digY":0,"facing":-1,"id":0,"mode":"run","ox":-8,"oy":0,"prevDigL":false,"prevDigR":false,"prevVert":null,"px":66,"py":288,"respawnTicks":0,"score":0,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":0}
+     ],
+     "rngState": 944565351,
+     "started": true,
+     "status": "playing",
+     "t": 120
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 6,
+     "golds": [
+      {"assisted":false,"carriedBy":0,"collected":false,"id":0,"x":17,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":160,"carry":0,"carryAge":0,"carryTimer":11,"cx":18,"cy":6,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":8,"px":432,"py":151,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [],
+     "players": [
+      {"acc":80,"alive":true,"cx":6,"cy":12,"digTicks":0,"digX":0,"digY":0,"facing":1,"id":0,"mode":"climb","ox":0,"oy":0,"prevDigL":false,"prevDigR":false,"prevVert":"U","px":142,"py":288,"respawnTicks":0,"score":250,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":4}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 240
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 6,
+     "golds": [
+      {"assisted":false,"carriedBy":0,"collected":false,"id":0,"x":17,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":230,"carry":0,"carryAge":0,"carryTimer":6,"cx":17,"cy":9,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":1,"oy":0,"px":408,"py":214,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [],
+     "players": [
+      {"acc":120,"alive":true,"cx":10,"cy":8,"digTicks":0,"digX":0,"digY":0,"facing":1,"id":0,"mode":"climb","ox":0,"oy":-8,"prevDigL":false,"prevDigR":false,"prevVert":"U","px":240,"py":186,"respawnTicks":0,"score":250,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":0}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 360
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 5,
+     "golds": [
+      {"assisted":false,"carriedBy":0,"collected":false,"id":0,"x":17,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":310,"carry":0,"carryAge":0,"carryTimer":2,"cx":17,"cy":6,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":7,"oy":0,"px":416,"py":144,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [],
+     "players": [
+      {"acc":160,"alive":true,"cx":7,"cy":6,"digTicks":0,"digX":0,"digY":0,"facing":1,"id":0,"mode":"climb","ox":0,"oy":-4,"prevDigL":false,"prevDigR":false,"prevVert":"U","px":168,"py":142,"respawnTicks":0,"score":500,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":0}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 480
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 4,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":0,"x":16,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":390,"carry":-1,"carryAge":0,"carryTimer":0,"cx":15,"cy":4,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":-9,"px":360,"py":88,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [],
+     "players": [
+      {"acc":848,"alive":true,"cx":11,"cy":6,"digTicks":0,"digX":0,"digY":0,"facing":1,"id":0,"mode":"fall","ox":0,"oy":-6,"prevDigL":false,"prevDigR":false,"prevVert":"D","px":264,"py":136,"respawnTicks":0,"score":750,"startX":3,"startY":14,"vertBuf":"D","vertBufTicks":0}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 600
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 4,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":0,"x":16,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":470,"carry":-1,"carryAge":0,"carryTimer":0,"cx":14,"cy":6,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":-1,"oy":0,"px":336,"py":144,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [],
+     "players": [
+      {"acc":498,"alive":true,"cx":13,"cy":14,"digTicks":0,"digX":0,"digY":0,"facing":1,"id":0,"mode":"run","ox":11,"oy":0,"prevDigL":false,"prevDigR":false,"prevVert":null,"px":321,"py":336,"respawnTicks":0,"score":750,"startX":3,"startY":14,"vertBuf":"D","vertBufTicks":0}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 720
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 3,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":0,"x":16,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":495,"carry":-1,"carryAge":0,"carryTimer":0,"cx":11,"cy":11,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":9,"px":264,"py":271,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [],
+     "players": [
+      {"acc":538,"alive":true,"cx":22,"cy":14,"digTicks":0,"digX":0,"digY":0,"facing":1,"id":0,"mode":"run","ox":-5,"oy":0,"prevDigL":false,"prevDigR":false,"prevVert":null,"px":521,"py":336,"respawnTicks":0,"score":1000,"startX":3,"startY":14,"vertBuf":"D","vertBufTicks":0}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 840
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 3,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":0,"x":16,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":343,"carry":-1,"carryAge":0,"carryTimer":0,"cx":15,"cy":14,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":-2,"oy":10,"px":356,"py":344,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [{"by":0,"ticks":362,"total":390,"x":15,"y":15}],
+     "players": [
+      {"acc":240,"alive":true,"cx":18,"cy":14,"digTicks":0,"digX":15,"digY":15,"facing":1,"id":0,"mode":"run","ox":-3,"oy":0,"prevDigL":false,"prevDigR":false,"prevVert":null,"px":427,"py":336,"respawnTicks":0,"score":1000,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":0}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 960
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 3,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":0,"x":16,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":15,"cy":15,"dir":null,"escapeTicks":0,"facing":1,"holeX":15,"holeY":15,"id":0,"mode":"trapped","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":360,"py":360,"spawnTicks":0,"trapTicks":159}
+     ],
+     "holes": [{"by":0,"ticks":242,"total":390,"x":15,"y":15}],
+     "players": [
+      {"acc":280,"alive":true,"cx":14,"cy":11,"digTicks":0,"digX":15,"digY":15,"facing":-1,"id":0,"mode":"run","ox":-3,"oy":0,"prevDigL":false,"prevDigR":false,"prevVert":null,"px":335,"py":264,"respawnTicks":0,"score":1075,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":0}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 1080
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 2,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":0,"x":16,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":15,"cy":15,"dir":null,"escapeTicks":0,"facing":1,"holeX":15,"holeY":15,"id":0,"mode":"trapped","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":360,"py":360,"spawnTicks":0,"trapTicks":39}
+     ],
+     "holes": [{"by":0,"ticks":122,"total":390,"x":15,"y":15}],
+     "players": [
+      {"acc":980,"alive":true,"cx":19,"cy":12,"digTicks":0,"digX":15,"digY":15,"facing":1,"id":0,"mode":"fall","ox":0,"oy":-1,"prevDigL":false,"prevDigR":false,"prevVert":"D","px":456,"py":285,"respawnTicks":0,"score":1325,"startX":3,"startY":14,"vertBuf":"D","vertBufTicks":2}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 1200
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 2,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":0,"x":16,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":654,"carry":-1,"carryAge":0,"carryTimer":0,"cx":16,"cy":13,"dir":"U","escapeTicks":29,"facing":1,"holeX":-1,"holeY":15,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":-2,"px":384,"py":311,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [{"by":0,"ticks":2,"total":390,"x":15,"y":15}],
+     "players": [
+      {"acc":6,"alive":true,"cx":21,"cy":9,"digTicks":0,"digX":15,"digY":15,"facing":-1,"id":0,"mode":"run","ox":0,"oy":2,"prevDigL":false,"prevDigR":false,"prevVert":null,"px":504,"py":220,"respawnTicks":0,"score":1325,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":0}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 1320
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 1,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":0,"x":16,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":734,"carry":-1,"carryAge":0,"carryTimer":0,"cx":13,"cy":11,"dir":"L","escapeTicks":29,"facing":-1,"holeX":-1,"holeY":15,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":6,"oy":0,"px":319,"py":264,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [],
+     "players": [
+      {"acc":46,"alive":true,"cx":17,"cy":6,"digTicks":0,"digX":15,"digY":15,"facing":1,"id":0,"mode":"run","ox":-2,"oy":0,"prevDigL":false,"prevDigR":false,"prevVert":null,"px":404,"py":144,"respawnTicks":0,"score":1575,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":0}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 1440
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 1,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":0,"x":16,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":814,"carry":-1,"carryAge":0,"carryTimer":0,"cx":13,"cy":9,"dir":"D","escapeTicks":29,"facing":-1,"holeX":-1,"holeY":15,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":10,"px":312,"py":225,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [],
+     "players": [
+      {"acc":406,"alive":true,"cx":21,"cy":7,"digTicks":0,"digX":15,"digY":15,"facing":1,"id":0,"mode":"climb","ox":0,"oy":-7,"prevDigL":false,"prevDigR":false,"prevVert":"U","px":504,"py":163,"respawnTicks":0,"score":1575,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":0}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 1560
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": false,
+     "goldRemaining": 1,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":0,"x":16,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":894,"carry":-1,"carryAge":0,"carryTimer":0,"cx":13,"cy":10,"dir":"U","escapeTicks":29,"facing":-1,"holeX":-1,"holeY":15,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":-2,"px":312,"py":239,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [],
+     "players": [
+      {"acc":446,"alive":true,"cx":25,"cy":2,"digTicks":0,"digX":15,"digY":15,"facing":1,"id":0,"mode":"run","ox":-9,"oy":0,"prevDigL":false,"prevDigR":false,"prevVert":null,"px":589,"py":48,"respawnTicks":0,"score":1575,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":0}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 1680
+    },
+    {
+     "assistStuck": 0,
+     "courier": -1,
+     "exitsRevealed": true,
+     "goldRemaining": 0,
+     "golds": [
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":0,"x":16,"y":6},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":2,"x":22,"y":14},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":3,"x":26,"y":2},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":4,"x":12,"y":11},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+      {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+     ],
+     "guards": [
+      {"acc":974,"carry":-1,"carryAge":0,"carryTimer":0,"cx":13,"cy":9,"dir":"U","escapeTicks":29,"facing":-1,"holeX":-1,"holeY":15,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":6,"px":312,"py":222,"spawnTicks":0,"trapTicks":0}
+     ],
+     "holes": [],
+     "players": [
+      {"acc":486,"alive":true,"cx":19,"cy":2,"digTicks":0,"digX":15,"digY":15,"facing":-1,"id":0,"mode":"climb","ox":0,"oy":-11,"prevDigL":false,"prevDigR":false,"prevVert":"U","px":456,"py":39,"respawnTicks":0,"score":1825,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":2}
+     ],
+     "rngState": 2776131164,
+     "started": true,
+     "status": "playing",
+     "t": 1800
+    }
+   ],
+   "events": [
+    {"climb":false,"p":0,"t":"step","tick":8},{"climb":false,"p":0,"t":"step","tick":22},
+    {"climb":false,"p":0,"t":"step","tick":36},{"climb":true,"p":0,"t":"step","tick":51},
+    {"climb":true,"p":0,"t":"step","tick":66},{"climb":false,"p":0,"t":"step","tick":80},
+    {"climb":false,"p":0,"t":"step","tick":95},{"climb":false,"p":0,"t":"step","tick":109},
+    {"climb":false,"p":0,"t":"step","tick":123},{"climb":false,"p":0,"t":"step","tick":138},
+    {"climb":false,"p":0,"t":"step","tick":152},{"p":0,"t":"gold","tick":152,"x":0,"y":12},
+    {"amount":250,"p":0,"t":"score","tick":152},{"climb":false,"p":0,"t":"step","tick":161},
+    {"climb":false,"p":0,"t":"step","tick":176},{"climb":false,"p":0,"t":"step","tick":190},
+    {"climb":false,"p":0,"t":"step","tick":204},{"g":0,"t":"guardGold","tick":207,"x":17,"y":6},
+    {"climb":false,"p":0,"t":"step","tick":219},{"climb":false,"p":0,"t":"step","tick":233},
+    {"climb":true,"p":0,"t":"step","tick":248},{"climb":true,"p":0,"t":"step","tick":263},
+    {"climb":false,"p":0,"t":"step","tick":276},{"climb":false,"p":0,"t":"step","tick":291},
+    {"climb":false,"p":0,"t":"step","tick":305},{"climb":false,"p":0,"t":"step","tick":320},
+    {"climb":true,"p":0,"t":"step","tick":335},{"climb":true,"p":0,"t":"step","tick":349},
+    {"climb":true,"p":0,"t":"step","tick":363},{"climb":false,"p":0,"t":"step","tick":378},
+    {"climb":false,"p":0,"t":"step","tick":392},{"climb":false,"p":0,"t":"step","tick":407},
+    {"climb":false,"p":0,"t":"step","tick":421},{"climb":false,"p":0,"t":"step","tick":435},
+    {"p":0,"t":"gold","tick":435,"x":5,"y":7},{"amount":250,"p":0,"t":"score","tick":435},
+    {"climb":false,"p":0,"t":"step","tick":442},{"climb":false,"p":0,"t":"step","tick":456},
+    {"climb":true,"p":0,"t":"step","tick":471},{"climb":true,"p":0,"t":"step","tick":486},
+    {"climb":true,"p":0,"t":"step","tick":500},{"g":0,"t":"goldDrop","tick":514,"x":16,"y":6},
+    {"climb":true,"p":0,"t":"step","tick":515},{"climb":false,"p":0,"t":"step","tick":528},
+    {"p":0,"t":"gold","tick":528,"x":8,"y":3},{"amount":250,"p":0,"t":"score","tick":528},
+    {"climb":false,"p":0,"t":"step","tick":543},{"climb":false,"p":0,"t":"step","tick":557},
+    {"climb":false,"p":0,"t":"step","tick":572},{"p":0,"t":"fall","tick":572},{"p":0,"t":"land","tick":685},
+    {"climb":false,"p":0,"t":"step","tick":692},{"climb":false,"p":0,"t":"step","tick":706},
+    {"climb":false,"p":0,"t":"step","tick":721},{"climb":false,"p":0,"t":"step","tick":735},
+    {"climb":false,"p":0,"t":"step","tick":750},{"climb":false,"p":0,"t":"step","tick":764},
+    {"climb":false,"p":0,"t":"step","tick":778},{"climb":false,"p":0,"t":"step","tick":793},
+    {"climb":false,"p":0,"t":"step","tick":807},{"climb":false,"p":0,"t":"step","tick":822},
+    {"climb":false,"p":0,"t":"step","tick":836},{"p":0,"t":"gold","tick":836,"x":22,"y":14},
+    {"amount":250,"p":0,"t":"score","tick":836},{"climb":false,"p":0,"t":"step","tick":845},
+    {"climb":false,"p":0,"t":"step","tick":862},{"climb":false,"p":0,"t":"step","tick":876},
+    {"climb":false,"p":0,"t":"step","tick":891},{"climb":false,"p":0,"t":"step","tick":905},
+    {"climb":false,"p":0,"t":"step","tick":919},{"p":0,"t":"digStart","tick":920,"ticks":13,"x":15,"y":15},
+    {"t":"holeOpen","tick":933,"x":15,"y":15},{"climb":false,"p":0,"t":"step","tick":941},
+    {"climb":false,"p":0,"t":"step","tick":955},{"g":0,"t":"trap","tick":966,"x":15,"y":15},
+    {"amount":75,"p":0,"t":"score","tick":966},{"climb":false,"p":0,"t":"step","tick":969},
+    {"climb":false,"p":0,"t":"step","tick":971},{"climb":false,"p":0,"t":"step","tick":986},
+    {"climb":false,"p":0,"t":"step","tick":1000},{"climb":true,"p":0,"t":"step","tick":1014},
+    {"climb":true,"p":0,"t":"step","tick":1029},{"climb":true,"p":0,"t":"step","tick":1043},
+    {"climb":false,"p":0,"t":"step","tick":1058},{"climb":false,"p":0,"t":"step","tick":1072},
+    {"climb":false,"p":0,"t":"step","tick":1086},{"climb":false,"p":0,"t":"step","tick":1101},
+    {"p":0,"t":"gold","tick":1101,"x":12,"y":11},{"amount":250,"p":0,"t":"score","tick":1101},
+    {"climb":false,"p":0,"t":"step","tick":1104},{"climb":false,"p":0,"t":"step","tick":1118},
+    {"climb":false,"p":0,"t":"step","tick":1133},{"climb":false,"p":0,"t":"step","tick":1147},
+    {"climb":false,"p":0,"t":"step","tick":1161},{"climb":false,"p":0,"t":"step","tick":1176},
+    {"climb":false,"p":0,"t":"step","tick":1190},{"p":0,"t":"fall","tick":1191},{"p":0,"t":"land","tick":1222},
+    {"climb":false,"p":0,"t":"step","tick":1228},{"climb":false,"p":0,"t":"step","tick":1243},
+    {"climb":true,"p":0,"t":"step","tick":1258},{"climb":true,"p":0,"t":"step","tick":1272},
+    {"climb":true,"p":0,"t":"step","tick":1286},{"climb":true,"p":0,"t":"step","tick":1301},
+    {"climb":true,"p":0,"t":"step","tick":1315},{"t":"holeFill","tick":1322,"x":15,"y":15},
+    {"climb":false,"p":0,"t":"step","tick":1329},{"climb":false,"p":0,"t":"step","tick":1344},
+    {"climb":false,"p":0,"t":"step","tick":1358},{"climb":true,"p":0,"t":"step","tick":1373},
+    {"climb":true,"p":0,"t":"step","tick":1387},{"climb":true,"p":0,"t":"step","tick":1401},
+    {"climb":false,"p":0,"t":"step","tick":1416},{"climb":false,"p":0,"t":"step","tick":1430},
+    {"p":0,"t":"gold","tick":1430,"x":16,"y":6},{"amount":250,"p":0,"t":"score","tick":1430},
+    {"climb":false,"p":0,"t":"step","tick":1434},{"climb":false,"p":0,"t":"step","tick":1449},
+    {"climb":true,"p":0,"t":"step","tick":1463},{"climb":false,"p":0,"t":"step","tick":1478},
+    {"p":0,"t":"fall","tick":1478},{"p":0,"t":"land","tick":1499},{"climb":false,"p":0,"t":"step","tick":1506},
+    {"climb":false,"p":0,"t":"step","tick":1520},{"climb":true,"p":0,"t":"step","tick":1535},
+    {"climb":true,"p":0,"t":"step","tick":1549},{"climb":true,"p":0,"t":"step","tick":1564},
+    {"climb":true,"p":0,"t":"step","tick":1578},{"climb":true,"p":0,"t":"step","tick":1593},
+    {"climb":true,"p":0,"t":"step","tick":1607},{"climb":true,"p":0,"t":"step","tick":1621},
+    {"climb":false,"p":0,"t":"step","tick":1635},{"climb":false,"p":0,"t":"step","tick":1650},
+    {"climb":false,"p":0,"t":"step","tick":1664},{"climb":false,"p":0,"t":"step","tick":1678},
+    {"climb":false,"p":0,"t":"step","tick":1693},{"p":0,"t":"gold","tick":1693,"x":26,"y":2},
+    {"amount":250,"p":0,"t":"score","tick":1693},{"t":"exitReveal","tick":1693},
+    {"climb":false,"p":0,"t":"step","tick":1701},{"climb":false,"p":0,"t":"step","tick":1715},
+    {"climb":false,"p":0,"t":"step","tick":1729},{"climb":false,"p":0,"t":"step","tick":1744},
+    {"climb":false,"p":0,"t":"step","tick":1758},{"climb":false,"p":0,"t":"step","tick":1773},
+    {"climb":false,"p":0,"t":"step","tick":1787},{"climb":true,"p":0,"t":"step","tick":1801},
+    {"climb":true,"p":0,"t":"step","tick":1816},{"amount":1500,"p":0,"t":"score","tick":1822},
+    {"p":0,"t":"complete","tick":1822}
+   ],
+   "final": {
+    "assistStuck": 0,
+    "courier": -1,
+    "exitsRevealed": true,
+    "goldRemaining": 0,
+    "golds": [
+     {"assisted":false,"carriedBy":-1,"collected":true,"id":0,"x":16,"y":6},
+     {"assisted":false,"carriedBy":-1,"collected":true,"id":1,"x":8,"y":3},
+     {"assisted":false,"carriedBy":-1,"collected":true,"id":2,"x":22,"y":14},
+     {"assisted":false,"carriedBy":-1,"collected":true,"id":3,"x":26,"y":2},
+     {"assisted":false,"carriedBy":-1,"collected":true,"id":4,"x":12,"y":11},
+     {"assisted":false,"carriedBy":-1,"collected":true,"id":5,"x":0,"y":12},
+     {"assisted":false,"carriedBy":-1,"collected":true,"id":6,"x":5,"y":7}
+    ],
+    "guards": [
+     {"acc":522,"carry":-1,"carryAge":0,"carryTimer":0,"cx":13,"cy":10,"dir":"D","escapeTicks":29,"facing":-1,"holeX":-1,"holeY":15,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":-9,"px":312,"py":230,"spawnTicks":0,"trapTicks":0}
+    ],
+    "holes": [],
+    "players": [
+     {"acc":160,"alive":true,"cx":19,"cy":0,"digTicks":0,"digX":15,"digY":15,"facing":-1,"id":0,"mode":"run","ox":0,"oy":0,"prevDigL":false,"prevDigR":false,"prevVert":null,"px":456,"py":2,"respawnTicks":0,"score":3325,"startX":3,"startY":14,"vertBuf":"U","vertBufTicks":0}
+    ],
+    "rngState": 2776131164,
+    "started": true,
+    "status": "complete",
+    "t": 1822,
+    "tiles": [
+     "0000000000000000000600000000","0000000000000000000600000000","0000000000000000000600000000",
+     "0000000000000000000113111111","1130111311101113111003010000","0030000300000003000003010000",
+     "1111111311300003000113011311","0000000300301111113003011311","1111111111300000003003000300",
+     "1111111111300000003003000300","0000000000301310111113003111","1113113111000300000003003111",
+     "0003003000001111311003003000","1111113111101111311003003000","0000003000000000300003003000",
+     "1111111111111111122222111111"
+    ]
+   },
+   "initial": {
+    "assistStuck": 0,
+    "courier": -1,
+    "exitLadders": [{"x":19,"y":0},{"x":19,"y":1},{"x":19,"y":2}],
+    "exitsRevealed": false,
+    "goldRemaining": 7,
+    "golds": [
+     {"assisted":false,"carriedBy":-1,"collected":false,"id":0,"x":17,"y":6},
+     {"assisted":false,"carriedBy":-1,"collected":false,"id":1,"x":8,"y":3},
+     {"assisted":false,"carriedBy":-1,"collected":false,"id":2,"x":22,"y":14},
+     {"assisted":false,"carriedBy":-1,"collected":false,"id":3,"x":26,"y":2},
+     {"assisted":false,"carriedBy":-1,"collected":false,"id":4,"x":12,"y":11},
+     {"assisted":false,"carriedBy":-1,"collected":false,"id":5,"x":0,"y":12},
+     {"assisted":false,"carriedBy":-1,"collected":false,"id":6,"x":5,"y":7}
+    ],
+    "guards": [
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":16,"cy":3,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0}
+    ],
+    "holes": [],
+    "players": [
+     {"acc":0,"alive":true,"cx":3,"cy":14,"digTicks":0,"digX":0,"digY":0,"facing":1,"id":0,"mode":"idle","ox":0,"oy":0,"prevDigL":false,"prevDigR":false,"prevVert":null,"respawnTicks":0,"score":0,"startX":3,"startY":14,"vertBuf":null,"vertBufTicks":0}
+    ],
+    "reach": [
+     "0000000000000000000000000000","0000000000000000000000000000","0000000000000000000110111101",
+     "1100111001101110111000000000","0000000000000000000000000000","1101111011000000000110001011",
+     "0000000000001110100000000000","1111101011000000000000000000","0000000000000000000000000000",
+     "0000000000001010110110000011","1110110111000000000000000000","0000000000000011011000000000",
+     "0110110111100000000000000000","0000000000000000000000000000","1111110111111111011110010111",
+     "0000000000000000000000000000"
+    ],
+    "rngState": 944565351,
+    "started": false,
+    "status": "playing",
+    "t": 0,
+    "tiles": [
+     "0000000000000000000000000000","0000000000000000000000000000","0000000000000000000000000000",
+     "0000000000000000000113111111","1130111311101113111003010000","0030000300000003000003010000",
+     "1111111311300003000113011311","0000000300301111113003011311","1111111111300000003003000300",
+     "1111111111300000003003000300","0000000000301310111113003111","1113113111000300000003003111",
+     "0003003000001111311003003000","1111113111101111311003003000","0000003000000000300003003000",
+     "1111111111111111122222111111"
+    ]
+   },
+   "inputs": [
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCEEEEEEEEEEEEEEEEEEEEEEEEEEEEEECCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEECCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIICCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCBBBBBBEEEEEEBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBQQQQQQQQQQQCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCIIIIIIIIIIIIIIIIIIIIIIIICCCCCCCCCCCCCCCCCCCCCCCCCCCCCCEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCIIIIIIIIIIIIIIIIIICCCCCCCCCCCCIIIIIIIIIIIIIIIIIICCCCCCCCCCCCCCCCCCCCCCCCEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEECCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBEEEEEEEEEEEEEEEEEEEEEEEEBBBBBB"
+   ]
+  }
+ ],
+ "difficulty": "easy",
+ "digestEvery": 120,
+ "driver": "bot",
+ "level": 4,
+ "map": {
+  "buriedGoldPositions": [],
+  "corridorGoldPositions": [],
+  "enemyAssistedGoldPositions": [],
+  "enemyAssistedSpawns": [],
+  "enemyStarts": [{"x":16,"y":3}],
+  "exitLadders": [{"x":19,"y":0},{"x":19,"y":1},{"x":19,"y":2}],
+  "goldDropCells": [
+   {"x":19,"y":2},{"x":20,"y":2},{"x":22,"y":2},{"x":23,"y":2},{"x":24,"y":2},{"x":25,"y":2},{"x":27,"y":2},
+   {"x":0,"y":3},{"x":1,"y":3},{"x":4,"y":3},{"x":5,"y":3},{"x":6,"y":3},{"x":9,"y":3},{"x":10,"y":3},{"x":12,"y":3},
+   {"x":13,"y":3},{"x":14,"y":3},{"x":16,"y":3},{"x":17,"y":3},{"x":18,"y":3},{"x":0,"y":5},{"x":1,"y":5},{"x":3,"y":5},
+   {"x":4,"y":5},{"x":5,"y":5},{"x":6,"y":5},{"x":8,"y":5},{"x":9,"y":5},{"x":19,"y":5},{"x":20,"y":5},{"x":24,"y":5},
+   {"x":26,"y":5},{"x":27,"y":5},{"x":12,"y":6},{"x":13,"y":6},{"x":14,"y":6},{"x":16,"y":6},{"x":0,"y":7},
+   {"x":1,"y":7},{"x":2,"y":7},{"x":3,"y":7},{"x":4,"y":7},{"x":6,"y":7},{"x":8,"y":7},{"x":9,"y":7},{"x":12,"y":9},
+   {"x":14,"y":9},{"x":16,"y":9},{"x":17,"y":9},{"x":19,"y":9},{"x":20,"y":9},{"x":26,"y":9},{"x":27,"y":9},
+   {"x":0,"y":10},{"x":1,"y":10},{"x":2,"y":10},{"x":4,"y":10},{"x":5,"y":10},{"x":7,"y":10},{"x":8,"y":10},
+   {"x":9,"y":10},{"x":14,"y":11},{"x":15,"y":11},{"x":17,"y":11},{"x":18,"y":11},{"x":1,"y":12},{"x":2,"y":12},
+   {"x":4,"y":12},{"x":5,"y":12},{"x":7,"y":12},{"x":8,"y":12},{"x":9,"y":12},{"x":10,"y":12},{"x":0,"y":14},
+   {"x":1,"y":14},{"x":2,"y":14},{"x":3,"y":14},{"x":4,"y":14},{"x":5,"y":14},{"x":7,"y":14},{"x":8,"y":14},
+   {"x":9,"y":14},{"x":10,"y":14},{"x":11,"y":14},{"x":12,"y":14},{"x":13,"y":14},{"x":14,"y":14},{"x":15,"y":14},
+   {"x":17,"y":14},{"x":18,"y":14},{"x":19,"y":14},{"x":20,"y":14},{"x":23,"y":14},{"x":25,"y":14},{"x":26,"y":14},
+   {"x":27,"y":14}
+  ],
+  "goldPositions": [
+   {"x":17,"y":6},{"x":8,"y":3},{"x":22,"y":14},{"x":26,"y":2},{"x":12,"y":11},{"x":0,"y":12},{"x":5,"y":7}
+  ],
+  "height": 16,
+  "holeDurationMultiplier": 1,
+  "lastSection": null,
+  "playerStart": {"x":3,"y":14},
+  "tiles": [
+   "0000000000000000000000000000","0000000000000000000000000000","0000000000000000000000000070",
+   "0000000070000000000113111111","1130111311101113111003010000","0030000300000003000003010000",
+   "1111111311300003070113011311","0000070300301111113003011311","1111111111300000003003000300",
+   "1111111111300000003003000300","0000000000301310111113003111","1113113111007300000003003111",
+   "7003003000001111311003003000","1111113111101111311003003000","0000003000000000300003703000",
+   "1111111111111111122222111111"
+  ],
+  "width": 28
+ },
+ "name": "zz9qxk-easy-L4-bot-complete",
+ "options": {"enemySpeed":0.7,"holeTime":1.3,"players":1,"seed":"ZZ9QXK-L4"},
+ "players": 1,
+ "seed": "ZZ9QXK",
+ "simSeed": "ZZ9QXK-L4",
+ "ticks": 4000
+}

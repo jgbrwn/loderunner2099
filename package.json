@@ -7,7 +7,9 @@
     "dev": "vite --host 0.0.0.0 --port 8000",
     "build": "tsc && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 8000",
-    "test": "vitest run"
+    "test": "vitest run",
+    "compat:golden": "node compat/run.mjs golden",
+    "compat:art": "node compat/run.mjs art"
   },
   "devDependencies": {
     "canvas": "^3.2.1",
