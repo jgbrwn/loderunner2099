@@ -1,5 +1,6 @@
-// TV idle screen: after N minutes without input on the menu or a paused game. Neon scene, big clock,
-// Radio (Radio Paradise / SomaFM) now-playing card, slow drift + periodic relayout against burn-in. Any input returns.
+// TV idle screen: after N minutes without input on the menu, before a level starts, or on a paused/game-over game.
+// Neon scene, big clock, Radio (Radio Paradise / SomaFM) now-playing card, slow drift + periodic relayout against
+// burn-in. Any input returns.
 import type Phaser from 'phaser';
 import { getInput, ACTIONS } from '../input/InputManager';
 import { getSoundManager } from '../audio/SoundManager';
@@ -40,18 +41,28 @@ body.lr-idle-on #game-container{animation:lriBg 300s ease-in-out infinite altern
 `;
 
 interface Now { title: string; artist: string; coverUrl: string }
+interface IdleSceneManager { isActive(key: string): boolean; getScene(key: string): unknown }
+interface IdleGameScene {
+  paused?: boolean;
+  gameOver?: boolean;
+  boards?: { world: { started: boolean } }[];
+}
+
+/** Active gameplay stays awake; a level waiting for its first gameplay input is just as idle as the menu. */
+export function idleEligible(sm: IdleSceneManager): boolean {
+  if (sm.isActive('MenuScene')) return true;
+  if (!sm.isActive('GameScene')) return false;
+  const g = sm.getScene('GameScene') as IdleGameScene | undefined;
+  if (!g) return false;
+  return !!(g.paused || g.gameOver || (g.boards?.length && g.boards.every(b => !b.world.started)));
+}
 
 export function initIdle(game: Phaser.Game): { dismiss(): boolean; show(): void } {
   let last = Date.now(), el: HTMLDivElement | null = null, prevMode: string | null = null;
   let layout = 0, relayT = 0, npT = 0;
   const bump = () => { last = Date.now(); };
 
-  const eligible = (): boolean => {
-    const sm = game.scene;
-    if (sm.isActive('MenuScene')) return true;
-    if (sm.isActive('GameScene')) { const g = sm.getScene('GameScene') as any; return !!(g.paused || g.gameOver); }
-    return false;
-  };
+  const eligible = (): boolean => idleEligible(game.scene);
 
   const onKey = (e: Event) => {
     bump();
