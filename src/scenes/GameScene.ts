@@ -11,6 +11,7 @@ import { Hud } from '../graphics/Hud';
 import { computeLayout, reducedMotion, type FieldLayout } from '../graphics/Layout';
 import { CRTEffect } from '../graphics/CRTEffect';
 import { generateSeedCode } from '../utils/SeededRandom';
+import { levelSeed, shareQuery } from '../systems/Seed';
 import { getSoundManager, type MusicMode } from '../audio/SoundManager';
 import { getHighScores } from '../systems/HighScores';
 import { Settings } from '../systems/Settings';
@@ -218,7 +219,7 @@ export class GameScene extends Phaser.Scene {
     const next = this.resolveTheme(), v = this.resolveBgVariant();
     if (next !== this.theme || v % Background.variants(next) !== this.bgVariant % Background.variants(next)) this.applyTheme(next, v);
     if (this.artChoice === AUTO && (this.level === 1 || tourAt(this.seedCode, this.level).first)) this.showZone();
-    const gen = new LevelGenerator(`${this.seedCode}-L${this.level}`, this.difficulty, this.level);
+    const gen = new LevelGenerator(levelSeed(this.seedCode, this.level), this.difficulty, this.level);
     this.levelMap = gen.generateWithInfo().map;
     for (const b of this.boards) this.startWorld(b);
     this.transitioning = false;
@@ -232,7 +233,7 @@ export class GameScene extends Phaser.Scene {
     input.requireGameplayRelease(b.inputs);
     const d = DIFFICULTIES[this.difficulty];
     b.world = new World(this.levelMap, {
-      seed: `${this.seedCode}-L${this.level}`, players: b.inputs.length, enemySpeed: d.enemySpeed, holeTime: d.holeTime,
+      seed: levelSeed(this.seedCode, this.level), players: b.inputs.length, enemySpeed: d.enemySpeed, holeTime: d.holeTime,
     });
     b.acc = 0;
     b.waiting = false;
@@ -678,11 +679,7 @@ export class GameScene extends Phaser.Scene {
     tv.sendState(s);
   }
 
-  private shareParams(): URLSearchParams {
-    const p = new URLSearchParams({ seed: this.seedCode, diff: this.difficulty, g: '2' });
-    if (this.mode !== 'single') p.set('mode', this.mode);
-    return p;
-  }
+  private shareParams(): string { return shareQuery(this.seedCode, this.difficulty, this.mode); }
   private updateShareURL(): void {
     if (this.tvMode) return;
     window.history.replaceState({}, '', `${window.location.pathname}?${this.shareParams()}`);

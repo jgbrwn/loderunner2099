@@ -5,7 +5,9 @@ import { Rng } from '../graphics/color';
 export const AUTO = 'auto';
 /** Every environment participates in Auto Tour, including the Classic C64 palette. */
 export const TOUR_POOL = ['cyber', 'dungeon', 'palace', 'foundry', 'neon', 'matrix', 'sunset', 'classic'];
-const VERSION = 'art2';
+/** Hashed into the tour/backdrop order (compat contract, compat/SPEC.md); bumping it reshuffles every seed's tour. */
+export const ART_TOUR_VERSION = 'art2';
+const VERSION = ART_TOUR_VERSION;
 
 function hash(s: string): number {
   let h = 2166136261;

@@ -8,12 +8,14 @@ import { SeededRandom } from '../src/utils/SeededRandom';
 import { LevelGenerator, GENERATOR_VERSION } from '../src/level/LevelGenerator';
 import { maxEnemyAssistedGold } from '../src/level/SolvabilityChecker';
 import type { TileMap } from '../src/level/TileMap';
-import { World } from '../src/sim/World';
+import { World, ASSIST_MAX_CARRY_TICKS } from '../src/sim/World';
 import * as SimTypes from '../src/sim/types';
 import { NO_INPUT, type SimInput, type Dir, type SimEvent } from '../src/sim/types';
 import { botInput } from '../src/menu/bot';
 import { tourAt, backdropChapter, TOUR_POOL, AUTO } from '../src/systems/ArtTour';
-import { composeSong, composeMenu, stingerNotes, hashString as fnv1a, Rng as ComposerRng, type Song, type StingerKind } from '../src/audio/Composer';
+import { composeSong, composeMenu, stingerNotes, hashString as fnv1a, Rng as ComposerRng, COMPOSER_VERSION, type Song, type StingerKind } from '../src/audio/Composer';
+import { ART_TOUR_VERSION } from '../src/systems/ArtTour';
+import { normalizeSeed, dailySeed, levelSeed, shareUrl, shareQuery, SEED_MAX_LEN } from '../src/systems/Seed';
 import { Rng as ArtRng } from '../src/graphics/color';
 
 export const DIFFS = ['easy', 'normal', 'hard', 'ninja'] as const;
@@ -247,8 +249,49 @@ export function runTrace(c: TraceCase) {
   return { ...c, simSeed: opts.seed, options: opts, digestEvery: DIGEST_EVERY, map: mapJson(map), attempts };
 }
 
+// ------------------------------------------------------------------ contract constants
+/** Versions, grid/config, difficulty table, sim constants, tile ids, theme palettes — everything a port hard-codes. */
+function buildContract() {
+  const sim = Object.fromEntries(Object.entries(SimTypes).filter(([, v]) => typeof v === 'number' || (typeof v === 'object' && v !== null && !Array.isArray(v) && Object.values(v).every(x => typeof x === 'number'))));
+  const tileType = Object.fromEntries(Object.entries(TileType).filter(([k]) => isNaN(Number(k))));
+  const themes = Object.fromEntries(Object.entries(THEMES).map(([k, t]) => [k, { ...t }]));
+  return {
+    versions: { generator: GENERATOR_VERSION, composer: COMPOSER_VERSION, sim: SimTypes.SIM_VERSION, artTour: ART_TOUR_VERSION },
+    config: CONFIG, tileType, difficulties: DIFFICULTIES,
+    maxEnemyAssistedGold: Object.fromEntries(DIFFS.map(d => [d, maxEnemyAssistedGold(d)])),
+    // World-derived per-difficulty timings, read back from a real World (float evaluation order matters: e.g. normal
+    // trapTicks = round(345 * 0.7) = round(241.49999999999997) = 241, not 242)
+    worldDerived: Object.fromEntries(DIFFS.map(d => {
+      const w = new World(levelFor('ABC123', d, 1).info.map, { seed: 'contract', players: 1, enemySpeed: DIFFICULTIES[d].enemySpeed, holeTime: DIFFICULTIES[d].holeTime }) as any;
+      return [d, { guardSpeed: w.guardSpeed, holeTicks: w.holeTicks, trapTicks: w.trapTicks }];
+    })),
+    assistMaxCarryTicks: ASSIST_MAX_CARRY_TICKS,
+    sim, tourPool: TOUR_POOL, autoThemeKey: AUTO, themes,
+  };
+}
+
+// ------------------------------------------------------------------ seed codes
+const SEED_INPUTS = [
+  '', 'abc123', 'ABC123', ' a-b_c 1.2/3 ', 'lowercase8chars', 'TOOLONGSEED123', '!!!', 'ß', 'straße', 'ﬁx', 'ǆ1', 'İstanbul',
+  'café', 'ÀÉÎÕÜ', '１２３', 'Ⅻ', 'µ', 'ŉ', 'αβγ', 'D261128', 'zz9qxk', '12345678', '😀seed', 'a\u0000b', 'tab\tsep',
+];
+function buildSeed() {
+  const dates = ['2026-11-28T00:00:00Z', '2026-11-28T23:59:59.999Z', '2000-01-01T00:00:00Z', '2099-12-31T12:00:00Z', '2009-02-03T04:05:06Z', '2100-03-04T00:00:00Z'];
+  return {
+    maxLen: SEED_MAX_LEN,
+    normalize: SEED_INPUTS.map(input => ({ input, upper: input.toUpperCase(), out: normalizeSeed(input) })),
+    daily: dates.map(iso => ({ utc: iso, seed: dailySeed(new Date(iso)) })),
+    levelSeed: [['ABC123', 1], ['ABC123', 12], ['D261128', 100]].map(([s, l]) => ({ seed: s, level: l, out: levelSeed(s as string, l as number) })),
+    simSeed: 'World RNG seed = `${levelSeed}:sim` (e.g. ' + `${levelSeed('ABC123', 1)}:sim)`,
+    shareUrl: [['ABC123', 'normal'], ['ZZ9QXK', 'ninja']].map(([s, d]) => ({ seed: s, diff: d, out: shareUrl('https://example.com', s, d) })),
+    shareQuery: (['single', 'coop', 'versus'] as const).map(m => ({ seed: 'ABC123', diff: 'hard', mode: m, out: shareQuery('ABC123', 'hard', m) })),
+  };
+}
+
 // ------------------------------------------------------------------ registry
 export const GOLDEN: Record<string, () => unknown> = {
+  contract: buildContract,
+  seed: buildSeed,
   rng: buildRng,
   levels: () => buildLevels(),
   'levels-demo': buildDemoLevels,
@@ -257,5 +300,3 @@ export const GOLDEN: Record<string, () => unknown> = {
   'song-headers': buildSongHeaders,
   ...Object.fromEntries(TRACE_CASES.map(c => [`sim-${c.name}`, () => runTrace(c)])),
 };
-
-export const _unused = { CONFIG, THEMES, TileType, SimTypes, maxEnemyAssistedGold, AUTO };

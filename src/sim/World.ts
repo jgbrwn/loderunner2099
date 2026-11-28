@@ -8,7 +8,7 @@ import {
   type Actor, type Dir, type SimEvent, type SimGold, type SimGuard, type SimHole,
   type SimInput, type SimOptions, type SimPlayer, type SimStatus,
 } from './types';
-const ASSIST_MAX_CARRY_TICKS = 25 * TICK_HZ;
+export const ASSIST_MAX_CARRY_TICKS = 25 * TICK_HZ;
 import { classicGuardMove, bfsFirstDir, bfsDist, moveGraph } from './guardAI';
 
 const T = TileType;

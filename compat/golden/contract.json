@@ -1,0 +1,49 @@
+{
+ "assistMaxCarryTicks": 1500,
+ "autoThemeKey": "auto",
+ "config": {
+  "BASE_SPEED": 100,
+  "COLORS": {"BACKGROUND":657946,"BRICK":2759242,"BRICK_HARD":1710650,"EMPTY":657946,"ENEMY":16724787,"GOLD":16711935,"HUD_BG":657962,"HUD_TEXT":65535,"LADDER":65535,"PLAYER":65416,"POLE":6710937},
+  "DEFAULT_SPEED_INDEX": 2,
+  "DIG_DURATION": 12,
+  "ENEMY_ESCAPE_MS": 400,
+  "ENEMY_IN_HOLE_MS": 3500,
+  "ENEMY_SHAKE_MS": 800,
+  "ENEMY_SPAWN_DELAY": 180,
+  "FALL_SPEED": 140,
+  "GAME_HEIGHT": 540,
+  "GAME_WIDTH": 960,
+  "GRID_HEIGHT": 16,
+  "GRID_WIDTH": 28,
+  "HOLE_DURATION_MS": 5000,
+  "HOLE_WARNING_MS": 1000,
+  "HUD_HEIGHT": 28,
+  "MAX_ENEMIES": 5,
+  "SPEED_MULTIPLIERS": [0.5,0.75,1,1.25,1.5,2],
+  "TILE_SIZE": 32,
+  "VIEWPORT_HEIGHT": 540,
+  "VIEWPORT_WIDTH": 960
+ },
+ "difficulties": {
+  "easy": {"complexity":0.4,"enemies":[1,2],"enemySpeed":0.7,"gold":[5,8],"holeTime":1.3,"ladderDensity":0.8,"lastSection":0.05,"lives":5,"name":"EASY","trapBrickChance":0.05},
+  "hard": {"complexity":0.65,"enemies":[2,3],"enemySpeed":1.05,"gold":[9,13],"holeTime":0.95,"ladderDensity":0.47,"lastSection":0.12,"lives":9,"name":"HARD","trapBrickChance":0.11},
+  "ninja": {"complexity":0.9,"enemies":[3,5],"enemySpeed":1.3,"gold":[14,18],"holeTime":0.7,"ladderDensity":0.3,"lastSection":0.17,"lives":11,"name":"NINJA","trapBrickChance":0.175},
+  "normal": {"complexity":0.5,"enemies":[1,3],"enemySpeed":0.85,"gold":[6,10],"holeTime":1.15,"ladderDensity":0.65,"lastSection":0.08,"lives":7,"name":"NORMAL","trapBrickChance":0.075}
+ },
+ "maxEnemyAssistedGold": {"easy":1,"hard":1,"ninja":2,"normal":1},
+ "sim": {"DIG_TICKS":13,"FALL_SPEED":2333,"GUARD_RESPAWN_TICKS":120,"GUARD_SPAWN_ANIM_TICKS":30,"GUARD_SPEED_FACTOR":0.8,"HALF":12,"HOLE_TICKS":300,"HOLE_WARN_TICKS":60,"PLAYER_RESPAWN_TICKS":120,"RUN_SPEED":1667,"SCORE":{"GOLD":250,"GUARD_DEATH":75,"LEVEL":1500,"TRAP":75},"SIM_VERSION":1,"SUB":24,"TICK_HZ":60,"TICK_MS":16.666666666666668},
+ "themes": {
+  "classic": {"background":3483769,"brick":7102133,"brickHard":5263440,"enemy":6829867,"gold":12570226,"hudBg":3483769,"hudText":8044487,"id":"classic","ladder":8044487,"name":"CLASSIC C64","player":16777215,"pole":8421504},
+  "cyber": {"background":657946,"brick":2767466,"brickHard":1714762,"enemy":16724804,"glow":true,"gold":16711935,"hudBg":657962,"hudText":65535,"id":"cyber","ladder":65535,"name":"CYBER BLUE","player":65416,"pole":6710954},
+  "dungeon": {"background":723212,"brick":6968388,"brickHard":4869722,"enemy":16729139,"exitLadder":15253584,"glow":true,"gold":16763955,"hudBg":1314316,"hudText":16755285,"id":"dungeon","ladder":11039804,"material":"stone","name":"DUNGEON DEPTHS","player":6742271,"pole":11842756},
+  "foundry": {"background":329484,"brick":5660782,"brickHard":3816516,"enemy":16724804,"exitLadder":16773280,"glow":true,"gold":5636061,"hudBg":658450,"hudText":16755234,"id":"foundry","ladder":16755234,"material":"metal","name":"ORBITAL FOUNDRY","player":11075396,"pole":10134704},
+  "matrix": {"background":2560,"brick":13056,"brickHard":6656,"enemy":43520,"glow":true,"gold":8978312,"hudBg":4352,"hudText":65280,"id":"matrix","ladder":65280,"material":"code","name":"MATRIX","player":16777215,"pole":26112,"scanlines":true},
+  "neon": {"background":0,"brick":1710618,"brickHard":657930,"enemy":16711748,"exitLadder":10128639,"glow":true,"gold":16711816,"hudBg":657930,"hudText":16711816,"id":"neon","ladder":65535,"material":"glass","name":"NEON NOIR","player":16777215,"pole":3355443},
+  "palace": {"background":1511176,"brick":10123854,"brickHard":13616820,"enemy":15216736,"exitLadder":4251856,"glow":true,"gold":16773216,"hudBg":1708552,"hudText":15777888,"id":"palace","ladder":11565626,"material":"palace","name":"ANCIENT PALACE","player":4259760,"pole":13934656},
+  "sunset": {"background":1706538,"brick":4860474,"brickHard":2759210,"enemy":16729156,"glow":true,"gold":16776960,"hudBg":1706522,"hudText":16746564,"id":"sunset","ladder":16746564,"material":"chrome","name":"SUNSET CHROME","player":13421772,"pole":11167283}
+ },
+ "tileType": {"BRICK":1,"BRICK_HARD":2,"BRICK_TRAP":5,"EMPTY":0,"ENEMY":8,"GOLD":7,"HOLE":10,"LADDER":3,"LADDER_EXIT":6,"PLAYER":9,"POLE":4},
+ "tourPool": ["cyber","dungeon","palace","foundry","neon","matrix","sunset","classic"],
+ "versions": {"artTour":"art2","composer":2,"generator":2,"sim":1},
+ "worldDerived": {"easy":{"guardSpeed":934,"holeTicks":390,"trapTicks":273},"hard":{"guardSpeed":1400,"holeTicks":285,"trapTicks":200},"ninja":{"guardSpeed":1734,"holeTicks":210,"trapTicks":147},"normal":{"guardSpeed":1134,"holeTicks":345,"trapTicks":241}}
+}

@@ -2,6 +2,7 @@ import { CONFIG } from '../config';
 import Phaser from 'phaser';
 import { THEMES, DIFFICULTIES } from '../config';
 import { TileGraphics } from '../graphics/TileGraphics';
+import { normalizeSeed } from '../systems/Seed';
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -31,7 +32,7 @@ export class BootScene extends Phaser.Scene {
     new TileGraphics(this).generateTextures(THEMES.cyber);
     // Check for URL parameters
     const params = new URLSearchParams(window.location.hash.slice(1));
-    const seed = (params.get('seed') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    const seed = normalizeSeed(params.get('seed') || '');
     const rawDiff = params.get('diff') || '';
     const diff = DIFFICULTIES[rawDiff] ? rawDiff : 'normal';
     const rawMode = params.get('mode');

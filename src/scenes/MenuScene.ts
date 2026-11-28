@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { CONFIG, THEMES, DIFFICULTIES } from '../config';
 import { generateSeedCode } from '../utils/SeededRandom';
+import { SEED_RE, normalizeSeed, dailySeed, shareUrl as seedShareUrl } from '../systems/Seed';
 import { getSoundManager } from '../audio/SoundManager';
 import { getInput } from '../input/InputManager';
 import { getHighScores } from '../systems/HighScores';
@@ -13,14 +14,10 @@ import type { TVPairing } from '../platform/pairing';
 
 type Mode = 'single' | 'coop' | 'versus';
 const DIFFS = ['easy', 'normal', 'hard', 'ninja'];
-const SEED_RE = /[^A-Z0-9]/g;
 let deepLinkDone = false;
 
 export const isTV = (): boolean => !!(window as any).__LR_TV__;
-export const dailySeed = (d = new Date()): string =>
-  'D' + String(d.getUTCFullYear() % 100).padStart(2, '0') + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0');
-export const shareUrl = (seed: string, diff: string): string =>
-  `${location.origin}/?seed=${encodeURIComponent(seed)}&diff=${diff}&g=2`;
+const shareUrl = (seed: string, diff: string): string => seedShareUrl(location.origin, seed, diff);
 
 export class MenuScene extends Phaser.Scene {
   private ui: MenuUI | null = null;
@@ -319,7 +316,7 @@ export class MenuScene extends Phaser.Scene {
   private start(mode: Mode, difficulty: string, seed?: string): void {
     if (this.starting) return;
     this.starting = true;
-    const s = (seed || generateSeedCode()).toUpperCase().replace(SEED_RE, '').slice(0, 8) || generateSeedCode();
+    const s = normalizeSeed(seed || generateSeedCode()) || generateSeedCode();
     Settings.lastSeed = s;
     this.diff = difficulty;
     try { localStorage.setItem('lr2099.diff', difficulty); } catch { /* ignore */ }

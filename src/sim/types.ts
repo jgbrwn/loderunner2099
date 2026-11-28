@@ -1,4 +1,10 @@
 // Pure simulation types (no Phaser). Positions: cell (cx,cy) + sub-tile offset (ox,oy) in units.
+/**
+ * Bump when the simulation's tick-by-tick behaviour changes for identical map + inputs (compat contract,
+ * compat/SPEC.md); regenerate compat/golden (`npm run compat:golden`) and port the change. Not hashed into any seed.
+ */
+export const SIM_VERSION = 1;
+
 export const SUB = 24;           // units per tile (== pixels at 24px tiles)
 export const HALF = 12;
 export const TICK_HZ = 60;

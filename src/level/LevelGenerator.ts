@@ -31,6 +31,7 @@ export interface LevelStats {
   enemies: number;
 }
 
+/** Bump when generated layouts change for an existing seed (compat contract, compat/SPEC.md); not hashed into seeds. */
 export const GENERATOR_VERSION = 2;
 const T = TileType;
 type P = { x: number; y: number };

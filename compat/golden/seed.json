@@ -1,0 +1,36 @@
+{
+ "daily": [
+  {"seed":"D261128","utc":"2026-11-28T00:00:00Z"},{"seed":"D261128","utc":"2026-11-28T23:59:59.999Z"},
+  {"seed":"D000101","utc":"2000-01-01T00:00:00Z"},{"seed":"D991231","utc":"2099-12-31T12:00:00Z"},
+  {"seed":"D090203","utc":"2009-02-03T04:05:06Z"},{"seed":"D000304","utc":"2100-03-04T00:00:00Z"}
+ ],
+ "levelSeed": [
+  {"level":1,"out":"ABC123-L1","seed":"ABC123"},{"level":12,"out":"ABC123-L12","seed":"ABC123"},
+  {"level":100,"out":"D261128-L100","seed":"D261128"}
+ ],
+ "maxLen": 8,
+ "normalize": [
+  {"input":"","out":"","upper":""},{"input":"abc123","out":"ABC123","upper":"ABC123"},
+  {"input":"ABC123","out":"ABC123","upper":"ABC123"},{"input":" a-b_c 1.2/3 ","out":"ABC123","upper":" A-B_C 1.2/3 "},
+  {"input":"lowercase8chars","out":"LOWERCAS","upper":"LOWERCASE8CHARS"},
+  {"input":"TOOLONGSEED123","out":"TOOLONGS","upper":"TOOLONGSEED123"},{"input":"!!!","out":"","upper":"!!!"},
+  {"input":"ß","out":"SS","upper":"SS"},{"input":"straße","out":"STRASSE","upper":"STRASSE"},
+  {"input":"ﬁx","out":"FIX","upper":"FIX"},{"input":"ǆ1","out":"1","upper":"Ǆ1"},
+  {"input":"İstanbul","out":"STANBUL","upper":"İSTANBUL"},{"input":"café","out":"CAF","upper":"CAFÉ"},
+  {"input":"ÀÉÎÕÜ","out":"","upper":"ÀÉÎÕÜ"},{"input":"１２３","out":"","upper":"１２３"},{"input":"Ⅻ","out":"","upper":"Ⅻ"},
+  {"input":"µ","out":"","upper":"Μ"},{"input":"ŉ","out":"N","upper":"ʼN"},{"input":"αβγ","out":"","upper":"ΑΒΓ"},
+  {"input":"D261128","out":"D261128","upper":"D261128"},{"input":"zz9qxk","out":"ZZ9QXK","upper":"ZZ9QXK"},
+  {"input":"12345678","out":"12345678","upper":"12345678"},{"input":"😀seed","out":"SEED","upper":"😀SEED"},
+  {"input":"a\u0000b","out":"AB","upper":"A\u0000B"},{"input":"tab\tsep","out":"TABSEP","upper":"TAB\tSEP"}
+ ],
+ "shareQuery": [
+  {"diff":"hard","mode":"single","out":"seed=ABC123&diff=hard&g=2","seed":"ABC123"},
+  {"diff":"hard","mode":"coop","out":"seed=ABC123&diff=hard&g=2&mode=coop","seed":"ABC123"},
+  {"diff":"hard","mode":"versus","out":"seed=ABC123&diff=hard&g=2&mode=versus","seed":"ABC123"}
+ ],
+ "shareUrl": [
+  {"diff":"normal","out":"https://example.com/?seed=ABC123&diff=normal&g=2","seed":"ABC123"},
+  {"diff":"ninja","out":"https://example.com/?seed=ZZ9QXK&diff=ninja&g=2","seed":"ZZ9QXK"}
+ ],
+ "simSeed": "World RNG seed = `${levelSeed}:sim` (e.g. ABC123-L1:sim)"
+}

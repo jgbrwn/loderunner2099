@@ -326,8 +326,14 @@ const DIFF_TEMPO: Record<string, number> = { easy: 0.95, normal: 1, hard: 1.05, 
 
 export interface ComposeOptions { style?: StyleName; mellow?: boolean }
 
+/**
+ * Bump when composeSong's output changes for an existing seed (compat contract, compat/SPEC.md). It is part of the
+ * song hash input (`…|music2`), so a bump reshuffles every song; port the change and run `npm run compat:golden`.
+ */
+export const COMPOSER_VERSION = 2;
+
 export function composeSong(seed: string, level: number, difficulty: string, opts: ComposeOptions = {}): Song {
-  const rng = new Rng(hashString(`${seed}|${level}|${difficulty}|music2`));
+  const rng = new Rng(hashString(`${seed}|${level}|${difficulty}|music${COMPOSER_VERSION}`));
   const styleName: StyleName = opts.style ?? rng.pick(['synthwave', 'chiphouse', 'darkwave', 'arcade'] as const);
   const st = STYLES[styleName];
   const scaleName = rng.pick(st.scales);
