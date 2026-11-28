@@ -46,6 +46,7 @@ interface IdleGameScene {
   paused?: boolean;
   gameOver?: boolean;
   boards?: { world: { started: boolean } }[];
+  readyToStart?(): void;
 }
 
 /** Active gameplay stays awake; a level waiting for its first gameplay input is just as idle as the menu. */
@@ -57,9 +58,15 @@ export function idleEligible(sm: IdleSceneManager): boolean {
   return !!(g.paused || g.gameOver || (g.boards?.length && g.boards.every(b => !b.world.started)));
 }
 
+function waitingLevel(game: Phaser.Game): IdleGameScene | null {
+  if (!game.scene.isActive('GameScene')) return null;
+  const g = game.scene.getScene('GameScene') as IdleGameScene | undefined;
+  return g && !g.paused && !g.gameOver && !!g.boards?.length && g.boards.every(b => !b.world.started) ? g : null;
+}
+
 export function initIdle(game: Phaser.Game): { dismiss(): boolean; show(): void } {
   let last = Date.now(), el: HTMLDivElement | null = null, prevMode: string | null = null;
-  let layout = 0, relayT = 0, npT = 0;
+  let layout = 0, relayT = 0, npT = 0, idleUntil = 0;
   const bump = () => { last = Date.now(); };
 
   const eligible = (): boolean => idleEligible(game.scene);
@@ -79,7 +86,7 @@ export function initIdle(game: Phaser.Game): { dismiss(): boolean; show(): void 
     if (el) im.update(); // the game loop sleeps while idle; poll gamepads / phone pads ourselves
     for (const p of [0, 1]) { const a = im.get(p); if (ACTIONS.some(k => a[k])) { bump(); if (el) { im.swallow(); dismiss(); } } }
     const mins = Settings.idleMinutes;
-    if (!el && mins > 0 && !document.hidden && eligible() && Date.now() - last > mins * 60_000) show();
+    if (!el && Date.now() >= idleUntil && mins > 0 && !document.hidden && eligible() && Date.now() - last > mins * 60_000) show();
   };
   setInterval(tick, 250);
 
@@ -114,8 +121,17 @@ export function initIdle(game: Phaser.Game): { dismiss(): boolean; show(): void 
     setTimeout(() => e.remove(), 400);
     clearInterval(relayT); clearInterval(npT);
     if (prevMode) { getSoundManager().setMusicMode(prevMode as any); prevMode = null; }
+    const ready = waitingLevel(game);
+    if (ready) idleUntil = Date.now() + 1000; // let the wake-up control return to neutral before idle can re-engage
     // after the waking key event has reached the InputManager: absorb it so it doesn't also act on the menu/game
-    setTimeout(() => { const im = getInput(); im.update(); im.swallow(); game.loop.wake(); }, 0);
+    setTimeout(() => {
+      const im = getInput();
+      im.update();
+      im.swallow();
+      // A held gamepad/phone direction must return to neutral too, then a fresh press starts the level.
+      if (ready && waitingLevel(game) === ready) { im.requireGameplayRelease(); ready.readyToStart?.(); }
+      game.loop.wake();
+    }, 0);
     bump();
     // restore the pads' screen state (whatever the scene last sent)
     const tv = game.registry.get('tvPairing') as any;

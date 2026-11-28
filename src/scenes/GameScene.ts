@@ -68,8 +68,10 @@ export class GameScene extends Phaser.Scene {
   private lastIntensity = 0;
   private leaving = false;
   private tvKey = '';
+  private awaitingStart = false;
 
   private messageText!: Phaser.GameObjects.Text;
+  private readyText!: Phaser.GameObjects.Text;
   private messageTimer: Phaser.Time.TimerEvent | null = null;
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
 
@@ -90,7 +92,7 @@ export class GameScene extends Phaser.Scene {
     this.lives = DIFFICULTIES[this.difficulty].lives;
     this.unlimited = !!data.unlimited && this.mode !== 'versus';
     this.level = 1;
-    this.gameOver = this.paused = this.transitioning = this.leaving = false;
+    this.gameOver = this.paused = this.transitioning = this.leaving = this.awaitingStart = false;
     this.boards = [];
     this.menu = null;
     this.tvKey = '';
@@ -143,6 +145,11 @@ export class GameScene extends Phaser.Scene {
     this.messageText = this.add.text(CONFIG.GAME_WIDTH / 2, CONFIG.GAME_HEIGHT / 2 - 30, '', {
       fontFamily: 'monospace', fontSize: '24px', fontStyle: 'bold', color: '#ffffff', align: 'center', stroke: '#000000', strokeThickness: 5,
     }).setOrigin(0.5).setDepth(100).setResolution(2);
+
+    this.readyText = this.add.text(CONFIG.GAME_WIDTH / 2, CONFIG.GAME_HEIGHT / 2 - 30,
+      'READY\n\nPRESS DIRECTION OR DIG TO START', {
+        fontFamily: 'monospace', fontSize: '24px', fontStyle: 'bold', color: '#ffffff', align: 'center', stroke: '#000000', strokeThickness: 5,
+      }).setOrigin(0.5).setDepth(101).setResolution(2).setVisible(false);
 
     this.zoneText = this.add.text(CONFIG.GAME_WIDTH / 2, CONFIG.GAME_HEIGHT * 0.72, '', {
       fontFamily: 'monospace', fontSize: '20px', fontStyle: 'bold', color: '#ffffff', align: 'center', stroke: '#000000', strokeThickness: 5,
@@ -207,6 +214,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private newLevel(): void {
+    this.awaitingStart = true;
     const next = this.resolveTheme(), v = this.resolveBgVariant();
     if (next !== this.theme || v % Background.variants(next) !== this.bgVariant % Background.variants(next)) this.applyTheme(next, v);
     if (this.artChoice === AUTO && (this.level === 1 || tourAt(this.seedCode, this.level).first)) this.showZone();
@@ -219,12 +227,17 @@ export class GameScene extends Phaser.Scene {
 
   /** (Re)start the current level on one board from the stored map. */
   private startWorld(b: Board): void {
+    const input = getInput();
+    input.update();
+    input.requireGameplayRelease(b.inputs);
     const d = DIFFICULTIES[this.difficulty];
     b.world = new World(this.levelMap, {
       seed: `${this.seedCode}-L${this.level}`, players: b.inputs.length, enemySpeed: d.enemySpeed, holeTime: d.holeTime,
     });
     b.acc = 0;
     b.waiting = false;
+    this.awaitingStart = true;
+    this.readyToStart();
     if (!this.boards.some(o => o !== b && o.world?.exitsRevealed)) getSoundManager().setEscape(false);
     b.view.setWorld(b.world, this.now);
   }
@@ -245,6 +258,11 @@ export class GameScene extends Phaser.Scene {
     if (this.leaving) return;
 
     if (!this.paused && !this.gameOver && !this.transitioning) {
+      if (this.awaitingStart && this.boards.every(b => b.world.started)) {
+        this.awaitingStart = false;
+        this.readyText.setVisible(false);
+        this.messageText.setY(CONFIG.GAME_HEIGHT / 2 - 30);
+      }
       const speed = CONFIG.SPEED_MULTIPLIERS[this.speedIndex];
       for (const b of this.boards) {
         if (b.waiting || b.world.status !== 'playing' || !b.view.introDone(time)) continue;
@@ -585,7 +603,16 @@ export class GameScene extends Phaser.Scene {
     this.scene.start('MenuScene');
   }
 
+  /** Show the level-entry prompt until every board has received fresh gameplay input. */
+  readyToStart(): void {
+    if (this.leaving || this.paused || this.gameOver || !this.boards.some(b => !b.world.started)) return;
+    this.awaitingStart = true;
+    this.readyText.setVisible(true);
+    this.messageText.setY(CONFIG.GAME_HEIGHT / 2 - 100);
+  }
+
   private showMessage(text: string, duration?: number): void {
+    this.messageText.setY(CONFIG.GAME_HEIGHT / 2 - (this.awaitingStart ? 100 : 30));
     this.messageText.setText(text);
     this.messageTimer?.remove();
     this.messageTimer = duration ? this.time.delayedCall(duration, () => this.messageText.setText('')) : null;

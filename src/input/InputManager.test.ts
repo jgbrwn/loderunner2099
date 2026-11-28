@@ -57,6 +57,39 @@ describe('InputManager', () => {
     im.update();
     expect(im.get(0).left || im.get(0).right).toBe(false);
   });
+  it('requires a held wake-up control to be released before gameplay starts', () => {
+    const w = new FakeWin();
+    const im = new InputManager(w as unknown as Window);
+    key(w, 'keydown', 'ArrowRight');
+    im.update();
+    im.swallow();
+    im.requireGameplayRelease();
+    for (let i = 0; i < 3; i++) {
+      im.update();
+      expect(im.get(0).right).toBe(false);
+    }
+    key(w, 'keyup', 'ArrowRight');
+    im.update();
+    expect(im.get(0).right).toBe(false);
+    key(w, 'keydown', 'ArrowRight');
+    im.update();
+    expect(im.get(0).right).toBe(true);
+  });
+  it('release gating also covers phone controls and leaves system controls available', () => {
+    const w = new FakeWin();
+    const im = new InputManager(w as unknown as Window);
+    im.remote.feed(0, { left: true, confirm: true });
+    im.update();
+    im.requireGameplayRelease();
+    im.update();
+    expect(im.get(0).left).toBe(false);
+    expect(im.get(0).confirm).toBe(true);
+    im.remote.feed(0, { left: false, confirm: false });
+    im.update();
+    im.remote.feed(0, { left: true });
+    im.update();
+    expect(im.get(0).left).toBe(true);
+  });
   it('numpad: 8/2/4/6 move, 7/9 dig (original PC layout), NumLock on or off', () => {
     const w = new FakeWin();
     const im = new InputManager(w as unknown as Window);

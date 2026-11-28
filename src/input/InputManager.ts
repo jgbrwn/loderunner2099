@@ -7,6 +7,7 @@ export interface InputActions {
 }
 export type Action = keyof InputActions;
 export const ACTIONS: Action[] = ['left', 'right', 'up', 'down', 'digLeft', 'digRight', 'pause', 'back', 'confirm'];
+const GAMEPLAY_ACTIONS: Action[] = ['left', 'right', 'up', 'down', 'digLeft', 'digRight'];
 export const emptyActions = (): InputActions =>
   ({ left: false, right: false, up: false, down: false, digLeft: false, digRight: false, pause: false, back: false, confirm: false });
 
@@ -160,6 +161,7 @@ export class InputManager {
   private extra: InputSource[] = [];
   private cur: InputActions[] = [emptyActions(), emptyActions()];
   private prev: InputActions[] = [emptyActions(), emptyActions()];
+  private gameplayRelease = [false, false];
 
   constructor(target: Window | null = typeof window !== 'undefined' ? window : null) {
     this.keyboard = target ? new KeyboardSource(target) : null;
@@ -184,6 +186,12 @@ export class InputManager {
       this.gamepad.poll(p, out);
       this.remote.poll(p, out);
       for (const s of this.extra) s.poll(p, out);
+      // Level entry (including TV idle wake-up) requires a fresh press. Unlike swallow(), this also holds
+      // gamepad/phone controls at neutral until a real release, rather than only clearing their pressed edge.
+      if (this.gameplayRelease[p]) {
+        if (GAMEPLAY_ACTIONS.some(a => out[a])) for (const a of GAMEPLAY_ACTIONS) out[a] = false;
+        else this.gameplayRelease[p] = false;
+      }
       this.cur[p] = out;
     }
     this.keyboard?.endFrame();
@@ -192,6 +200,10 @@ export class InputManager {
   justPressed(player: number, a: Action): boolean { return !!this.cur[player]?.[a] && !this.prev[player]?.[a]; }
   /** Any player pressed (menus). */
   anyJustPressed(a: Action): boolean { return this.cur.some((_, p) => this.justPressed(p, a)); }
+  /** Ignore gameplay controls until they have returned to neutral; system controls remain available. */
+  requireGameplayRelease(players: number[] = [0, 1]): void {
+    for (const p of players) if (p >= 0 && p < this.gameplayRelease.length) this.gameplayRelease[p] = true;
+  }
   /** Clear edge state (e.g. on scene change, so a held key doesn't re-trigger). */
   swallow(): void { this.prev = this.cur.map(c => ({ ...c })); }
 }
