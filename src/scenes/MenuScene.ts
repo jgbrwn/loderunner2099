@@ -6,6 +6,7 @@ import { getSoundManager } from '../audio/SoundManager';
 import { getInput } from '../input/InputManager';
 import { getHighScores } from '../systems/HighScores';
 import { Settings } from '../systems/Settings';
+import { loadRun } from '../systems/ResumeRun';
 import { AttractDemo } from '../menu/AttractDemo';
 import { MenuUI, textInput, type Page, type Item } from '../menu/MenuUI';
 import { canInstall, iosInstallHint, onInstallAvailable, promptInstall } from '../platform/pwa';
@@ -81,6 +82,9 @@ export class MenuScene extends Phaser.Scene {
   // ---------------- pages ----------------
   private mainPage(tv?: TVPairing): Page {
     const items: Item[] = [
+      { label: () => { const r = loadRun(); return r ? `RESUME ${r.seed} L${r.level}` : 'RESUME'; },
+        value: () => { const r = loadRun(); return r ? `${r.difficulty.toUpperCase()}${r.unlimited ? ' ∞' : ''}` : ''; },
+        visible: () => !!loadRun(), cls: 'accent', act: () => this.resume() },
       { label: 'PLAY', act: () => this.ui!.push(this.diffPage('single')), cls: 'accent' },
       { label: tv ? 'CO-OP' : '2 PLAYERS', act: () => this.ui!.push(tv ? this.diffPage('coop') : this.twoPage()) },
       { label: 'VERSUS', act: () => this.ui!.push(this.diffPage('versus')), visible: () => !!tv },
@@ -315,6 +319,22 @@ export class MenuScene extends Phaser.Scene {
   }
 
   // ---------------- start ----------------
+  /** Continue the run saved by GameScene: same seed/difficulty, at the start of the level you were on. */
+  private resume(): void {
+    const r = loadRun();
+    if (!r || this.starting) return;
+    this.starting = true;
+    getSoundManager().resume();
+    getSoundManager().stopMusic();
+    this.ui?.root.style.setProperty('transition', 'opacity .25s');
+    if (this.ui) this.ui.root.style.opacity = '0';
+    this.cameras.main.fadeOut(250, 0, 0, 0);
+    this.time.delayedCall(260, () => this.scene.start('GameScene', {
+      difficulty: r.difficulty, seed: r.seed, mode: r.mode, tv: isTV(), unlimited: r.unlimited,
+      level: r.level, lives: r.lives, scores: r.scores, wins: r.wins,
+    }));
+  }
+
   private start(mode: Mode, difficulty: string, seed?: string): void {
     if (this.starting) return;
     this.starting = true;

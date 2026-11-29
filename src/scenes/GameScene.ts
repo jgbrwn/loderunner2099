@@ -15,13 +15,18 @@ import { levelSeed, shareQuery } from '../systems/Seed';
 import { getSoundManager, type MusicMode } from '../audio/SoundManager';
 import { getHighScores } from '../systems/HighScores';
 import { Settings } from '../systems/Settings';
+import { saveRun, clearRun } from '../systems/ResumeRun';
 import { getInput, type Action } from '../input/InputManager';
 import { World } from '../sim/World';
 import { TICK_MS, type SimEvent, type SimInput } from '../sim/types';
 import type { TVPairing, TVState } from '../platform/pairing';
 
 export type GameMode = 'single' | 'coop' | 'versus';
-export interface GameInitData { difficulty?: string; seed?: string; mode?: GameMode; tv?: boolean; players?: number; unlimited?: boolean }
+export interface GameInitData {
+  difficulty?: string; seed?: string; mode?: GameMode; tv?: boolean; players?: number; unlimited?: boolean;
+  /** Resume: start at this level instead of 1, with these session totals (see systems/ResumeRun). */
+  level?: number; lives?: number; scores?: number[]; wins?: number[];
+}
 
 /** One playfield: a World + its renderer + HUD. Single/co-op use one board; versus uses two (same level). */
 interface Board {
@@ -70,6 +75,9 @@ export class GameScene extends Phaser.Scene {
   private leaving = false;
   private tvKey = '';
   private awaitingStart = false;
+  /** Resume values consumed once by create(), when the first world is built. */
+  private resumeScores: number[] | null = null;
+  private resumeWins: number[] | null = null;
 
   private messageText!: Phaser.GameObjects.Text;
   private readyText!: Phaser.GameObjects.Text;
@@ -93,7 +101,14 @@ export class GameScene extends Phaser.Scene {
     (window as any).LR2099TV?.setSinglePlayer?.(this.mode === 'single');
     this.lives = DIFFICULTIES[this.difficulty].lives;
     this.unlimited = !!data.unlimited && this.mode !== 'versus';
-    this.level = 1;
+    this.level = data.level && data.level >= 1 ? Math.floor(data.level) : 1;
+    if (this.level > 1 || data.lives !== undefined) {
+      this.lives = Math.max(1, Math.floor(data.lives ?? this.lives));
+      this.resumeScores = data.scores ?? null;
+      this.resumeWins = data.wins ?? null;
+    } else {
+      this.resumeScores = this.resumeWins = null;
+    }
     this.gameOver = this.paused = this.transitioning = this.leaving = this.awaitingStart = false;
     this.boards = [];
     this.menu = null;
@@ -128,7 +143,8 @@ export class GameScene extends Phaser.Scene {
         world: null as unknown as World, layout,
         view: new FieldView(this, layout, this.theme), hud: this.mode === 'versus' ? null : new Hud(this, layout.hud, this.theme),
         inputs: this.mode === 'versus' ? [i] : this.mode === 'coop' ? [0, 1] : [0],
-        scores: [0, 0], acc: 0, waiting: false, wins: 0,
+        scores: this.resumeScores ? [this.resumeScores[i] ?? 0, this.resumeScores[1] ?? 0] : [0, 0],
+        acc: 0, waiting: false, wins: this.resumeWins?.[i] ?? 0,
       });
       if (this.mode === 'versus') this.boards[i].view.playerIndexOffset = i;
       const hud = this.boards[i].hud;
@@ -217,6 +233,7 @@ export class GameScene extends Phaser.Scene {
 
   private newLevel(): void {
     this.awaitingStart = true;
+    this.rememberRun();
     const next = this.resolveTheme(), v = this.resolveBgVariant();
     if (next !== this.theme || v % Background.variants(next) !== this.bgVariant % Background.variants(next)) this.applyTheme(next, v);
     if (this.artChoice === AUTO && (this.level === 1 || tourAt(this.seedCode, this.level).first)) this.showZone();
@@ -537,10 +554,23 @@ export class GameScene extends Phaser.Scene {
     this.time.delayedCall(2150, () => { if (!this.leaving) this.newLevel(); });
   }
 
+  /**
+   * Save the run so a browser refresh can resume it: this level, at its start, with the current session totals.
+   * Not called on game over (the run is finished) or when the game was restarted from level 1.
+   */
+  private rememberRun(): void {
+    const scores = [0, 0], wins: number[] = [];
+    for (const b of this.boards) for (let i = 0; i < 2; i++) scores[i] += b.scores[i];
+    for (const b of this.boards) wins.push(b.wins);
+    saveRun({ seed: this.seedCode, difficulty: this.difficulty, level: this.level, mode: this.mode,
+      lives: this.lives, scores, wins, unlimited: this.unlimited });
+  }
+
   private totalScore(): number { return this.boards.reduce((s, b) => s + b.scores[0] + b.scores[1], 0); }
 
   private endGame(): void {
     this.gameOver = true;
+    clearRun();
     getSoundManager().stopMusic();
     const hs = getHighScores();
     const score = this.totalScore();
@@ -563,6 +593,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private restartGame(): void {
+    clearRun();
     this.lives = DIFFICULTIES[this.difficulty].lives;
     for (const b of this.boards) { b.scores = [0, 0]; b.wins = 0; }
     this.level = 1;
@@ -577,6 +608,7 @@ export class GameScene extends Phaser.Scene {
   private restartWithNewSeed(): void {
     if (this.leaving) return;
     this.leaving = true;
+    clearRun();
     getInput().swallow();
     this.scene.restart({
       seed: generateSeedCode(), difficulty: this.difficulty, mode: this.mode,
