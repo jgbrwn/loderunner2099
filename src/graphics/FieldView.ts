@@ -148,6 +148,7 @@ export class FieldView {
       case 'guardGold': case 'goldDrop': this.sparks(c(e.x), c(e.y) + 6, th.gold, 6, time, 50); break;
       case 'trap': this.popup(c(e.x), c(e.y) - 12, '+' + SCORE.TRAP, th.hudText, time); this.debris(c(e.x), c(e.y) - 12, th.brick, 5, time); break;
       case 'guardDeath': this.burst(c(e.x), c(e.y), th.enemy, 22, time); this.popup(c(e.x), c(e.y) - 12, '+' + SCORE.GUARD_DEATH, th.hudText, time); break;
+      case 'guardVanish': this.sparks(c(e.x), c(e.y), mix(th.enemy, 0xffffff, 0.4), 14, time, 90); break;
       case 'guardSpawn': this.sparks(c(e.x), c(e.y), mix(th.enemy, 0xffffff, 0.4), 10, time, 70); break;
       case 'playerDeath': {
         this.deathT[e.p] = time;

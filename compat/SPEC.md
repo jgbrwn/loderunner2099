@@ -27,7 +27,7 @@ shortest round-trip form, so the comparison is exact.
 | --- | --- | --- | --- | --- |
 | `GENERATOR_VERSION` | `src/level/LevelGenerator.ts` | `2` | no (it is sent as `g=` in share links) | generated layouts change for an existing seed |
 | `COMPOSER_VERSION` | `src/audio/Composer.ts` | `2` | **yes**: song hash input ends in `\|music${COMPOSER_VERSION}` | composed songs change |
-| `SIM_VERSION` | `src/sim/types.ts` | `1` | no | tick-by-tick sim behaviour changes for identical map + inputs |
+| `SIM_VERSION` | `src/sim/types.ts` | `2` | no | tick-by-tick sim behaviour changes for identical map + inputs |
 | `ART_TOUR_VERSION` | `src/systems/ArtTour.ts` | `'art2'` | **yes**: tour hash input `${seed}\|art2` | tour/backdrop order changes |
 
 All four are exported in `golden/contract.json → versions`. Workflow for a rules change: make the change, bump the
@@ -193,6 +193,14 @@ map, and `attempts[]` (a new attempt starts whenever the board restarts after `f
 The sim is a fixed 60 Hz step. `World.tick(inputs)` does nothing unless `status === 'playing'`. Otherwise it
 increments `tickCount`, records `px,py`, ticks players in index order, updates the courier, ticks guards in index
 order, ticks holes, then checks players.
+
+**Sealed last-gold room (SIM_VERSION 2).** If the map has a `lastSection` and the exit ladders are not yet
+revealed, then at the end of `tickGuard` (after the movement loop, only on ticks where the guard got that far, so
+not while dead, spawning, before `started`, or trapped) a guard whose cell `(cx,cy)` lies inside
+`x0..x1 × y0..y1` is recycled: emit `{ t: 'guardVanish', g, x: cx, y: cy }`, then set `mode = 'dead'`,
+`spawnTicks = GUARD_RESPAWN_TICKS`, `holeX = -1`, `dir = null`. No score, no `guardDeath`. It respawns through the
+normal dead → `spawnGuard` path, still carrying any gold it held. Without this, a guard that dropped in could
+never leave and sat on the gold that must be taken last (regression: seed 9CNAP7, normal, level 4).
 
 ## 8. JS semantics a port must reproduce
 

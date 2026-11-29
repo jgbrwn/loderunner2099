@@ -33,6 +33,8 @@ export class World {
   reach: boolean[][];
   courier = -1;
   private assistStuck = 0;
+  /** LAST-GOLD SECTION interior (one-way room until the exit ladder shows); null if the level has none */
+  private sealedRoom: { x0: number; x1: number; y0: number; y1: number } | null;
   private events: SimEvent[] = [];
   private rng: SeededRandom;
   private guardSpeed: number;
@@ -48,6 +50,8 @@ export class World {
     this.trapTicks = Math.round(this.holeTicks * 0.7);
     this.tiles = map.tiles.map(r => r.slice());
     this.exitLadders = map.exitLadders.map(e => ({ ...e }));
+    const ls = map.lastSection;
+    this.sealedRoom = ls ? { x0: ls.x0, x1: ls.x1, y0: ls.y0, y1: ls.y1 } : null;
 
     // Gold lives in its own list; tiles keep EMPTY.
     const goldSet = new Map<string, { x: number; y: number }>();
@@ -389,6 +393,13 @@ export class World {
       g.acc -= 1000;
       if (!this.guardStep(g)) { g.acc = 0; break; }
       if ((g.mode as string) === 'trapped') { g.acc = 0; break; }
+    }
+    // A guard that wanders into the sealed last-gold room could never leave it, and it would sit on the gold you
+    // must take last and on the ladder column you escape by. Recycle it (no score): it respawns at the top.
+    const r = this.sealedRoom;
+    if (r && !this.exitsRevealed && g.cx >= r.x0 && g.cx <= r.x1 && g.cy >= r.y0 && g.cy <= r.y1) {
+      this.emit({ t: 'guardVanish', g: g.id, x: g.cx, y: g.cy });
+      g.mode = 'dead'; g.spawnTicks = GUARD_RESPAWN_TICKS; g.holeX = -1; g.dir = null;
     }
   }
 

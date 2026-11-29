@@ -331,4 +331,24 @@ describe('last-gold section', () => {
       expect(built).toBeGreaterThan(8);
     } finally { DIFFICULTIES.normal.lastSection = keep; }
   });
+  it('regression 9CNAP7 L4: a guard that falls into the sealed last-gold room is recycled, never stuck in it', async () => {
+    const { DIFFICULTIES } = await import('../config');
+    const d = DIFFICULTIES.normal;
+    const m = new LevelGenerator('9CNAP7-L4', 'normal', 4).generate();
+    const r = m.lastSection!;
+    expect(r).toBeTruthy();
+    const w = new World(m, { seed: '9CNAP7-L4', players: 1, enemySpeed: d.enemySpeed, holeTime: d.holeTime });
+    w.started = true; // the player stands still; guard 0 (spawned right above the room) heads for it at once
+    const inRoom = (x: number, y: number) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1;
+    const log: SimEvent[] = [];
+    for (let i = 0; i < 230 && w.status === 'playing'; i++) {
+      run(w, 1, NO_INPUT, log);
+      for (const g of w.guards) if (g.mode !== 'dead') expect(inRoom(g.cx, g.cy)).toBe(false);
+    }
+    const v = log.find(e => e.t === 'guardVanish');
+    expect(v && inRoom((v as any).x, (v as any).y)).toBe(true);
+    expect(log.some(e => e.t === 'guardDeath')).toBe(false); // no score, not a kill
+    expect(log.some(e => e.t === 'guardSpawn')).toBe(true);    // back at the top
+    expect(w.players[0].score).toBe(0);
+  });
 });

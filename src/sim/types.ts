@@ -3,7 +3,7 @@
  * Bump when the simulation's tick-by-tick behaviour changes for identical map + inputs (compat contract,
  * compat/SPEC.md); regenerate compat/golden (`npm run compat:golden`) and port the change. Not hashed into any seed.
  */
-export const SIM_VERSION = 1;
+export const SIM_VERSION = 2;
 
 export const SUB = 24;           // units per tile (== pixels at 24px tiles)
 export const HALF = 12;
@@ -92,6 +92,7 @@ export type SimEvent =
   | { t: 'goldDrop'; g: number; x: number; y: number }
   | { t: 'trap'; g: number; x: number; y: number }
   | { t: 'guardDeath'; g: number; x: number; y: number }
+  | { t: 'guardVanish'; g: number; x: number; y: number } // recycled out of a sealed last-gold room, no score
   | { t: 'guardSpawn'; g: number; x: number; y: number }
   | { t: 'playerDeath'; p: number; x: number; y: number }
   | { t: 'playerSpawn'; p: number }

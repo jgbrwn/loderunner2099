@@ -31,7 +31,7 @@
   "normal": {"complexity":0.5,"enemies":[1,3],"enemySpeed":0.85,"gold":[6,10],"holeTime":1.15,"ladderDensity":0.65,"lastSection":0.08,"lives":7,"name":"NORMAL","trapBrickChance":0.075}
  },
  "maxEnemyAssistedGold": {"easy":1,"hard":1,"ninja":2,"normal":1},
- "sim": {"DIG_TICKS":13,"FALL_SPEED":2333,"GUARD_RESPAWN_TICKS":120,"GUARD_SPAWN_ANIM_TICKS":30,"GUARD_SPEED_FACTOR":0.8,"HALF":12,"HOLE_TICKS":300,"HOLE_WARN_TICKS":60,"PLAYER_RESPAWN_TICKS":120,"RUN_SPEED":1667,"SCORE":{"GOLD":250,"GUARD_DEATH":75,"LEVEL":1500,"TRAP":75},"SIM_VERSION":1,"SUB":24,"TICK_HZ":60,"TICK_MS":16.666666666666668},
+ "sim": {"DIG_TICKS":13,"FALL_SPEED":2333,"GUARD_RESPAWN_TICKS":120,"GUARD_SPAWN_ANIM_TICKS":30,"GUARD_SPEED_FACTOR":0.8,"HALF":12,"HOLE_TICKS":300,"HOLE_WARN_TICKS":60,"PLAYER_RESPAWN_TICKS":120,"RUN_SPEED":1667,"SCORE":{"GOLD":250,"GUARD_DEATH":75,"LEVEL":1500,"TRAP":75},"SIM_VERSION":2,"SUB":24,"TICK_HZ":60,"TICK_MS":16.666666666666668},
  "themes": {
   "classic": {"background":3483769,"brick":7102133,"brickHard":5263440,"enemy":6829867,"gold":12570226,"hudBg":3483769,"hudText":8044487,"id":"classic","ladder":8044487,"name":"CLASSIC C64","player":16777215,"pole":8421504},
   "cyber": {"background":657946,"brick":2767466,"brickHard":1714762,"enemy":16724804,"glow":true,"gold":16711935,"hudBg":657962,"hudText":65535,"id":"cyber","ladder":65535,"name":"CYBER BLUE","player":65416,"pole":6710954},
@@ -44,6 +44,6 @@
  },
  "tileType": {"BRICK":1,"BRICK_HARD":2,"BRICK_TRAP":5,"EMPTY":0,"ENEMY":8,"GOLD":7,"HOLE":10,"LADDER":3,"LADDER_EXIT":6,"PLAYER":9,"POLE":4},
  "tourPool": ["cyber","dungeon","palace","foundry","neon","matrix","sunset","classic"],
- "versions": {"artTour":"art2","composer":2,"generator":2,"sim":1},
+ "versions": {"artTour":"art2","composer":2,"generator":2,"sim":2},
  "worldDerived": {"easy":{"guardSpeed":934,"holeTicks":390,"trapTicks":273},"hard":{"guardSpeed":1400,"holeTicks":285,"trapTicks":200},"ninja":{"guardSpeed":1734,"holeTicks":210,"trapTicks":147},"normal":{"guardSpeed":1134,"holeTicks":345,"trapTicks":241}}
 }
