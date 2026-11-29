@@ -9,6 +9,21 @@ installable offline PWA.
 
 ![Gameplay](docs/screenshots/gameplay.png)
 
+## 🖥️ Desktop version
+
+There is also a **standalone / desktop version for Windows, macOS and Linux** — fully written in Go, no
+TypeScript or Phaser — available on itch.io for a **$3.99–5.99+ donation**:
+
+**[Get the desktop version on itch.io](https://jgbrwn.itch.io/lode-runner-2099)**
+
+The desktop version is identical and keeps seed/procedural parity with the web game, so you can share your
+seeded unlimited levels with anyone, whether they play the standalone game or the web game, and vice versa. It
+is a bit more performant than the web version, especially on older hardware, and it includes low-effects
+options for older hardware as well.
+
+Differences from the web game: no TV feature and no radio (procedural synth music only, to keep it fully
+offline). Bluetooth controllers are supported, but not tested yet.
+
 ## ✨ Features
 
 - **Procedural levels** – 5 seeded layout styles (classic, terraced, tower, islands, pyramid) built from classic

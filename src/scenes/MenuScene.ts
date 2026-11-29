@@ -97,6 +97,8 @@ export class MenuScene extends Phaser.Scene {
       { label: 'OPTIONS', act: () => this.ui!.push(this.optionsPage()) },
       { label: 'HIGH SCORES', act: () => this.ui!.push(this.scoresPage()) },
       { label: 'PLAY ON TV', visible: () => !tv, act: () => this.ui!.push(this.tvPage()) },
+      { label: 'GET THE DESKTOP VERSION!', cls: 'accent',
+        act: () => { window.open('https://jgbrwn.itch.io/lode-runner-2099', '_blank', 'noopener,noreferrer'); } },
       { label: 'INSTALL APP', visible: () => !tv && (canInstall() || iosInstallHint()), act: () => this.install() },
       { label: () => (isFullscreen() ? 'EXIT FULLSCREEN' : 'FULLSCREEN'), visible: () => !(window as any).__LR_APP__ && fullscreenSupported(),
         act: () => { void toggleFullscreen(); } },
