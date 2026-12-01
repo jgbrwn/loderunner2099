@@ -24,6 +24,17 @@ fi
 echo "🔄 Restarting service..."
 # Keep the configured dashboard owner when upgrading an existing unit.
 owner="${STATS_OWNER_EMAIL:-$(sed -n 's/^Environment=STATS_OWNER_EMAIL=//p' loderunner2099.service | tail -n1)}"
+if [ -f /etc/systemd/system/loderunner2099.service ]; then
+  # Older units bind all interfaces; the proxy only needs loopback.
+  if ! sudo grep -q '^Environment=BIND=' /etc/systemd/system/loderunner2099.service; then
+    printf '\nEnvironment=BIND=127.0.0.1\n' | sudo tee -a /etc/systemd/system/loderunner2099.service >/dev/null
+    sudo systemctl daemon-reload
+  fi
+  if sudo grep -q '^Environment=STATS_BIND=0.0.0.0' /etc/systemd/system/loderunner2099.service; then
+    sudo sed -i 's/^Environment=STATS_BIND=0\.0\.0\.0/Environment=STATS_BIND=127.0.0.1/' /etc/systemd/system/loderunner2099.service
+    sudo systemctl daemon-reload
+  fi
+fi
 if [ -f /etc/systemd/system/loderunner2099.service ] && [ -n "$owner" ]; then
   if ! sudo grep -q '^Environment=STATS_OWNER_EMAIL=' /etc/systemd/system/loderunner2099.service; then
     printf '\nEnvironment=STATS_OWNER_EMAIL=%s\n' "$owner" | sudo tee -a /etc/systemd/system/loderunner2099.service >/dev/null

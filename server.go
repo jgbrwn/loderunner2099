@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -47,8 +48,11 @@ func main() {
 		}
 	}()
 	radio := NewRadio(nil)
+	// BIND defaults to all interfaces; set 127.0.0.1 to keep the game reachable only through a local
+	// reverse proxy (the exe.dev proxy connects over loopback).
+	bind := os.Getenv("BIND")
 	srv := &http.Server{
-		Addr:              ":" + port,
+		Addr:              net.JoinHostPort(bind, port),
 		Handler:           newMux(distDir, hub, radio, presence),
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       30 * time.Second,  // covers header+body of a normal request; WS upgrade returns before body read
@@ -66,11 +70,11 @@ func main() {
 		}
 		statsBind := os.Getenv("STATS_BIND")
 		if statsBind == "" {
-			statsBind = "0.0.0.0"
+			statsBind = bind
 		}
-		statsSrv := &http.Server{Addr: statsBind + ":" + statsPort, Handler: privateStats(statsMux(hub, presence)), ReadHeaderTimeout: 10 * time.Second}
+		statsSrv := &http.Server{Addr: net.JoinHostPort(statsBind, statsPort), Handler: privateStats(statsMux(hub, presence)), ReadHeaderTimeout: 10 * time.Second}
 		go func() {
-			log.Printf("📊 Private stats: http://%s:%s/stats", statsBind, statsPort)
+			log.Printf("📊 Private stats: http://%s/stats", statsSrv.Addr)
 			if err := statsSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 				log.Printf("stats server: %v", err)
 			}
@@ -78,7 +82,7 @@ func main() {
 	} else {
 		log.Printf("📊 Stats dashboard and presence collection disabled (STATS_ENABLED=false)")
 	}
-	log.Printf("🎮 Lode Runner 2099 server running on http://localhost:%s (serving %s)", port, distDir)
+	log.Printf("🎮 Lode Runner 2099 server running on http://%s (serving %s)", srv.Addr, distDir)
 	go func() {
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Fatal(err)

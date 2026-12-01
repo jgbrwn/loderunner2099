@@ -94,7 +94,7 @@ RestartSec=5
 Environment=PORT=8000
 Environment=STATS_ENABLED=true
 Environment=STATS_PORT=8001
-Environment=STATS_BIND=0.0.0.0
+Environment=STATS_BIND=127.0.0.1
 Environment=STATS_FILE=/var/lib/loderunner2099/stats.json
 # Creates /var/lib/loderunner2099 owned by User=/Group= before starting.
 StateDirectory=loderunner2099
@@ -294,7 +294,8 @@ Configuration (the repository's `loderunner2099.service` is a working example):
 |---|---|---|
 | `STATS_ENABLED` | `true` | Set `false`, `off`, `0`, or `no` to disable the dashboard, persistence, and `/api/presence`. |
 | `STATS_PORT` | `8001` | Alternate HTTP listener. Never mounted on public game port 8000. |
-| `STATS_BIND` | `0.0.0.0` | Listener address; use `127.0.0.1` behind a local authenticated reverse proxy. |
+| `BIND` | all interfaces | Address the game listener binds. Set `127.0.0.1` when a local reverse proxy (the exe.dev proxy, nginx, Caddy) is the only client. |
+| `STATS_BIND` | value of `BIND` | Listener address; `127.0.0.1` behind a local authenticated reverse proxy (or any HTTPS proxy, since it connects locally). |
 | `STATS_OWNER_EMAIL` | none | Required for proxy access. Set to the owner’s exe.dev email; no match or missing setting fails closed. Local loopback monitoring still works. |
 | `STATS_FILE` | `/var/lib/loderunner2099/stats.json` | Aggregate totals/history file. Set `off` to run the dashboard without persistence. |
 
