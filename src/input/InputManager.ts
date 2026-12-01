@@ -27,6 +27,11 @@ const SYSTEM: Pick<KeyBindings, 'pause' | 'back' | 'confirm'> = {
 /** Original IBM-PC Lode Runner numeric keypad: 8/2/4/6 move, 7 dig left, 9 dig right. Matched by KeyboardEvent.code,
  *  so it works with NumLock on or off (and on Bluetooth keypads, whose code is Numpad* too). */
 export const NUMPAD = { left: ['Numpad4'], right: ['Numpad6'], up: ['Numpad8'], down: ['Numpad2'], digLeft: ['Numpad7'], digRight: ['Numpad9'] };
+/** Keypad centre. In a level it is a second down key (next to 2). Everywhere else it is unbound, exactly as before
+ *  this change (only NumpadEnter selects in menus), so menu navigation is untouched. Like an arrow key it also covers
+ *  NumLock off, where the browser reports 'Clear' (code 'NumLock' on Windows, 'Numpad5' on X11) and the key itself
+ *  arrives as '5'. Matched by code/key, not keyCode. */
+export const NUMPAD_DOWN = ['Numpad5', 'Clear', 'NumLock', '5'];
 export const DEFAULT_BINDINGS: KeyBindings[] = [
   { // P1: arrows + WASD + numpad, dig Z/X, Q/E or numpad 7/9; TV remote media keys dig
     left: ['ArrowLeft', 'KeyA', ...NUMPAD.left], right: ['ArrowRight', 'KeyD', ...NUMPAD.right],
@@ -47,6 +52,16 @@ export const TWO_PLAYER_BINDINGS: KeyBindings[] = [
     digLeft: ['Comma', 'KeyU', ...NUMPAD.digLeft], digRight: ['Period', 'KeyO', ...NUMPAD.digRight], pause: [], back: [], confirm: [] },
 ];
 
+/** A key set with nothing bound. */
+const NO_KEYS: KeyBindings = { left: [], right: [], up: [], down: [], digLeft: [], digRight: [], pause: [], back: [], confirm: [] };
+
+/** Merge gameplay-only aliases into a key set without touching the shared defaults. */
+function mergeBindings(base: KeyBindings, extra?: KeyBindings): KeyBindings {
+  if (!extra) return base;
+  const out = { ...base } as KeyBindings;
+  for (const a of ACTIONS) if (extra[a].length) out[a] = [...base[a], ...extra[a]];
+  return out;
+}
 export class KeyboardSource implements InputSource {
   private down = new Set<string>();
   private bound = new Set<string>();
@@ -158,6 +173,10 @@ export class InputManager {
   readonly keyboard: KeyboardSource | null;
   readonly gamepad = new GamepadSource();
   readonly remote = new RemotePadSource();
+  /** Whether the gameplay-only keypad alias is active (see setGameplayAliases). */
+  private aliasesOn = false;
+  /** The key sets without aliases; the keyboard gets these, merged with aliases when enabled. */
+  private base: KeyBindings[] = DEFAULT_BINDINGS;
   private extra: InputSource[] = [];
   private cur: InputActions[] = [emptyActions(), emptyActions()];
   private prev: InputActions[] = [emptyActions(), emptyActions()];
@@ -170,12 +189,29 @@ export class InputManager {
     this.extra.push(s);
     return () => { this.extra = this.extra.filter(x => x !== s); };
   }
-  setTwoPlayerKeys(on: boolean): void { this.keyboard?.setBindings(on ? TWO_PLAYER_BINDINGS : DEFAULT_BINDINGS); }
+  setTwoPlayerKeys(on: boolean): void {
+    this.base = on ? TWO_PLAYER_BINDINGS : DEFAULT_BINDINGS;
+    this.applyAliases();
+  }
+  /** Aliases that apply only while playing a level, so menu keys are unchanged. The scene enables them on entering
+   *  a level and disables them on pausing / game over / leaving. */
+  setGameplayAliases(on: boolean): void {
+    this.aliasesOn = on;
+    this.applyAliases();
+  }
+  /** The alias belongs to the keypad, so it follows the cluster: the key set that moves with 8/2/4/6 gets it (P1
+   *  normally, P2 on a shared keyboard). No other key set gains a 5. */
+  private applyAliases(): void {
+    const alias = { ...NO_KEYS, down: [...NUMPAD_DOWN] };
+    this.keyboard?.setBindings(this.base.map(b =>
+      this.aliasesOn && NUMPAD.up.every(k => b.up.includes(k)) ? mergeBindings(b, alias) : b));
+  }
   /** Android TV 2P with a BT controller: the remote and any keyboard/keypad (every key set) drive P1; the native
    *  controller drives P2. The keyboard must not also drive P2, or one key would move both players. */
   setTVRemoteP1(): void {
     const none: KeyBindings = { left: [], right: [], up: [], down: [], digLeft: [], digRight: [], pause: [], back: [], confirm: [] };
-    this.keyboard?.setBindings([{ ...DEFAULT_BINDINGS[0] }, none]);
+    this.base = [{ ...DEFAULT_BINDINGS[0] }, none];
+    this.applyAliases();
   }
   /** Call once per frame before reading. */
   update(): void {

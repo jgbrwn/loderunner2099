@@ -58,7 +58,7 @@ offline). Bluetooth controllers are supported, but not tested yet.
 
 | Action | Keyboard (1P) | Gamepad |
 |---|---|---|
-| Move | Arrows / WASD / numpad 8 2 4 6 | D-pad / stick |
+| Move | Arrows / WASD / numpad 8 2 4 6 (and 5 down, in a level) | D-pad / stick |
 | Dig left / right | Z / X (or Q / E, or numpad 7 / 9 like the original PC version) | X / B, LB / RB, LT / RT |
 | Pause menu | P / Esc | Start |
 | Level art / CRT / Speed | T / C / + − | — |
@@ -122,3 +122,7 @@ tools/         level statistics, guard-gold/trap audit
 ## 📜 License
 
 MIT – see [LICENSE](LICENSE). Inspired by Doug Smith's *Lode Runner* (1983).
+
+On a numeric keypad the original PC layout applies: `8 2 4 6` move and `7 9` dig. In a level the keypad centre (`5`)
+also moves down, which suits Bluetooth keypads and TVs with a numeric remote. Outside a level `5` is unchanged (it
+was never a menu key — only the keypad's Enter key selects).

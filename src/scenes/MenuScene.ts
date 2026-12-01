@@ -213,7 +213,7 @@ export class MenuScene extends Phaser.Scene {
 
   private controlsPage(): Page {
     const rows = [
-      ['MOVE', 'ARROWS / WASD · D-PAD · STICK'], ['DIG L / R', 'Z X · Q E · A B · ⏪ ⏩'], ['NUMPAD', '8 2 4 6 MOVE · 7 9 DIG'],
+      ['MOVE', 'ARROWS / WASD · D-PAD · STICK'], ['DIG L / R', 'Z X · Q E · A B · ⏪ ⏩'], ['NUMPAD', '8 2 4 6 MOVE · 7 9 DIG · 5 DOWN IN PLAY'],
       ['PAUSE', 'P · START · ⏯'], ['MENU', 'ESC ×2 · BACK'], ['SPEED', '+ / −'], ['ART · CRT', 'T · C'],
       ['MUTE · MUSIC', 'M · B'], ['PHONE PAD', 'TV MENU → PAIR'],
     ];

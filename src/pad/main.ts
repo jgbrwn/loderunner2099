@@ -5,7 +5,7 @@ import { PAD_BITS } from '../platform/padBits';
 import { keepAwake } from '../platform/wakeLock';
 import { initPWA, isStandalone } from '../platform/pwa';
 import { lockGestures } from '../platform/mobile';
-import { DEFAULT_BINDINGS, type Action } from '../input/InputManager';
+import { DEFAULT_BINDINGS, NUMPAD_DOWN, type Action } from '../input/InputManager';
 
 initPWA();
 lockGestures();
@@ -140,7 +140,7 @@ function tvUp(up: boolean): void { conn(up ? `● ${code}${rtt ? ` · ${rtt}ms` 
 function renderState(): void {
   const s = lastState;
   const play = !s.screen || s.screen === 'play';
-  if (play !== inPlay) { setBits(bits & ~(PAD_BITS.digLeft | PAD_BITS.digRight | PAD_BITS.back | PAD_BITS.confirm)); inPlay = play; }
+  if (play !== inPlay) { setBits(bits & ~(PAD_BITS.digLeft | PAD_BITS.digRight | PAD_BITS.back | PAD_BITS.confirm | PAD_BITS.down)); inPlay = play; }
   document.body.classList.toggle('menu', !play);
   actA.textContent = play ? '◀ DIG' : 'BACK';
   actB.textContent = play ? 'DIG ▶' : 'OK';
@@ -184,6 +184,11 @@ const DESKTOP = !matchMedia('(pointer: coarse)').matches; // phones & tablets re
 $('kbd').hidden = $('kbdJoin').hidden = !DESKTOP;
 const KEYMAP = new Map<string, Action>();
 for (const [a, codes] of Object.entries(DEFAULT_BINDINGS[0]) as [Action, string[]][]) for (const c of codes) if (!KEYMAP.has(c)) KEYMAP.set(c, a);
+// Keypad centre acts as a second down key in a level only; elsewhere it is plain Enter (menus), so it stays out of
+// KEYMAP and is added per press. Filtering through KEYMAP keeps this honest if an alias ever becomes a binding.
+const downAliases = new Set(NUMPAD_DOWN.filter(c => !KEYMAP.has(c)));
+const aliasOf = (e: KeyboardEvent): Action | undefined =>
+  inPlay && (downAliases.has(e.code) || downAliases.has(e.key)) ? 'down' : undefined;
 const keysDown = new Map<string, Action>();
 const forwardedKeys = new Set<string>();
 const SHORTCUTS = new Set(['KeyT', 'KeyC', 'KeyM', 'KeyB', 'KeyR', 'KeyN', 'Equal', 'Minus', 'NumpadAdd', 'NumpadSubtract']);
@@ -202,7 +207,7 @@ function keyBits(): void {
 }
 const onKey = (down: boolean) => (e: KeyboardEvent) => {
   if (!active || (e.target as HTMLElement | null)?.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
-  const a = KEYMAP.get(e.code);
+  const a = KEYMAP.get(e.code) ?? aliasOf(e);
   if (a) {
     e.preventDefault();
     if (down) { if (e.repeat && keysDown.has(e.code)) return; keysDown.set(e.code, a); } else keysDown.delete(e.code);

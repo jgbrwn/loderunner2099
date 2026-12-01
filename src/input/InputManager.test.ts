@@ -104,6 +104,24 @@ describe('InputManager', () => {
       release(code, k); im.update(); im.update();
       expect((im.get(0) as any)[action]).toBe(false);
     }
+    // Keypad centre (5 / NumLock-Off Clear) is a down key only with gameplay aliases on; menu use is untouched.
+    // Aliases are off by default, as in menus where 5 must stay Enter.
+    press('Numpad5', '5'); im.update(); expect(im.get(0).down).toBe(false); expect(im.get(0).confirm).toBe(false);
+    release('Numpad5', '5'); im.update(); im.update();
+    im.setGameplayAliases(true);
+    for (const [code, k] of [['Numpad5', '5'], ['Clear', 'Clear'], ['NumLock', '5']]) { // NumLock off: X11 / Windows
+      press(code, k); im.update(); expect(im.get(0).down, `${code}/${k}`).toBe(true);
+      release(code, k); im.update(); im.update(); expect(im.get(0).down).toBe(false);
+    }
+    // The alias survives the binding switches the scenes perform, and reaches P2 on a shared keyboard.
+    im.setTwoPlayerKeys(true); im.update(); im.update();
+    press('Numpad5', '5'); im.update(); expect(im.get(1).down).toBe(true); expect(im.get(0).down).toBe(false);
+    release('Numpad5', '5'); im.update(); im.update();
+    im.setTVRemoteP1(); press('Numpad5', '5'); im.update(); expect(im.get(0).down).toBe(true);
+    release('Numpad5', '5'); im.update(); im.update();
+    im.setGameplayAliases(false); press('Numpad5', '5'); im.update(); expect(im.get(0).down).toBe(false);
+    release('Numpad5', '5'); im.update(); im.update();
+    im.setTwoPlayerKeys(false);
     im.keyboard!.letters = false; // typing in a text field never blocks the numpad
     press('Numpad7'); im.update(); expect(im.get(0).digLeft).toBe(true); release('Numpad7');
     // shared keyboard 2P: numpad belongs to P2 (the arrow-key side); WASD stays P1 only

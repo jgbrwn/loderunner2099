@@ -185,6 +185,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private cleanup(): void {
+    getInput().setGameplayAliases(false);
     this.crtEffect?.destroy();
     for (const b of this.boards) { b.view.destroy(); b.hud?.destroy(); }
     this.vsHud?.destroy(); this.vsHud = null;
@@ -256,6 +257,8 @@ export class GameScene extends Phaser.Scene {
     b.acc = 0;
     b.waiting = false;
     this.awaitingStart = true;
+    // In a level the keypad centre is a second down key (NUM change), so enable it only while playing.
+    getInput().setGameplayAliases(true);
     this.readyToStart();
     if (!this.boards.some(o => o !== b && o.world?.exitsRevealed)) getSoundManager().setEscape(false);
     b.view.setWorld(b.world, this.now);
@@ -339,6 +342,7 @@ export class GameScene extends Phaser.Scene {
   private openMenu(): void {
     if (this.menu || this.gameOver) return;
     this.paused = true;
+    getInput().setGameplayAliases(false);
     getSoundManager().pauseMusic();
     this.showMessage('');
     const W = CONFIG.GAME_WIDTH, H = CONFIG.GAME_HEIGHT;
@@ -357,6 +361,7 @@ export class GameScene extends Phaser.Scene {
     this.menu?.destroy();
     this.menu = null; this.menuText = null; this.menuPanel = null;
     this.paused = false;
+    if (!this.gameOver) getInput().setGameplayAliases(true); // back in the level: the keypad centre moves down again
     getInput().swallow();
     getSoundManager().resumeMusic();
   }
@@ -570,6 +575,7 @@ export class GameScene extends Phaser.Scene {
 
   private endGame(): void {
     this.gameOver = true;
+    getInput().setGameplayAliases(false);
     clearRun();
     getSoundManager().stopMusic();
     const hs = getHighScores();
