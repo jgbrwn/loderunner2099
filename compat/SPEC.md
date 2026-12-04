@@ -27,7 +27,7 @@ shortest round-trip form, so the comparison is exact.
 | --- | --- | --- | --- | --- |
 | `GENERATOR_VERSION` | `src/level/LevelGenerator.ts` | `2` | no (it is sent as `g=` in share links) | generated layouts change for an existing seed |
 | `COMPOSER_VERSION` | `src/audio/Composer.ts` | `2` | **yes**: song hash input ends in `\|music${COMPOSER_VERSION}` | composed songs change |
-| `SIM_VERSION` | `src/sim/types.ts` | `2` | no | tick-by-tick sim behaviour changes for identical map + inputs |
+| `SIM_VERSION` | `src/sim/types.ts` | `3` | no | tick-by-tick sim behaviour changes for identical map + inputs |
 | `ART_TOUR_VERSION` | `src/systems/ArtTour.ts` | `'art2'` | **yes**: tour hash input `${seed}\|art2` | tour/backdrop order changes |
 
 All four are exported in `golden/contract.json → versions`. Workflow for a rules change: make the change, bump the
@@ -153,7 +153,8 @@ Fixture: `golden/contract.json`.
   `guardSpeed = round(RUN_SPEED * 0.8 * enemySpeed)`, `holeTicks = round(300 * holeTime)`,
   `trapTicks = round(holeTicks * 0.7)`. Example: normal → `trapTicks = 241`, because `345*0.7` is
   `241.49999999999997` in float64.
-* `sim`: every numeric export of `src/sim/types.ts`. `assistMaxCarryTicks` = 1500. `tileType`: the `TileType`
+* `sim`: every numeric export of `src/sim/types.ts`, plus `assistMaxCarryTicks` = 1500 and `maxCarryTicks` = 1800
+  from `World.ts`. `tileType`: the `TileType`
   enum. `config`: `CONFIG`. `themes`: every theme's palette, as JS numbers (`0xRRGGBB`).
 * `maxEnemyAssistedGold` per difficulty.
 * Session rules (GameScene, not fixture-checked). Lives start at `DIFFICULTIES[d].lives`. Each player death in
@@ -201,6 +202,23 @@ not while dead, spawning, before `started`, or trapped) a guard whose cell `(cx,
 `spawnTicks = GUARD_RESPAWN_TICKS`, `holeX = -1`, `dir = null`. No score, no `guardDeath`. It respawns through the
 normal dead → `spawnGuard` path, still carrying any gold it held. Without this, a guard that dropped in could
 never leave and sat on the gold that must be taken last (regression: seed 9CNAP7, normal, level 4).
+
+**Guard-on-guard deadlocks (SIM_VERSION 3).** A guard whose normal movement step fails because another guard occupies
+its destination increments `stuckTicks`; successful movement and failures not caused by a guard reset it. At 60
+consecutive guard-blocked ticks, the upper guard of a vertical encounter (or the lower-ID guard of a horizontal one)
+takes a legal horizontal sidestep onto a supported, unoccupied cell, preferring the direction away from the target
+player. `yieldX` pins that adjacent column and `yieldTicks` holds the guard aside for 60 ticks, so the chase AI cannot
+immediately reverse into the same collision before the other guard has cleared it. If there is no legal sidestep,
+the upper guard retreats up a vertical shaft (or the lower guard retreats down); a same-direction follower may also
+back out of a queue. Every movement is ordinary and collision-free: no teleporting, overlap, score event, RNG use,
+or level-map change. This resolves the D261204 normal L1 ladder deadlock where the lower guard cannot reverse into
+the brick below. The static trap bricks and gold in that section are unchanged and remain dig-reachable.
+
+**Carried-gold progress guarantee (SIM_VERSION 3).** `carryAge` advances for every carried gold, not just assisted
+gold. Assisted gold keeps its 25-second forced-delivery deadline. Ordinary gold held continuously for 30 seconds
+is also handed back using the existing `forceDrop` nearest-vetted-reachable-cell path. This is a last resort against
+multi-guard queues that cannot be resolved by a sidestep alone. Short carries, trap drops, gold positions on the
+initial map, scoring, and player movement are unchanged.
 
 ## 8. JS semantics a port must reproduce
 

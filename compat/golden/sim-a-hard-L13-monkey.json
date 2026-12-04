@@ -23,8 +23,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"trapTicks":0}
+      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":190,"total":285,"x":23,"y":10}],
      "players": [
@@ -56,8 +56,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":20,"cy":9,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":226,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":218,"spawnTicks":0,"trapTicks":0}
+      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":20,"cy":9,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":226,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":218,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":70,"total":285,"x":23,"y":10}],
      "players": [
@@ -99,8 +99,8 @@
      {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":916,"carry":12,"carryAge":235,"carryTimer":20,"cx":20,"cy":10,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":10,"px":480,"py":249,"spawnTicks":0,"trapTicks":0},
-     {"acc":730,"carry":-1,"carryAge":0,"carryTimer":0,"cx":10,"cy":11,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":1,"mode":"run","noPickX":-1,"noPickY":-1,"ox":-4,"oy":0,"px":235,"py":264,"spawnTicks":0,"trapTicks":0}
+     {"acc":916,"carry":12,"carryAge":235,"carryTimer":20,"cx":20,"cy":10,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":10,"px":480,"py":249,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":730,"carry":-1,"carryAge":0,"carryTimer":0,"cx":10,"cy":11,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":1,"mode":"run","noPickX":-1,"noPickY":-1,"ox":-4,"oy":0,"px":235,"py":264,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [{"by":0,"ticks":19,"total":285,"x":23,"y":10}],
     "players": [
@@ -144,8 +144,8 @@
      {"assisted":true,"carriedBy":-1,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0},
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0}
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -199,8 +199,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":10,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":238,"spawnTicks":0,"trapTicks":0}
+      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":10,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":238,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":226,"total":285,"x":24,"y":10}],
      "players": [
@@ -232,8 +232,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":20,"cy":9,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":226,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":218,"spawnTicks":0,"trapTicks":0}
+      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":20,"cy":9,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":226,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":218,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":106,"total":285,"x":24,"y":10}],
      "players": [
@@ -273,8 +273,8 @@
      {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":916,"carry":12,"carryAge":290,"carryTimer":17,"cx":20,"cy":10,"dir":"U","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":9,"px":480,"py":250,"spawnTicks":0,"trapTicks":0},
-     {"acc":400,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":4,"px":192,"py":219,"spawnTicks":0,"trapTicks":0}
+     {"acc":916,"carry":12,"carryAge":290,"carryTimer":17,"cx":20,"cy":10,"dir":"U","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":9,"px":480,"py":250,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":400,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":4,"px":192,"py":219,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -318,8 +318,8 @@
      {"assisted":true,"carriedBy":-1,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0},
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0}
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -373,8 +373,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"trapTicks":0}
+      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":181,"total":285,"x":22,"y":10},{"by":0,"ticks":256,"total":285,"x":18,"y":10}],
      "players": [
@@ -406,8 +406,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":18,"cy":7,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":-11,"oy":0,"px":422,"py":168,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":13,"cy":8,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":1,"mode":"run","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":310,"py":192,"spawnTicks":0,"trapTicks":0}
+      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":18,"cy":7,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":-11,"oy":0,"px":422,"py":168,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":13,"cy":8,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":1,"mode":"run","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":310,"py":192,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":61,"total":285,"x":22,"y":10},{"by":0,"ticks":136,"total":285,"x":18,"y":10}],
      "players": [
@@ -439,8 +439,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":692,"carry":12,"carryAge":304,"carryTimer":20,"cx":14,"cy":14,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":7,"oy":0,"px":344,"py":336,"spawnTicks":0,"trapTicks":0},
-      {"acc":47,"carry":6,"carryAge":0,"carryTimer":22,"cx":17,"cy":14,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":1,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":-5,"px":408,"py":328,"spawnTicks":0,"trapTicks":0}
+      {"acc":692,"carry":12,"carryAge":304,"carryTimer":20,"cx":14,"cy":14,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":7,"oy":0,"px":344,"py":336,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":47,"carry":6,"carryAge":85,"carryTimer":22,"cx":17,"cy":14,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":1,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":-5,"px":408,"py":328,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":16,"total":285,"x":18,"y":10}],
      "players": [
@@ -487,8 +487,8 @@
      {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":492,"carry":12,"carryAge":341,"carryTimer":18,"cx":13,"cy":13,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":3,"px":312,"py":316,"spawnTicks":0,"trapTicks":0},
-     {"acc":646,"carry":6,"carryAge":0,"carryTimer":19,"cx":15,"cy":14,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"run","noPickX":-1,"noPickY":-1,"ox":-1,"oy":0,"px":360,"py":336,"spawnTicks":0,"trapTicks":0}
+     {"acc":492,"carry":12,"carryAge":341,"carryTimer":18,"cx":13,"cy":13,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":3,"px":312,"py":316,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":646,"carry":6,"carryAge":122,"carryTimer":19,"cx":15,"cy":14,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"run","noPickX":-1,"noPickY":-1,"ox":-1,"oy":0,"px":360,"py":336,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -532,8 +532,8 @@
      {"assisted":true,"carriedBy":-1,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0},
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0}
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -587,8 +587,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"trapTicks":0}
+      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [],
      "players": [
@@ -620,8 +620,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":20,"cy":7,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":178,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":214,"spawnTicks":0,"trapTicks":0}
+      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":20,"cy":7,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":178,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":214,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":175,"total":285,"x":22,"y":10}],
      "players": [
@@ -653,8 +653,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":516,"carry":12,"carryAge":304,"carryTimer":16,"cx":20,"cy":10,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":250,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":10,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":238,"spawnTicks":0,"trapTicks":0}
+      {"acc":516,"carry":12,"carryAge":304,"carryTimer":16,"cx":20,"cy":10,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":250,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":10,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":238,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":55,"total":285,"x":22,"y":10}],
      "players": [
@@ -697,8 +697,8 @@
      {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":516,"carry":12,"carryAge":359,"carryTimer":13,"cx":20,"cy":10,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":8,"px":480,"py":249,"spawnTicks":0,"trapTicks":0},
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":5,"px":192,"py":219,"spawnTicks":0,"trapTicks":0}
+     {"acc":516,"carry":12,"carryAge":359,"carryTimer":13,"cx":20,"cy":10,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":8,"px":480,"py":249,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":5,"px":192,"py":219,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -742,8 +742,8 @@
      {"assisted":true,"carriedBy":-1,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0},
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0}
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -797,8 +797,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"trapTicks":0}
+      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":199,"total":285,"x":23,"y":10},{"by":0,"ticks":258,"total":285,"x":19,"y":10}],
      "players": [
@@ -830,8 +830,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":20,"cy":7,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":11,"oy":0,"px":490,"py":168,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":7,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"run","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":170,"spawnTicks":0,"trapTicks":0}
+      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":20,"cy":7,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":11,"oy":0,"px":490,"py":168,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":7,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"run","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":170,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":79,"total":285,"x":23,"y":10},{"by":0,"ticks":138,"total":285,"x":19,"y":10}],
      "players": [
@@ -876,8 +876,8 @@
      {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":709,"carry":12,"carryAge":263,"carryTimer":19,"cx":20,"cy":11,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":-9,"px":480,"py":256,"spawnTicks":0,"trapTicks":0},
-     {"acc":600,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":10,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":-10,"px":192,"py":229,"spawnTicks":0,"trapTicks":0}
+     {"acc":709,"carry":12,"carryAge":263,"carryTimer":19,"cx":20,"cy":11,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":-9,"px":480,"py":256,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":600,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":10,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":-10,"px":192,"py":229,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [{"by":0,"ticks":59,"total":285,"x":19,"y":10}],
     "players": [
@@ -921,8 +921,8 @@
      {"assisted":true,"carriedBy":-1,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0},
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0}
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -976,8 +976,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"trapTicks":0}
+      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [],
      "players": [
@@ -1019,8 +1019,8 @@
      {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":116,"carry":12,"carryAge":163,"carryTimer":24,"cx":19,"cy":5,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":6,"oy":0,"px":460,"py":120,"spawnTicks":0,"trapTicks":0},
-     {"acc":600,"carry":-1,"carryAge":0,"carryTimer":0,"cx":11,"cy":7,"dir":"U","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":6,"px":264,"py":175,"spawnTicks":0,"trapTicks":0}
+     {"acc":116,"carry":12,"carryAge":163,"carryTimer":24,"cx":19,"cy":5,"dir":"R","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"run","noPickX":-1,"noPickY":-1,"ox":6,"oy":0,"px":460,"py":120,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":600,"carry":-1,"carryAge":0,"carryTimer":0,"cx":11,"cy":7,"dir":"U","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":6,"px":264,"py":175,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [{"by":0,"ticks":282,"total":285,"x":21,"y":6}],
     "players": [
@@ -1064,8 +1064,8 @@
      {"assisted":true,"carriedBy":-1,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0},
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0}
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -1119,8 +1119,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"trapTicks":0}
+      {"acc":186,"carry":12,"carryAge":64,"carryTimer":30,"cx":18,"cy":4,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":2,"px":432,"py":95,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":8,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":190,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [],
      "players": [
@@ -1152,8 +1152,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":20,"cy":9,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":226,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":218,"spawnTicks":0,"trapTicks":0}
+      {"acc":516,"carry":12,"carryAge":184,"carryTimer":23,"cx":20,"cy":9,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":226,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":218,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":165,"total":285,"x":22,"y":10}],
      "players": [
@@ -1185,8 +1185,8 @@
       {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
      ],
      "guards": [
-      {"acc":516,"carry":12,"carryAge":304,"carryTimer":16,"cx":20,"cy":10,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":250,"spawnTicks":0,"trapTicks":0},
-      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":10,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":238,"spawnTicks":0,"trapTicks":0}
+      {"acc":516,"carry":12,"carryAge":304,"carryTimer":16,"cx":20,"cy":10,"dir":"D","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":11,"px":480,"py":250,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+      {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":10,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"px":192,"py":238,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
      ],
      "holes": [{"by":0,"ticks":45,"total":285,"x":22,"y":10}],
      "players": [
@@ -1229,8 +1229,8 @@
      {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":516,"carry":12,"carryAge":349,"carryTimer":13,"cx":20,"cy":11,"dir":"U","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":-2,"px":480,"py":263,"spawnTicks":0,"trapTicks":0},
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":9,"px":192,"py":227,"spawnTicks":0,"trapTicks":0}
+     {"acc":516,"carry":12,"carryAge":349,"carryTimer":13,"cx":20,"cy":11,"dir":"U","escapeTicks":0,"facing":1,"holeX":-1,"holeY":-1,"id":0,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":-2,"px":480,"py":263,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":9,"dir":"U","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":9,"px":192,"py":227,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -1274,8 +1274,8 @@
      {"assisted":true,"carriedBy":-1,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0},
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0}
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -1335,8 +1335,8 @@
      {"assisted":true,"carriedBy":0,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":190,"carry":12,"carryAge":52,"carryTimer":30,"cx":18,"cy":3,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":-2,"px":432,"py":67,"spawnTicks":0,"trapTicks":0},
-     {"acc":200,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":7,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":7,"px":192,"py":173,"spawnTicks":0,"trapTicks":0}
+     {"acc":190,"carry":12,"carryAge":52,"carryTimer":30,"cx":18,"cy":3,"dir":"L","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"fall","noPickX":-1,"noPickY":-1,"ox":0,"oy":-2,"px":432,"py":67,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":200,"carry":-1,"carryAge":0,"carryTimer":0,"cx":8,"cy":7,"dir":"D","escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"climb","noPickX":-1,"noPickY":-1,"ox":0,"oy":7,"px":192,"py":173,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [
@@ -1380,8 +1380,8 @@
      {"assisted":true,"carriedBy":-1,"collected":false,"id":12,"spawnX":23,"x":21,"y":2}
     ],
     "guards": [
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0},
-     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"trapTicks":0}
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":23,"cy":0,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":0,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1},
+     {"acc":0,"carry":-1,"carryAge":0,"carryTimer":0,"cx":9,"cy":8,"dir":null,"escapeTicks":0,"facing":-1,"holeX":-1,"holeY":-1,"id":1,"mode":"idle","noPickX":-1,"noPickY":-1,"ox":0,"oy":0,"spawnTicks":0,"stuckTicks":0,"trapTicks":0,"yieldDir":null,"yieldTicks":0,"yieldX":-1}
     ],
     "holes": [],
     "players": [

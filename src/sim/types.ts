@@ -3,7 +3,7 @@
  * Bump when the simulation's tick-by-tick behaviour changes for identical map + inputs (compat contract,
  * compat/SPEC.md); regenerate compat/golden (`npm run compat:golden`) and port the change. Not hashed into any seed.
  */
-export const SIM_VERSION = 2;
+export const SIM_VERSION = 3;
 
 export const SUB = 24;           // units per tile (== pixels at 24px tiles)
 export const HALF = 12;
@@ -65,6 +65,14 @@ export interface SimGuard extends Actor {
   holeX: number; holeY: number;  // hole being escaped (-1 none)
   escapeTicks: number;
   spawnTicks: number;
+  /** consecutive failed moves caused by another guard; used to resolve persistent deadlocks */
+  stuckTicks: number;
+  /** adjacent column to sidestep into (-1 = not yielding) */
+  yieldX: number;
+  /** remaining ticks to stay aside, letting the other guard clear the junction */
+  yieldTicks: number;
+  /** fallback retreat direction when a shaft has no legal sidestep */
+  yieldDir: Dir;
   noPickX: number; noPickY: number;
 }
 

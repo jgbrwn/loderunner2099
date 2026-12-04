@@ -351,4 +351,68 @@ describe('last-gold section', () => {
     expect(log.some(e => e.t === 'guardSpawn')).toBe(true);    // back at the top
     expect(w.players[0].score).toBe(0);
   });
+
+  it('ordinary carried gold cannot stay hostage to a guard deadlock', () => {
+    const w = new World(mapFrom(['P.$..E..', '########', '========']), { seed: 4 });
+    w.started = true;
+    const g = w.guards[0];
+    // Pin the pathological state: the guard is unable to make delivery progress while holding ordinary gold.
+    const gold = w.golds[0];
+    Object.assign(g, { cx: 4, cy: 1, carry: gold.id, carryAge: 30 * 60 - 1, carryTimer: 0 });
+    Object.assign(gold, { x: 4, y: 1, carriedBy: g.id });
+    const log: SimEvent[] = [];
+    run(w, 1, NO_INPUT, log);
+    expect(g.carry).toBe(-1);
+    expect(gold.carriedBy).toBe(-1);
+    const drop = log.find(e => e.t === 'goldDrop');
+    expect(drop && w.reach[drop.y][drop.x]).toBe(true);
+  });
+
+  it('two guards meeting on a one-cell ladder finish passing instead of deadlocking', () => {
+    const m = mapFrom([
+      '=H=====',
+      '=H=====',
+      '=H=====',
+      '=H=====',
+      '=HHP===',
+      '=======',
+    ]);
+    m.enemyStarts = [{ x: 2, y: 3 }, { x: 2, y: 2 }];
+    const w = new World(m, { seed: 1 });
+    w.started = true;
+    // Pin the head-on setup, not an artificial pass-through: lower wants up, upper wants down.
+    (w as any).decide = (g: any) => g.id === 0 ? 'U' : 'D';
+    let passed = false;
+    for (let i = 0; i < 300; i++) {
+      run(w, 1);
+      if (w.guards[0].cy < w.guards[1].cy || w.guards[1].cx !== 2) { passed = true; break; }
+    }
+    expect(passed).toBe(true);
+  });
+
+  it('regression D261204 L1: guards trapped at the top-left ladder eventually yield', () => {
+    const m = new LevelGenerator('D261204-L1', 'normal', 1).generate();
+    // This is not a generated last-gold room: the map and its gold stay exactly as before.
+    expect(m.lastSection).toBeNull();
+    const w = new World(m, { seed: 'D261204-L1', enemySpeed: 0.85, holeTime: 1.15 });
+    w.started = true;
+    // A safe stationary target reproduces the same opposing U/D requests without the player dying.
+    const p = w.players[0];
+    Object.assign(p, { cx: 24, cy: 14, ox: 0, oy: 0 });
+    let consecutive = 0, longest = 0, lowerEscaped = false, upperYielded = false;
+    for (let i = 0; i < 1200; i++) {
+      run(w, 1);
+      const pair = w.guards[0].cx === 4 && w.guards[0].cy === 8 && w.guards[2].cx === 4 && w.guards[2].cy === 7;
+      consecutive = pair ? consecutive + 1 : 0;
+      longest = Math.max(longest, consecutive);
+      if (w.guards[0].cx === 4 && w.guards[0].cy <= 7 && w.guards[2].cx !== 4) lowerEscaped = true;
+      if (w.guards[2].cx !== 4 && w.guards[2].cy === 7) upperYielded = true;
+      // The original encounter must resolve. Later approaches are new decisions by the ordinary chase AI, not the
+      // permanent frozen pair this regression is about.
+      if (upperYielded && lowerEscaped) break;
+    }
+    expect(lowerEscaped).toBe(true); // before the fix guard 0 could never climb above guard 2
+    expect(upperYielded).toBe(true);
+    expect(longest).toBeLessThan(120);
+  });
 });

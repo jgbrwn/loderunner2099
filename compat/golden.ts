@@ -8,7 +8,7 @@ import { SeededRandom } from '../src/utils/SeededRandom';
 import { LevelGenerator, GENERATOR_VERSION } from '../src/level/LevelGenerator';
 import { maxEnemyAssistedGold } from '../src/level/SolvabilityChecker';
 import type { TileMap } from '../src/level/TileMap';
-import { World, ASSIST_MAX_CARRY_TICKS } from '../src/sim/World';
+import { World, ASSIST_MAX_CARRY_TICKS, MAX_CARRY_TICKS } from '../src/sim/World';
 import * as SimTypes from '../src/sim/types';
 import { NO_INPUT, type SimInput, type Dir, type SimEvent } from '../src/sim/types';
 import { botInput } from '../src/menu/bot';
@@ -266,6 +266,7 @@ function buildContract() {
       return [d, { guardSpeed: w.guardSpeed, holeTicks: w.holeTicks, trapTicks: w.trapTicks }];
     })),
     assistMaxCarryTicks: ASSIST_MAX_CARRY_TICKS,
+    maxCarryTicks: MAX_CARRY_TICKS,
     sim, tourPool: TOUR_POOL, autoThemeKey: AUTO, themes,
   };
 }

@@ -9,6 +9,10 @@ import {
   type SimInput, type SimOptions, type SimPlayer, type SimStatus,
 } from './types';
 export const ASSIST_MAX_CARRY_TICKS = 25 * TICK_HZ;
+/** Last resort for an ordinary guard carry that cannot make progress (e.g. a ladder queue). */
+export const MAX_CARRY_TICKS = 30 * TICK_HZ;
+const GUARD_DEADLOCK_TICKS = 60;
+const GUARD_YIELD_TICKS = 60;
 import { classicGuardMove, bfsFirstDir, bfsDist, moveGraph } from './guardAI';
 
 const T = TileType;
@@ -117,7 +121,7 @@ export class World {
   }
   private makeGuard(id: number, x: number, y: number): SimGuard {
     return { id, cx: x, cy: y, ox: 0, oy: 0, mode: 'idle', facing: -1, acc: 0, dir: null, carry: -1, carryTimer: 0, carryAge: 0,
-      trapTicks: 0, holeX: -1, holeY: -1, escapeTicks: 0, spawnTicks: 0, noPickX: -1, noPickY: -1 };
+      trapTicks: 0, holeX: -1, holeY: -1, escapeTicks: 0, spawnTicks: 0, stuckTicks: 0, yieldX: -1, yieldTicks: 0, yieldDir: null, noPickX: -1, noPickY: -1 };
   }
   private findSecondStart(s: { x: number; y: number }): { x: number; y: number } {
     for (let d = 1; d < this.width; d++) for (const x of [s.x + d, s.x - d]) {
@@ -386,7 +390,12 @@ export class World {
     if (g.mode === 'dead') { if (--g.spawnTicks <= 0) this.spawnGuard(g); return; }
     if (g.mode === 'spawning') { if (--g.spawnTicks <= 0) g.mode = 'idle'; return; }
     if (!this.started) return;
-    if (g.carry >= 0 && this.golds[g.carry].assisted) { if (++g.carryAge >= ASSIST_MAX_CARRY_TICKS) this.forceDrop(g); } else g.carryAge = 0;
+    if (g.carry >= 0) {
+      g.carryAge++;
+      // Assisted gold has the tighter courier deadline. Ordinary gold must not remain hostage to a permanent
+      // guard-on-guard deadlock either; hand it back at a vetted player-reachable cell after 30 seconds.
+      if (g.carryAge >= (this.golds[g.carry].assisted ? ASSIST_MAX_CARRY_TICKS : MAX_CARRY_TICKS)) this.forceDrop(g);
+    } else g.carryAge = 0;
     if (g.mode === 'trapped') { if (--g.trapTicks <= 0) g.mode = 'escape'; return; }
     g.acc += g.mode === 'fall' ? FALL_SPEED : this.guardSpeed;
     while (g.acc >= 1000) {
@@ -452,10 +461,19 @@ export class World {
     if (g.ox === 0 && g.oy === 0) {
       if (!exempt && this.tile(g.cx, g.cy) === T.HOLE && !this.guardAt(g.cx, g.cy, g)) { this.trapGuard(g); return true; }
       this.guardAtCenter(g);
-      if (exempt) {
-        if (g.escapeTicks-- <= 0) g.holeX = -1; // give up; fall back in
-        if (!g.dir) g.dir = this.escapeDir(g);
-      } else g.dir = this.decide(g);
+      // Finish a deadlock sidestep before the chase AI can reverse straight back into the same guard. Stay on the
+      // neighbouring cell for at most a second: merely stepping one pixel aside lets the pair deadlock again.
+      if (g.yieldTicks > 0 && !exempt) {
+        g.yieldTicks--;
+        g.dir = g.yieldDir ?? (g.cx !== g.yieldX ? (g.yieldX < g.cx ? 'L' : 'R') : null);
+        if (g.yieldTicks === 0) { g.yieldX = -1; g.yieldDir = null; }
+      } else {
+        g.yieldX = -1; g.yieldTicks = 0;
+        if (exempt) {
+          if (g.escapeTicks-- <= 0) g.holeX = -1; // give up; fall back in
+          if (!g.dir) g.dir = this.escapeDir(g);
+        } else g.dir = this.decide(g);
+      }
     }
     if (!g.dir) { this.restMode(g, false, false); return false; }
     if (!this.tryMove(g, g.dir, true)) {
@@ -463,12 +481,55 @@ export class World {
         if (g.ox !== 0) g.ox -= sign(g.ox); else g.oy -= sign(g.oy);
         return true;
       }
+      const blocker = exempt ? undefined : this.guardBlocker(g);
+      if (blocker) {
+        g.stuckTicks++;
+        const vertical = g.dir === 'U' || g.dir === 'D';
+        // In a vertical encounter the upper guard retreats. When it cannot reverse (the bottom of a ladder),
+        // the lower guard must back off instead; otherwise both can wait forever even though a side exit exists.
+        const yields = vertical || blocker.dir === g.dir || g.id < blocker.id;
+        if (g.stuckTicks >= GUARD_DEADLOCK_TICKS && yields) {
+          const sidestep = this.yieldDir(g);
+          // A one-cell shaft can have walls on both sides. The upper guard must then retreat upward; simply waiting
+          // for the lower guard to move down recreates the same impossible U/D pair on the next tick.
+          const retreat: Dir = sidestep ?? (vertical ? (g.cy < blocker.cy ? 'U' : 'D') : g.dir === 'L' ? 'R' : 'L');
+          if (this.tryMove(g, retreat, true)) {
+            g.dir = retreat; g.stuckTicks = 0; g.yieldX = retreat === 'L' || retreat === 'R' ? g.cx + (retreat === 'L' ? -1 : 1) : -1;
+            g.yieldTicks = GUARD_YIELD_TICKS; g.yieldDir = sidestep ? null : retreat;
+            this.restMode(g, true, retreat === 'U' || retreat === 'D');
+            return true; // a real movement step, not another blocked tick
+          }
+        }
+      } else g.stuckTicks = 0;
       g.dir = exempt ? this.escapeDir(g, g.dir) : null;
       this.restMode(g, false, false);
       return false;
     }
+    g.stuckTicks = 0;
     this.restMode(g, true, g.dir === 'U' || g.dir === 'D');
     return true;
+  }
+
+  /** A legal horizontal move off a ladder/queue, used only during a sustained guard-on-guard deadlock. */
+  private yieldDir(g: SimGuard): Dir {
+    const legal = (d: Dir) => {
+      const x = g.cx + (d === 'L' ? -1 : 1);
+      return x >= 0 && x < this.width && !isSolid(this.tile(x, g.cy)) && !this.guardAt(x, g.cy, g)
+        && (isLadder(this.tile(x, g.cy)) || this.tile(x, g.cy) === T.POLE || this.standable(x, g.cy + 1, g));
+    };
+    // Prefer increasing distance from the player. The alternate direction is still legal when there is no outward
+    // side (a short corridor or an edge), but it must not be preferred just because of a guard's ID parity.
+    const p = this.targetPlayer(g);
+    const outward: Dir = p && p.cx < g.cx ? 'R' : 'L';
+    const inward: Dir = outward === 'L' ? 'R' : 'L';
+    for (const d of [outward, inward]) if (legal(d)) return d;
+    return null;
+  }
+
+  private guardBlocker(g: SimGuard): SimGuard | undefined {
+    const dx = g.dir === 'L' ? -1 : g.dir === 'R' ? 1 : 0;
+    const dy = g.dir === 'U' ? -1 : g.dir === 'D' ? 1 : 0;
+    return this.guardAt(g.cx + dx, g.cy + dy, g);
   }
 
   private escapeDir(g: SimGuard, notDir?: Dir): Dir {
