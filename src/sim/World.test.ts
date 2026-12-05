@@ -338,8 +338,12 @@ describe('last-gold section', () => {
     const r = m.lastSection!;
     expect(r).toBeTruthy();
     const w = new World(m, { seed: '9CNAP7-L4', players: 1, enemySpeed: d.enemySpeed, holeTime: d.holeTime });
-    w.started = true; // the player stands still; guard 0 (spawned right above the room) heads for it at once
+    w.started = true;
     const inRoom = (x: number, y: number) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1;
+    // Layouts changed when the generator started rejecting guard-sealable gold pockets, so no guard now
+    // wanders into this room on its own. Put one inside directly: the invariant under test is the recycling
+    // behaviour, not a particular guard's path across a particular map.
+    Object.assign(w.guards[0], { cx: r.x0, cy: r.y1, ox: 0, oy: 0, mode: 'idle', dir: null, acc: 0 });
     const log: SimEvent[] = [];
     for (let i = 0; i < 230 && w.status === 'playing'; i++) {
       run(w, 1, NO_INPUT, log);
@@ -390,29 +394,46 @@ describe('last-gold section', () => {
     expect(passed).toBe(true);
   });
 
-  it('regression D261204 L1: guards trapped at the top-left ladder eventually yield', () => {
+  it('regression D261204 L1: no gold sits in a pocket the level\'s guards can seal', async () => {
+    // The original D261204-L1 put gold at (0,10) on a four-cell floor whose only exits were three digs and a
+    // ladder, under a hard-brick roof. Three guards inside left the player no legal move (verified: death in
+    // 3 ticks). The generator now rejects such layouts, so this seed produces a different, fair map.
+    const { analyzeLevel } = await import('../level/SolvabilityChecker');
     const m = new LevelGenerator('D261204-L1', 'normal', 1).generate();
-    // This is not a generated last-gold room: the map and its gold stay exactly as before.
-    expect(m.lastSection).toBeNull();
-    const w = new World(m, { seed: 'D261204-L1', enemySpeed: 0.85, holeTime: 1.15 });
-    w.started = true;
-    // A safe stationary target reproduces the same opposing U/D requests without the player dying.
-    const p = w.players[0];
-    Object.assign(p, { cx: 24, cy: 14, ox: 0, oy: 0 });
-    let consecutive = 0, longest = 0, lowerEscaped = false, upperYielded = false;
-    for (let i = 0; i < 1200; i++) {
-      run(w, 1);
-      const pair = w.guards[0].cx === 4 && w.guards[0].cy === 8 && w.guards[2].cx === 4 && w.guards[2].cy === 7;
-      consecutive = pair ? consecutive + 1 : 0;
-      longest = Math.max(longest, consecutive);
-      if (w.guards[0].cx === 4 && w.guards[0].cy <= 7 && w.guards[2].cx !== 4) lowerEscaped = true;
-      if (w.guards[2].cx !== 4 && w.guards[2].cy === 7) upperYielded = true;
-      // The original encounter must resolve. Later approaches are new decisions by the ordinary chase AI, not the
-      // permanent frozen pair this regression is about.
-      if (upperYielded && lowerEscaped) break;
+    const res = analyzeLevel(m, m.enemyAssistedGoldPositions, 1);
+    expect(res.solvable).toBe(true);
+    expect(res.analysis!.guardTrapGold).toEqual([]);
+    expect(m.goldPositions.length).toBeGreaterThan(0);
+  });
+
+  it('the guard-trap check flags the original D261204 chamber and spares open floors', async () => {
+    const { analyzeLevel } = await import('../level/SolvabilityChecker');
+    // Original D261204-L1 normal, preserved as tiles so the regression cannot silently stop biting.
+    const rows = [
+      '............................', '............................', '..$........2....$...........',
+      '..############H####H.#H#.#H#', '......#.$####.H....H.#H...H$', '#H#XXX#######.H###.H..XXXXH#',
+      '#H#...#.$####.H....H......H.', '0H....#######.H....H.1..$.H.', 'XXXXH#..H######H#H####H#####',
+      '....#...H######H############', '$...#...H......H............', '###H####H###H.###H#.$###H##H',
+      '...H....H...H....H.##...H..H', '...H....H...H....H......H..H', '...H...$....HP...H......H..H',
+      '############################',
+    ];
+    const { TileMap } = await import('../level/TileMap');
+    const { TileType } = await import('../config');
+    const m = new TileMap();
+    for (let y = 0; y < rows.length; y++) for (let x = 0; x < 28; x++) {
+      const c = rows[y][x];
+      const t = c === '#' ? TileType.BRICK : c === 'X' ? TileType.BRICK_HARD : c === 'H' ? TileType.LADDER
+        : c === '$' ? TileType.GOLD : TileType.EMPTY;
+      m.setTile(x, y, t);
+      if (c === '$') m.goldPositions.push({ x, y });
+      if (c === 'P') m.playerStart = { x, y };
+      if (/[0-9]/.test(c)) m.enemyStarts.push({ x, y });
     }
-    expect(lowerEscaped).toBe(true); // before the fix guard 0 could never climb above guard 2
-    expect(upperYielded).toBe(true);
-    expect(longest).toBeLessThan(120);
+    const res = analyzeLevel(m, [], 0);
+    expect(res.analysis!.guardTrapGold.some(p => p.x === 0 && p.y === 10)).toBe(true);
+    // the chamber must not be offered to guards as a safe place to hand gold back
+    expect(res.analysis!.safeDropCells.some(c => c.y === 10 && c.x <= 3)).toBe(false);
+    // open ground floors are not traps: gold on the bottom row of this map is fine
+    expect(res.analysis!.guardTrapGold.some(p => p.y === 14)).toBe(false);
   });
 });

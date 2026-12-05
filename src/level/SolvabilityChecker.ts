@@ -48,6 +48,10 @@ export interface LevelAnalysis {
   oneWayCells: number;
   mainSize: number;
   tourLength: number;
+  /** gold cells a single guard can turn into an inescapable trap (see guardTrapGold) */
+  guardTrapGold: Position[];
+  /** dropCells minus those inside a guard-trappable pocket */
+  safeDropCells: Position[];
 }
 
 const DIG = 1;
@@ -226,7 +230,7 @@ export function maxEnemyAssistedGold(difficultyKey: string): number {
  * Full analysis. `assisted` = gold positions the caller declares enemy-assisted (they are
  * validated); if undefined, unreachable gold that qualifies is auto-classified as assisted.
  */
-export function analyzeLevel(map: TileMap, assisted?: Position[], maxAssisted = 3): SolvabilityResult {
+export function analyzeLevel(map: TileMap, assisted?: Position[], maxAssisted = 3, guardCount?: number): SolvabilityResult {
   const W = map.width, H = map.height, N = W * H;
   const g = new MoveGraph(map, false);
   const start = map.playerStart.y * W + map.playerStart.x;
@@ -295,6 +299,23 @@ export function analyzeLevel(map: TileMap, assisted?: Position[], maxAssisted = 
   for (let i = 0; i < N; i++) if (reach[i]) { if (comp[i] === startComp) mainSize++; else if (!canExit[i]) oneWay++; }
   const tourLength = solvable ? tour(g, start, direct.map(p => p.y * W + p.x)) : 0;
 
+  // Guard-aware fairness. The static graph above proves geometry only: it never models a guard standing in
+  // the way. A pocket whose every exit can be neutralised by a guard merely OCCUPYING a cell is a guaranteed
+  // death, not a puzzle (regression: D261204 normal L1, chamber around gold (0,10)). Such gold is rejected,
+  // and cells inside those pockets are not offered to guards as safe drop targets.
+  // The LAST-GOLD SECTION is deliberately a one-way room: its hidden exit ladder is revealed only once every
+  // other gold is taken, and guards that fall in are recycled out (World.tickGuard). It is an intended set
+  // piece, not an accidental death pocket, so gold inside it is exempt from this check.
+  const ls = map.lastSection;
+  const inLastSection = (p: Position) => !!ls && p.x >= ls.x0 && p.x <= ls.x1 && p.y >= ls.y0 && p.y <= ls.y1;
+  // `guardCount` lets the generator pass the level's PLANNED guards: it validates before placing them, so
+  // map.enemyStarts is still empty there and the real count would otherwise default to 1 and miss 3-guard traps.
+  const guardTrapGold = findGuardTrapGold(map, g, direct.filter(p => !inLastSection(p)),
+    Math.max(1, guardCount ?? map.enemyStarts.length));
+  const trapMask = new Uint8Array(N);
+  for (const t of guardTrapGold) for (const i of trapPocketCells(map, g, t)) trapMask[i] = 1;
+  const safeDropCells = dropCells.filter(c => !trapMask[c.y * W + c.x]);
+
   const total = golds.length || 1;
   const score = (direct.length + assistedOk.length) / total * (exitOk ? 1 : 0.5) * (chainOk ? 1 : 0.8);
   return {
@@ -305,8 +326,91 @@ export function analyzeLevel(map: TileMap, assisted?: Position[], maxAssisted = 
     analysis: {
       W, H, reach, reachNoDig, comp, startComp, terminalComp, canExit, dropCells,
       digRequiredGold: digReq, deathTrapHoles: g.deathTrapHoles, oneWayCells: oneWay, mainSize, tourLength,
+      guardTrapGold, safeDropCells,
     },
   };
+}
+
+/**
+ * Gold in a pocket too small to survive the level's own guards.
+ *
+ * The static graph proves geometry only; it never models a guard. But a guard is not a wall you can route
+ * around: the player cannot enter a cell a guard occupies (World.tryMove), cannot dig a brick a guard stands
+ * on or directly above (World.tryDig), and dies on contact. So a small enclosed floor with only a handful of
+ * exits is not a puzzle when the level fields enough guards to stand in it — it is a guaranteed death.
+ *
+ * Rule: flood the gold's floor (sideways between supported cells, plus the ladder cells hanging directly off
+ * it) and count the independent ways out — climbs, ledges and digs, each recorded with the cells a guard could
+ * occupy to cancel it. If the guards outnumber the room, i.e. they can cover the floor cells AND every exit at
+ * the same time, reject the layout. Open floors and rooms with spare space are unaffected.
+ *
+ * Deterministic and purely geometric, so the Go port reproduces it exactly.
+ * Regression: D261204 normal L1 — gold (0,10) on a 4-cell floor with three digs and one ladder out; three
+ * guards inside kill the player within a few ticks, and climbing back out is impossible (hard-brick roof).
+ */
+export function findGuardTrapGold(map: TileMap, g: MoveGraph, direct: Position[], guardCount = 3): Position[] {
+  const W = map.width, N = g.N;
+  const out: Position[] = [];
+  const solid = (x: number, y: number) => { const t = g.tile(x, y); return t === TileType.BRICK || t === TileType.BRICK_HARD; };
+  const open = (x: number, y: number) => x >= 0 && x < g.W && y >= 0 && y < g.H && !solid(x, y);
+  for (const p of direct) {
+    const start = p.y * W + p.x;
+    if (!g.stable(p.x, p.y)) continue;              // collected while falling past; cannot be cornered on it
+    // Enclosed floor: lateral run of supported cells. A ledge you would fall off is an exit, not more floor.
+    const floor = new Set<number>([start]);
+    const q = [start];
+    const exits: string[][] = [];                   // each exit = guard positions that cancel it
+    while (q.length) {
+      const u = q.shift()!;
+      const x = u % W, y = (u / W) | 0;
+      for (const d of [-1, 1]) {
+        const nx = x + d;
+        if (!open(nx, y)) continue;
+        if (g.stable(nx, y)) { const v = y * W + nx; if (!floor.has(v)) { floor.add(v); q.push(v); } }
+        else if (open(nx, y + 1)) exits.push([`${nx},${y}`]);
+      }
+      if (g.ladder(x, y) && open(x, y - 1)) exits.push([`${x},${y - 1}`]);
+      if (open(x, y + 1) && g.ladder(x, y + 1)) exits.push([`${x},${y + 1}`]);
+      for (let k = 0; k < g.cnt[u]; k++) {
+        if (g.kind[u * MAXE + k] !== DIG) continue;
+        const v = g.to[u * MAXE + k];
+        if (v < N) continue;
+        const hv = v - N, hx = hv % W, hy = (hv / W) | 0;
+        exits.push([`${hx},${hy}`, `${hx},${hy - 1}`]);
+      }
+    }
+    if (floor.size > 12) continue;                  // open floor: guards cannot cover it
+    if (!exits.length) { out.push(p); continue; }   // sealed with no exit at all
+    const kinds = [...new Map(exits.map(e => [e.slice().sort().join('|'), e])).values()];
+    // Guards needed to seal the room: one per independent exit, and enough bodies to occupy the floor too.
+    // A guard standing on a floor cell is itself lethal on approach, so the room must hold the player plus
+    // leave somewhere to retreat to. If the floor is no bigger than the guard count, there is nowhere to go.
+    // Two independent lethal conditions, either is enough to reject:
+    //  (a) the guards can stand on every exit at once, so there is no way out;
+    //  (b) the floor offers no more standing room than the guards can occupy plus the player, so simply
+    //      being in the room with them is fatal. A 4-cell chamber with 3 guards leaves one cell, and the
+    //      player must cross a guard to reach it.
+    const sealers = kinds.length;                   // independent exits (worst case: one guard each)
+    const standingRoom = floor.size;                // cells the player and guards must share
+    if (sealers <= guardCount || standingRoom - 1 <= guardCount) out.push(p);
+  }
+  return out;
+}
+
+/** Cells of the pocket a trap gold sits in (used to keep guard drop targets out of it). */
+function trapPocketCells(map: TileMap, g: MoveGraph, p: Position): number[] {
+  const W = map.width;
+  const start = p.y * W + p.x;
+  const seen = new Set<number>([start]), q = [start];
+  while (q.length && seen.size < 96) {
+    const u = q.shift()!;
+    for (let k = 0; k < g.cnt[u]; k++) {
+      const v = g.to[u * MAXE + k];
+      if (v >= g.N || seen.has(v)) continue;
+      seen.add(v); q.push(v);
+    }
+  }
+  return [...seen];
 }
 
 function reverseReach(g: MoveGraph, targets: number[]): Uint8Array {

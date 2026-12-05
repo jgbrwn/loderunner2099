@@ -25,10 +25,16 @@ shortest round-trip form, so the comparison is exact.
 
 | Constant | Where | Value | Hashed into seeds? | Bump when |
 | --- | --- | --- | --- | --- |
-| `GENERATOR_VERSION` | `src/level/LevelGenerator.ts` | `2` | no (it is sent as `g=` in share links) | generated layouts change for an existing seed |
+| `GENERATOR_VERSION` | `src/level/LevelGenerator.ts` | `2` | no (it is sent as `g=` in share links) | generated layouts change for an existing seed (see note below) |
 | `COMPOSER_VERSION` | `src/audio/Composer.ts` | `2` | **yes**: song hash input ends in `\|music${COMPOSER_VERSION}` | composed songs change |
 | `SIM_VERSION` | `src/sim/types.ts` | `3` | no | tick-by-tick sim behaviour changes for identical map + inputs |
 | `ART_TOUR_VERSION` | `src/systems/ArtTour.ts` | `'art2'` | **yes**: tour hash input `${seed}\|art2` | tour/backdrop order changes |
+
+**In-place generator revisions.** `g=` is informational: no build parses it, and it is not hashed into any seed.
+By request, the guard-pocket fairness revision below changed v2 layouts **in place** without bumping the number,
+so a seed code now yields a different (fair) level than it did before that change. Nothing in a share link
+distinguishes the two; both builds regenerate from the same source, so web and desktop stay bit-exact. Bump the
+number again when a layout change should be *signalled* rather than silent.
 
 All four are exported in `golden/contract.json → versions`. Workflow for a rules change: make the change, bump the
 matching version, run `npm run compat:golden`, commit the fixture diff, then port the change. The port's CI fails
@@ -202,6 +208,22 @@ not while dead, spawning, before `started`, or trapped) a guard whose cell `(cx,
 `spawnTicks = GUARD_RESPAWN_TICKS`, `holeX = -1`, `dir = null`. No score, no `guardDeath`. It respawns through the
 normal dead → `spawnGuard` path, still carrying any gold it held. Without this, a guard that dropped in could
 never leave and sat on the gold that must be taken last (regression: seed 9CNAP7, normal, level 4).
+
+**Guard-sealable gold pockets (generator, in-place v2 revision).** Static solvability is geometry only and never
+models a guard, but a guard is not a wall you can route around: the player cannot enter a cell a guard occupies
+(`World.tryMove`), cannot dig a brick a guard stands on or directly above (`World.tryDig`), and dies on contact.
+`findGuardTrapGold(map, graph, directGold, guardCount)` therefore floods each gold's floor — sideways between
+supported cells, stopping at walls, map edges and ledges you would fall off — and lists the independent ways out
+(climbs, ledges, digs), each with the guard positions that cancel it (the landing cell, or the brick plus the cell
+above it). Gold is rejected when the guards can cover every exit at once, or when the floor has no more standing
+room than the guards can occupy alongside the player. Open floors are unaffected. The LAST-GOLD SECTION is exempt:
+it is an intentional one-way room whose hidden ladder appears once the other gold is taken, and guards that fall
+in are recycled out. Gold pockets are also removed from `goldDropCells`, so the carried-gold hand-back can never
+drop gold into the trap it is meant to solve. Two implementation notes that matter for parity: the check runs with
+the level's *planned* guard count because guards are placed after validation, and `enemyCount()` must be evaluated
+exactly once per candidate — it draws seeded RNG, so calling it twice changes both the count and the map.
+Regression: D261204 normal L1, gold (0,10) on a four-cell floor with three digs and one ladder out under a
+hard-brick roof; three guards inside left the player no legal move.
 
 **Guard-on-guard deadlocks (SIM_VERSION 3).** A guard whose normal movement step fails because another guard occupies
 its destination increments `stuckTicks`; successful movement and failures not caused by a guard reset it. At 60

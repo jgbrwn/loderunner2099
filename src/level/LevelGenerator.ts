@@ -904,10 +904,20 @@ export class LevelGenerator {
     if (!res.solvable) return null;
     // a guard corridor the player can walk/dig into is just ordinary gold — not this idiom
     if (m.corridorGoldPositions.some(c => res.analysis!.reach[c.y * W + c.x])) return null;
-    m.goldDropCells = res.analysis!.dropCells;
+    // No guaranteed-death gold: a dead-end pocket whose only exit a guard can plug by standing on it is not a
+    // puzzle. Regenerate instead (regression: D261204 normal L1). GENERATOR_VERSION stays 2 by request; layouts
+    // for existing seeds change in place and share links are unaffected (nothing parses `g`).
+    // Guards are placed AFTER this validation, so enemyStarts is still empty here. Decide the count now (it
+    // consumes seeded RNG) and reuse the SAME value for the trap check and for placing the guards below:
+    // calling enemyCount() twice would draw twice and produce a different number than we validated against.
+    const nEnemies = this.enemyCount();
+    const plannedGuards = Math.max(nEnemies, 1);
+    // Same code path as a post-hoc analyzeLevel call, with the planned guard count supplied explicitly.
+    res = analyzeLevel(m, m.enemyAssistedGoldPositions, p.assisted, plannedGuards);
+    if (res.analysis!.guardTrapGold.length) return null;
+    m.goldDropCells = res.analysis!.safeDropCells;
 
     // guards: assisted spawns first, then spread over the main area away from the player
-    const nEnemies = this.enemyCount();
     for (const s of m.enemyAssistedSpawns) if (m.enemyStarts.length < nEnemies) m.enemyStarts.push({ ...s });
     const ecand: P[] = [];
     for (let y = 1; y < H - 1; y++) for (let x = 0; x < W; x++) {
@@ -950,7 +960,7 @@ export class LevelGenerator {
     const spots = [[8, 14], [18, 14], [2, 10], [9, 10], [20, 10], [25, 10], [5, 6], [21, 6]];
     for (const [x, y] of rng.shuffle(spots).slice(0, 6)) { m.setTile(x, y, T.GOLD); m.goldPositions.push({ x, y }); }
     m.enemyStarts.push({ x: 26, y: 6 });
-    m.goldDropCells = analyzeLevel(m, [], 0).analysis!.dropCells;
+    m.goldDropCells = analyzeLevel(m, [], 0).analysis!.safeDropCells;
     return m;
   }
 }
