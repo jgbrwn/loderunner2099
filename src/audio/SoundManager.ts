@@ -218,12 +218,14 @@ export class SoundManager {
   pauseMusic(): void {
     this.paused = true;
     this.engine?.halt();
+    this.radio.pause();
   }
 
   resumeMusic(): void {
     if (!this.paused) return;
     this.paused = false;
     if (this.engine && this.enabled && this.mode === 'procedural') this.engine.start();
+    else if (this.mode === 'radio' || this.mode === 'soma') this.radio.tryPlay();
     else this.applyMusic(false);
   }
 
@@ -258,6 +260,7 @@ export class SoundManager {
     if (this.mode === 'radio' || this.mode === 'soma') {
       this.killEngine();
       void this.radio.start(this.radioVolume(), this.mode === 'soma' ? 'soma' : 'rp');
+      if (this.paused) this.radio.pause();
       return;
     }
     this.radio.stop();

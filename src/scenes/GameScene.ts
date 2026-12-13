@@ -20,6 +20,7 @@ import { getInput, type Action } from '../input/InputManager';
 import { World } from '../sim/World';
 import { TICK_MS, type SimEvent, type SimInput } from '../sim/types';
 import type { TVPairing, TVState } from '../platform/pairing';
+import { HelpOverlay } from '../ui/HelpOverlay';
 
 export type GameMode = 'single' | 'coop' | 'versus';
 export interface GameInitData {
@@ -90,6 +91,11 @@ export class GameScene extends Phaser.Scene {
   private menuItems: MenuItem[] = [];
   private menuSel = 0;
   private menuPage: 'main' | 'options' = 'main';
+  private help: HelpOverlay | null = null;
+  private helpFromPause = false;
+  /** Scene-clock state is frozen while paused, including level/death delayed calls. */
+  private frozenTime = 0;
+  private frozenTweens: Phaser.Tweens.Tween[] = [];
 
   constructor() { super({ key: 'GameScene' }); }
 
@@ -112,6 +118,9 @@ export class GameScene extends Phaser.Scene {
     this.gameOver = this.paused = this.transitioning = this.leaving = this.awaitingStart = false;
     this.boards = [];
     this.menu = null;
+    this.help = null;
+    this.helpFromPause = false;
+    this.frozenTweens = [];
     this.tvKey = '';
     this.themeIndex = Math.max(0, this.themeKeys.indexOf(Settings.theme));
     this.theme = this.resolveTheme();
@@ -148,7 +157,10 @@ export class GameScene extends Phaser.Scene {
       });
       if (this.mode === 'versus') this.boards[i].view.playerIndexOffset = i;
       const hud = this.boards[i].hud;
-      if (hud) hud.onSeed = () => this.copySeedLink();
+      if (hud) {
+        hud.onSeed = () => this.copySeedLink();
+        hud.onHelp = () => this.openHelp();
+      }
     }
 
     const K = Phaser.Input.Keyboard.KeyCodes;
@@ -157,7 +169,7 @@ export class GameScene extends Phaser.Scene {
     this.keys = {
       plus: kb.addKey(K.PLUS), plus2: kb.addKey(K.NUMPAD_ADD), minus: kb.addKey(K.MINUS), minus2: kb.addKey(K.NUMPAD_SUBTRACT),
       restart: kb.addKey(K.R), newLevel: kb.addKey(K.N), theme: kb.addKey(K.T), crt: kb.addKey(K.C),
-      mute: kb.addKey(K.M), music: kb.addKey(K.B),
+      mute: kb.addKey(K.M), music: kb.addKey(K.B), help: kb.addKey(K.H),
     };
 
     this.messageText = this.add.text(CONFIG.GAME_WIDTH / 2, CONFIG.GAME_HEIGHT / 2 - 30, '', {
@@ -185,12 +197,14 @@ export class GameScene extends Phaser.Scene {
   }
 
   private cleanup(): void {
+    this.resumePresentationClock();
     getInput().setGameplayAliases(false);
     this.crtEffect?.destroy();
     for (const b of this.boards) { b.view.destroy(); b.hud?.destroy(); }
     this.vsHud?.destroy(); this.vsHud = null;
     this.boards = [];
     this.menu?.destroy(); this.menu = null;
+    this.help?.destroy(); this.help = null;
     this.messageTimer = null;
     const sm = getSoundManager();
     sm.setEscape(false);
@@ -234,6 +248,8 @@ export class GameScene extends Phaser.Scene {
 
   private newLevel(): void {
     this.awaitingStart = true;
+    // A delayed level/death callback resumes with its remaining time, not the time spent reading help.
+    this.now = this.time.now;
     this.rememberRun();
     const next = this.resolveTheme(), v = this.resolveBgVariant();
     if (next !== this.theme || v % Background.variants(next) !== this.bgVariant % Background.variants(next)) this.applyTheme(next, v);
@@ -275,10 +291,13 @@ export class GameScene extends Phaser.Scene {
     this.now = time;
     const input = getInput();
     input.update();
-    if (this.menu) this.updateMenu();
+    if (this.help) this.updateHelp();
+    else if (this.menu) this.updateMenu();
     else this.handleSystemKeys();
     if (this.leaving) return;
 
+    if (this.paused) this.now = this.frozenTime;
+    else this.now = time;
     if (!this.paused && !this.gameOver && !this.transitioning) {
       if (this.awaitingStart && this.boards.every(b => b.world.started)) {
         this.awaitingStart = false;
@@ -287,7 +306,7 @@ export class GameScene extends Phaser.Scene {
       }
       const speed = CONFIG.SPEED_MULTIPLIERS[this.speedIndex];
       for (const b of this.boards) {
-        if (b.waiting || b.world.status !== 'playing' || !b.view.introDone(time)) continue;
+        if (b.waiting || b.world.status !== 'playing' || !b.view.introDone(this.now)) continue;
         b.acc += Math.min(delta, 250) * speed;
         const inputs: SimInput[] = b.inputs.map(i => {
           const a = input.get(i);
@@ -305,8 +324,8 @@ export class GameScene extends Phaser.Scene {
       }
       if (time - this.lastIntensity > 200) { this.lastIntensity = time; this.updateMusicIntensity(); }
     }
-    for (const b of this.boards) b.view.render(time, b.acc / TICK_MS);
-    this.crtEffect.update();
+    for (const b of this.boards) b.view.render(this.now, b.acc / TICK_MS);
+    if (!this.paused) this.crtEffect.update();
     this.updateHUD();
     this.sendTVState();
   }
@@ -316,22 +335,38 @@ export class GameScene extends Phaser.Scene {
     const JD = Phaser.Input.Keyboard.JustDown;
     const k = this.keys;
     if (this.gameOver) {
+      // H is deliberately inert here: game-over only offers restart or return to the main menu.
       if (input.anyJustPressed('confirm') || input.anyJustPressed('digLeft') || input.anyJustPressed('digRight') || JD(k.restart)) this.restartGame();
       else if (input.anyJustPressed('back')) this.returnToMenu();
       return;
     }
+    if (JD(k.help)) { this.openHelp(); return; }
     if (input.anyJustPressed('pause') || input.anyJustPressed('back')) { this.openMenu(); return; }
-    if (JD(k.theme)) this.cycleTheme(1);
-    if (JD(k.crt)) this.showMessage(this.toggleCRT() ? 'CRT ON' : 'CRT OFF', SHORTCUT_MS);
-    if (JD(k.mute)) this.showMessage(getSoundManager().toggle() ? 'SOUND ON' : 'SOUND OFF', SHORTCUT_MS);
-    if (JD(k.music)) this.showMessage(`MUSIC: ${MUSIC_LABELS[this.cycleMusic(1)]}`, SHORTCUT_MS);
-    if (JD(k.restart) && !this.transitioning) { this.restartLevel(); this.showMessage(`LEVEL ${this.level} RESTARTED`, SHORTCUT_MS); }
-    if (JD(k.newLevel)) {
+    this.handleSafeShortcuts();
+    this.handleRunShortcuts();
+  }
+
+  /** Non-destructive shortcuts are also available while the help reference is open. R/N never are. */
+  private handleSafeShortcuts(): boolean {
+    const JD = Phaser.Input.Keyboard.JustDown;
+    const k = this.keys;
+    let handled = false;
+    if (JD(k.theme)) { this.cycleTheme(1); handled = true; }
+    if (JD(k.crt)) { this.showMessage(this.toggleCRT() ? 'CRT ON' : 'CRT OFF', SHORTCUT_MS); handled = true; }
+    if (JD(k.mute)) { this.showMessage(getSoundManager().toggle() ? 'SOUND ON' : 'SOUND OFF', SHORTCUT_MS); handled = true; }
+    if (JD(k.music)) { this.showMessage(`MUSIC: ${MUSIC_LABELS[this.cycleMusic(1)]}`, SHORTCUT_MS); handled = true; }
+    if (JD(k.plus) || JD(k.plus2)) { this.showMessage(`SPEED ${this.setSpeed(1)}×`, SHORTCUT_MS); handled = true; }
+    if (JD(k.minus) || JD(k.minus2)) { this.showMessage(`SPEED ${this.setSpeed(-1)}×`, SHORTCUT_MS); handled = true; }
+    return handled;
+  }
+
+  private handleRunShortcuts(): void {
+    const JD = Phaser.Input.Keyboard.JustDown;
+    if (JD(this.keys.restart) && !this.transitioning) { this.restartLevel(); this.showMessage(`LEVEL ${this.level} RESTARTED`, SHORTCUT_MS); }
+    if (JD(this.keys.newLevel)) {
       this.seedCode = generateSeedCode(); this.restartGame(); this.updateShareURL();
       this.showMessage(`NEW SEED: ${this.seedCode}`, SHORTCUT_MS);
     }
-    if (JD(k.plus) || JD(k.plus2)) this.showMessage(`SPEED ${this.setSpeed(1)}×`, SHORTCUT_MS);
-    if (JD(k.minus) || JD(k.minus2)) this.showMessage(`SPEED ${this.setSpeed(-1)}×`, SHORTCUT_MS);
   }
 
   // ---------------- pause menu ----------------
@@ -339,11 +374,28 @@ export class GameScene extends Phaser.Scene {
     return this.numPlayers === 2 ? 'P1 WASD + Q/E    P2 ARROWS + ,/.' : 'ARROWS move   Z/X dig';
   }
 
-  private openMenu(): void {
-    if (this.menu || this.gameOver) return;
+  private pauseGame(): void {
+    if (this.paused) return;
     this.paused = true;
+    this.frozenTime = this.now;
+    this.time.paused = true;
+    // Preserve active and delayed tweens (including their original paused flags), never completed ones.
+    this.frozenTweens = this.tweens.getTweens().filter(t => !t.isPaused()
+      && !t.isPending() && !t.isPendingRemove() && !t.isRemoved() && !t.isFinished() && !t.isDestroyed());
+    for (const t of this.frozenTweens) t.pause();
     getInput().setGameplayAliases(false);
     getSoundManager().pauseMusic();
+  }
+
+  private resumePresentationClock(): void {
+    if (this.time) this.time.paused = false;
+    for (const t of this.frozenTweens) if (!t.isDestroyed()) t.resume();
+    this.frozenTweens = [];
+  }
+
+  private openMenu(): void {
+    if (this.menu || this.help || this.gameOver) return;
+    this.pauseGame();
     this.showMessage('');
     const W = CONFIG.GAME_WIDTH, H = CONFIG.GAME_HEIGHT;
     const c = this.add.container(0, 0).setDepth(200);
@@ -357,14 +409,25 @@ export class GameScene extends Phaser.Scene {
     this.setMenuPage('main');
   }
 
-  private closeMenu(): void {
+  private resumeGame(): void {
     this.menu?.destroy();
     this.menu = null; this.menuText = null; this.menuPanel = null;
+    this.help?.destroy(); this.help = null;
+    this.helpFromPause = false;
     this.paused = false;
+    this.resumePresentationClock();
+    this.now = this.time.now;
     if (!this.gameOver) getInput().setGameplayAliases(true); // back in the level: the keypad centre moves down again
-    getInput().swallow();
+    // Clear edge state and hold gameplay at neutral until every held control is released.
+    const input = getInput();
+    input.swallow();
+    input.requireGameplayRelease();
+    this.input.keyboard?.resetKeys();
     getSoundManager().resumeMusic();
+    this.readyToStart();
   }
+
+  private closeMenu(): void { this.resumeGame(); }
 
   private setMenuPage(page: 'main' | 'options'): void {
     this.menuPage = page;
@@ -375,6 +438,7 @@ export class GameScene extends Phaser.Scene {
       { label: () => 'RESUME', act: () => this.closeMenu() },
       { label: () => 'RESTART LEVEL', act: () => { this.closeMenu(); if (!this.transitioning) this.restartLevel(); } },
       { label: () => 'NEW SEED', act: () => this.restartWithNewSeed() },
+      { label: () => 'CONTROLS / HELP', act: () => this.openHelp(true) },
       { label: () => 'OPTIONS', act: () => this.setMenuPage('options') },
       ...(fullscreenSupported() ? [{ label: () => `FULLSCREEN  ◀ ${isFullscreen() ? 'ON' : 'OFF'} ▶`, act: () => { void toggleFullscreen().then(() => this.renderMenu()); }, adj: () => { void toggleFullscreen().then(() => this.renderMenu()); } }] : []),
       { label: () => 'QUIT TO MENU', act: () => this.returnToMenu() },
@@ -428,6 +492,43 @@ export class GameScene extends Phaser.Scene {
     this.renderMenu();
   }
 
+  // ---------------- controls / help ----------------
+  private openHelp(fromPause = false): void {
+    if (this.help || this.gameOver || (fromPause && !this.menu)) return;
+    this.helpFromPause = fromPause;
+    this.pauseGame();
+    this.menu?.setVisible(false);
+    this.help = new HelpOverlay(this, this.theme, {
+      twoPlayer: this.numPlayers === 2, versus: this.mode === 'versus', tv: this.tvMode,
+    }, fromPause);
+    this.help.onClose = () => this.closeHelp(false);
+    this.input.keyboard?.resetKeys();
+    getInput().swallow();
+  }
+
+  private closeHelp(toPause: boolean): void {
+    if (!this.help) return;
+    this.help.destroy(); this.help = null;
+    if (toPause && this.helpFromPause && this.menu) {
+      this.helpFromPause = false;
+      this.menu.setVisible(true);
+      this.input.keyboard?.resetKeys();
+      getInput().swallow();
+      this.renderMenu();
+      return;
+    }
+    this.resumeGame();
+  }
+
+  private updateHelp(): void {
+    const input = getInput();
+    const JD = Phaser.Input.Keyboard.JustDown;
+    if (JD(this.keys.help) || input.anyJustPressed('pause')) { this.closeHelp(false); return; }
+    if (input.anyJustPressed('back')) { this.closeHelp(true); return; }
+    // Deliberately do not call handleRunShortcuts: R and N cannot restart from a reference modal.
+    this.handleSafeShortcuts();
+  }
+
   // ---------------- options ----------------
   private crtOn(): boolean { return Settings.crt; }
   private toggleCRT(): boolean {
@@ -457,7 +558,8 @@ export class GameScene extends Phaser.Scene {
     this.themeIndex = (this.themeIndex + d + n) % n;
     Settings.theme = this.artChoice;
     this.applyTheme(this.resolveTheme());
-    if (!this.menu) this.showMessage(`LEVEL ART: ${this.artLabel()}`, SHORTCUT_MS);
+    this.help?.setTheme(this.theme);
+    if (!this.menu && !this.help) this.showMessage(`LEVEL ART: ${this.artLabel()}`, SHORTCUT_MS);
     getSoundManager().playMenuSelect();
   }
 
@@ -719,7 +821,7 @@ export class GameScene extends Phaser.Scene {
     if (!tv) return;
     const w = this.boards[0].world;
     const s: TVState & Record<string, unknown> = {
-      screen: this.gameOver ? 'over' : this.menu ? 'pause' : 'play', mode: this.mode, level: this.level,
+      screen: this.gameOver ? 'over' : this.paused ? 'pause' : 'play', mode: this.mode, level: this.level,
       lives: this.mode === 'versus' ? undefined : this.unlimited ? -1 : this.lives, score: this.totalScore(),
       gold: [w.golds.length - w.goldRemaining(), w.golds.length],
     };

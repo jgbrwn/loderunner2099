@@ -12,6 +12,7 @@ export class RadioPlayer {
   private info: NowPlaying | null = null;
   private streamUrl: string | null = null;
   private active = false;
+  private paused = false;
 
   private station: Station = 'rp';
 
@@ -30,17 +31,22 @@ export class RadioPlayer {
     if (!this.active) return;
     const url = station === 'soma' ? SOMA_STREAM : (this.streamUrl || FALLBACK_STREAM);
     if (this.audio.src !== url) this.audio.src = url;
-    this.tryPlay();
+    if (this.paused) this.audio.pause(); else this.tryPlay();
     if (this.timer === null) this.timer = setInterval(() => { void this.poll(); }, POLL_MS);
   }
 
   /** Call from a user gesture if autoplay was blocked. */
   tryPlay(): void {
+    this.paused = false;
     if (this.active && this.audio && this.audio.paused) this.audio.play().catch(() => { /* needs gesture */ });
   }
 
+  /** Pause playback without dropping the stream or the selected station. */
+  pause(): void { this.paused = true; this.audio?.pause(); }
+
   stop(): void {
     this.active = false;
+    this.paused = false;
     if (this.timer !== null) { clearInterval(this.timer); this.timer = null; }
     if (this.audio) {
       this.audio.pause();

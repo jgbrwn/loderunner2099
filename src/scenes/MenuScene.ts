@@ -12,6 +12,7 @@ import { MenuUI, textInput, type Page, type Item } from '../menu/MenuUI';
 import { canInstall, iosInstallHint, onInstallAvailable, promptInstall } from '../platform/pwa';
 import { fullscreenSupported, isFullscreen, toggleFullscreen, onFullscreenChange } from '../platform/fullscreen';
 import type { TVPairing } from '../platform/pairing';
+import { controlsHTML, controlSections } from '../ui/ControlsReference';
 
 type Mode = 'single' | 'coop' | 'versus';
 const DIFFS = ['easy', 'normal', 'hard', 'ninja'];
@@ -212,14 +213,18 @@ export class MenuScene extends Phaser.Scene {
   }
 
   private controlsPage(): Page {
-    const rows = [
-      ['MOVE', 'ARROWS / WASD · D-PAD · STICK'], ['DIG L / R', 'Z X · Q E · A B · ⏪ ⏩'], ['NUMPAD', '8 2 4 6 MOVE · 7 9 DIG · 5 DOWN IN PLAY'],
-      ['PAUSE', 'P · START · ⏯'], ['MENU', 'ESC ×2 · BACK'], ['SPEED', '+ / −'], ['ART · CRT', 'T · C'],
-      ['MUTE · MUSIC', 'M · B'], ['PHONE PAD', 'TV MENU → PAIR'],
-    ];
+    const body = () => {
+      const el = document.createElement('div');
+      el.className = 'controls-page';
+      // Include both keyboard layouts and one copy of every common section.
+      const single = controlSections({ twoPlayer: false, tv: isTV() });
+      const shared = controlSections({ twoPlayer: true, tv: isTV() });
+      el.innerHTML = controlsHTML([single[0], shared[0], ...single.slice(1)]);
+      return el;
+    };
     return {
       title: 'CONTROLS',
-      body: `<table>${rows.map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('')}</table>`,
+      body,
       items: [{ label: 'BACK', act: () => this.ui!.back(), cls: 'dim' }],
     };
   }

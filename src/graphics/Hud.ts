@@ -27,6 +27,8 @@ export class Hud {
   private last = '';
   /** click / tap on the seed (copies the share link) */
   onSeed?: () => void;
+  /** The small HUD help hint is a real target on touch devices too. */
+  onHelp?: () => void;
 
   constructor(scene: Phaser.Scene, rect: Rect, theme: Theme) {
     this.scene = scene;
@@ -59,8 +61,10 @@ export class Hud {
     mk('levelL', 300, dim, 11); mk('level', 334, 0xffffff, 16);
     mk('goldL', 384, dim, 11); mk('gold', 0, theme.gold, 13);
     mk('p2L', 610, dim, 11); mk('p2', 634, 0xffffff, 16);
-    mk('diff', 790, theme.hudText, 12, 1); mk('seed', 905, dim, 12, 1);
+    // Keep separate right-aligned slots: difficulty, help, seed, then the music icon.
+    mk('diff', 740, theme.hudText, 12, 1); mk('help', 805, dim, 11, 1); mk('seed', 905, dim, 12, 1);
     this.texts.seed.setInteractive({ useHandCursor: true }).on('pointerup', () => this.onSeed?.());
+    this.texts.help.setText('H HELP').setInteractive({ useHandCursor: true }).on('pointerup', () => this.onHelp?.());
   }
 
   update(d: HudData): void {
