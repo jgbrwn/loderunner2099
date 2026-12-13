@@ -5,7 +5,7 @@ import { getSoundManager } from '../audio/SoundManager';
 
 export interface Item {
   label: string | (() => string);
-  value?: () => string;                 // shown as ◀ value ▶ (cycle items)
+  value?: () => string;                 // right-hand value; arrows only when cycle is present
   act?: () => void;                     // OK / click
   cycle?: (dir: 1 | -1) => void;        // ◀ ▶
   ok?: () => void;                      // OK on a cycle item (instead of cycling forward)
@@ -57,14 +57,16 @@ body.lr-menu-open #touch-ui,body.lr-menu-open #touch-opts{visibility:hidden!impo
 #lr-menu .body table{margin:0 auto;border-collapse:collapse}
 #lr-menu .body td{padding:1px 10px;text-align:left}
 #lr-menu .body td.n{color:#ffdd55;text-align:right}
-#lr-menu .body .controls-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;width:min(90vw,850px);text-align:left}
+#lr-menu .body .controls-page{column-count:2;column-gap:28px;width:min(90vw,850px);box-sizing:border-box;text-align:left;background:rgba(8,4,30,.86);border:1px solid rgba(0,255,255,.2);border-radius:8px;padding:12px 16px}
+#lr-menu .body .controls-section{break-inside:avoid;margin:0 0 10px}
+#lr-menu.ref .logo{display:none}
 #lr-menu .body .controls-section h3{margin:0 0 3px;color:#ff9ef5;font-size:.88em;letter-spacing:.12em}
 #lr-menu .body .controls-section table{width:100%;font-size:.78em;line-height:1.3}
 #lr-menu .body .controls-section td{padding:2px 4px;vertical-align:top}
 #lr-menu .body .controls-section td.n{text-align:left;color:#ffdd77;overflow-wrap:anywhere}
 #lr-menu .panel:has(.controls-page){width:min(94vw,900px)}
 #lr-menu.tv .panel:has(.controls-page){width:88vw}
-#lr-menu.tv .body .controls-page{width:84vw;gap:1vh 2vw}
+#lr-menu.tv .body .controls-page{width:84vw;column-gap:2vw}
 #lr-menu.tv .body .controls-section table{font-size:.64em}
 #lr-menu .foot{flex:none;font-size:clamp(11px,1.8vmin,15px);color:#7a8aaa;letter-spacing:.1em;text-align:center;margin-top:1vh;min-height:1.4em}
 #lr-menu .toast{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);background:#0ff;color:#012;padding:8px 18px;border-radius:6px;
@@ -72,8 +74,8 @@ body.lr-menu-open #touch-ui,body.lr-menu-open #touch-opts{visibility:hidden!impo
 #lr-menu .toast.on{opacity:1}
 #lr-menu .side{display:none}
 @media (max-height:500px){#lr-menu .logo{margin:0 0 1vh}#lr-menu .it{min-height:36px;margin:3px 0;padding:3px 14px}}
-@media (max-width:700px){#lr-menu .body .controls-page{grid-template-columns:1fr;width:88vw}#lr-menu .body .controls-section table{font-size:.86em}}
-@media (max-height:500px) and (orientation:landscape){#lr-menu .body .controls-page{grid-template-columns:repeat(2,minmax(0,1fr))}#lr-menu .panel:has(.controls-page){display:block;width:60vw;max-height:94vh;overflow:auto}#lr-menu .body .controls-section table{font-size:.68em}}
+@media (max-width:700px){#lr-menu .body .controls-page{column-count:1;width:88vw}#lr-menu .body .controls-section table{font-size:.86em}}
+@media (max-height:500px) and (orientation:landscape){#lr-menu .body .controls-page{column-count:2;width:100%}#lr-menu.ref .main{width:96%}#lr-menu .panel:has(.controls-page){display:block;width:94vw;max-height:94vh;overflow:auto}#lr-menu .body .controls-section table{font-size:.68em}}
 @media (max-height:420px) and (orientation:landscape){#lr-menu .logo .l1{font-size:26px}#lr-menu .logo .l2{font-size:18px}}
 @media (max-height:500px) and (orientation:landscape){#lr-menu{flex-direction:row!important;flex-wrap:wrap;align-content:center;align-items:center}#lr-menu .logo{width:36%;margin:0}#lr-menu .l1{font-size:clamp(26px,6.5vw,52px)}#lr-menu .main{width:62%;flex:none;height:96vh;height:96dvh}#lr-menu .panel{width:min(60vw,560px);display:grid;grid-template-columns:1fr 1fr;gap:0 8px;align-content:center}#lr-menu .panel>.ttl,#lr-menu .panel>.body{grid-column:1/-1}#lr-menu .it{min-height:38px;margin:3px 0;font-size:clamp(12px,2.2vw,18px)}#lr-menu .foot{display:none}}
 /* TV: overscan-safe 5%, 10-foot sizes, side panel */
@@ -107,7 +109,7 @@ export class MenuUI {
   private sideEl: HTMLDivElement;
   private foot: HTMLDivElement;
   private toastEl: HTMLDivElement;
-  private stack: { page: Page; idx: number }[] = [];
+  private stack: { page: Page; idx: number; refTop?: boolean }[] = [];
   private els: HTMLElement[] = [];
   private vis: Item[] = [];
   private toastT: ReturnType<typeof setTimeout> | undefined;
@@ -180,7 +182,7 @@ export class MenuUI {
         el.innerHTML = `<span class="lb">${lbl(it)}</span>`;
         el.appendChild(it.input);
       } else {
-        el.innerHTML = `<span class="lb">${lbl(it)}</span>` + (it.value ? `<span class="v"><b data-d="-1">◀</b>${it.value()}<b data-d="1">▶</b></span>` : '');
+        el.innerHTML = `<span class="lb">${lbl(it)}</span>` + (it.value ? `<span class="v">${it.cycle ? '<b data-d="-1">◀</b>' : ''}${it.value()}${it.cycle ? '<b data-d="1">▶</b>' : ''}</span>` : '');
       }
       el.addEventListener('pointermove', ev => { if ((ev as PointerEvent).pointerType === 'mouse' && (ev.movementX || ev.movementY) && this.stack[this.stack.length - 1]?.idx !== i) this.focus(i, false); });
       el.addEventListener('click', ev => {
@@ -194,6 +196,10 @@ export class MenuUI {
     });
     top.idx = Math.max(0, Math.min(top.idx, this.els.length - 1));
     this.focus(top.idx, false);
+    // Full controls reference: hide the logo for room and open at the top, not at the focused BACK button.
+    const ref = !!this.panel.querySelector('.controls-page');
+    this.root.classList.toggle('ref', ref);
+    if (ref && !top.refTop) { this.panel.scrollTop = 0; top.refTop = true; }
     const side = this.tv && (page.side || !!this.sideRender && this.stack.length === 1);
     this.sideEl.classList.toggle('on', !!side && !!this.sideRender);
     this.renderSide();
@@ -232,7 +238,10 @@ export class MenuUI {
     const typing = document.activeElement instanceof HTMLInputElement;
     const top = this.stack[this.stack.length - 1];
     if (!top) return;
-    if (im.anyJustPressed('up')) this.focus(top.idx - 1);
+    if (this.root.classList.contains('ref') && (im.anyJustPressed('up') || im.anyJustPressed('down'))) {
+      // Its only item is BACK, so arrows/D-pad scroll the reference instead of trapping focus.
+      this.panel.scrollBy({ top: (im.anyJustPressed('up') ? -1 : 1) * this.panel.clientHeight * 0.6, behavior: 'smooth' });
+    } else if (im.anyJustPressed('up')) this.focus(top.idx - 1);
     else if (im.anyJustPressed('down')) this.focus(top.idx + 1);
     if (typing) return;
     const it = this.vis[top.idx];

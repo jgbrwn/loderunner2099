@@ -95,6 +95,16 @@ export class Hud {
     t.gold.setPosition(x + total * 10 + 6, cy).setText(d.goldLeft > 0 ? String(d.goldLeft) : 'EXIT!');
     t.diff.setText(d.status ?? d.difficulty);
     t.seed.setText('SEED ' + d.seed);
+    // Measure the right side from the seed inward. Browser fonts differ (Consolas, Menlo, DejaVu...),
+    // so fixed anchors can overprint; two-player HUDs fall back to a compact help hint if needed.
+    const gap = 16, seedR = 905;
+    const leftEnd = Math.max(t.gold.x + t.gold.width, d.score2 !== undefined ? t.p2.x + t.p2.width : 0);
+    t.help.setText('H HELP');
+    if (seedR - t.seed.width - gap - t.help.width - gap - t.diff.width < leftEnd + gap) t.help.setText('H ?');
+    const helpR = seedR - t.seed.width - gap;
+    t.seed.setX(seedR);
+    t.help.setX(helpR);
+    t.diff.setX(helpR - t.help.width - gap);
     icon(d.music === 'radio' || d.music === 'soma' ? 'icon_radio' : d.music === 'off' ? 'icon_off' : 'icon_note', 924, cy);
   }
 

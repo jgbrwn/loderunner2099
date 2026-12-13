@@ -37,3 +37,28 @@ describe('shared controls reference', () => {
     expect(html).toContain('TV REMOTE &#38; PHONE PAD');
   });
 });
+
+describe('help overlay layout', () => {
+  // Deliberately wider than DejaVu: Windows Consolas/fallback fonts must still fit.
+  const wide = (s: string, size: number, bold: boolean) => s.length * size * (bold ? 0.66 : 0.64);
+  it('keeps every row inside its column and above the footer', async () => {
+    const { layoutHelp, helpSections, HELP_GEOM: g } = await import('./HelpOverlay');
+    for (const ctx of [{ twoPlayer: false }, { twoPlayer: true }, { twoPlayer: true, versus: true, tv: true }, { twoPlayer: false, tv: true }]) {
+      const lay = layoutHelp(helpSections(ctx), wide);
+      expect(lay.size).toBeGreaterThanOrEqual(10.5);
+      for (const col of lay.columns) {
+        let y = g.top;
+        for (const sec of col) {
+          y += g.headH;
+          for (const r of sec.rows) {
+            for (const k of r.keys) expect(wide(k, lay.size, false), k).toBeLessThanOrEqual(g.colW - 2 * g.rowPad);
+            if (r.inline) expect(wide(r.action, lay.size, false) + g.keyGap + wide(r.keys[0], lay.size, false)).toBeLessThanOrEqual(g.colW - 2 * g.rowPad);
+            y += r.h + 1;
+          }
+          y += g.sectionGap;
+        }
+        expect(y).toBeLessThanOrEqual(g.bottom);
+      }
+    }
+  });
+});
